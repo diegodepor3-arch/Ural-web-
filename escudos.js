@@ -76,7 +76,6 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001213904_Escudo_SC_rojo.png": "img/escudos/00100_0001213904_Escudo_SC_rojo.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001218414_Imagen_de_WhatsApp_2024_04_26_a_las_20.12.37_97ce5fe8.jpg": "img/escudos/00100_0001218414_Imagen_de_WhatsApp_2024_04_26_a_las_20_12_37_97ce5fe8.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001223589_CD_CIUDAD_TR_2.png": "img/escudos/00100_0001223589_CD_CIUDAD_TR_2.webp",
- "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001224529_CLUB_XESUITINAS__A_Corun__a___2_.png": "img/escudos/00100_0001224529_CLUB_XESUITINAS__A_Corun__a___2_.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001404224_WhatsApp_Image_2024_09_26_at_13.47.47.jpeg": "img/escudos/00100_0001404224_WhatsApp_Image_2024_09_26_at_13_47_47.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001406822_Screenshot_2024_09_30_23_24_06_656_com.android.chrome_edit.jpg": "img/escudos/00100_0001406822_Screenshot_2024_09_30_23_24_06_656_com_android_chrome_edit.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png": "img/escudos/00100_0001414249_Escudo_Arteixo.webp",
