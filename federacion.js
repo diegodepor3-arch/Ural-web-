@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-11-29T21:52";
+const ACTUALIZADO = "2026-11-30T03:33";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -10785,24 +10785,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "IMPERATOR O.A.R.",
-    "pts": 19,
-    "pj": 8,
-    "g": 6,
+    "pts": 22,
+    "pj": 9,
+    "g": 7,
     "e": 1,
     "p": 1,
-    "gf": 56,
-    "gc": 10,
-    "propio": false
-   },
-   {
-    "equipo": "ATL. CORUÑA MONTAÑEROS C.F. \"C\"",
-    "pts": 12,
-    "pj": 8,
-    "g": 4,
-    "e": 0,
-    "p": 4,
-    "gf": 33,
-    "gc": 17,
+    "gf": 63,
+    "gc": 13,
     "propio": false
    },
    {
@@ -10814,6 +10803,17 @@ const EQUIPOS = [
     "p": 4,
     "gf": 31,
     "gc": 36,
+    "propio": false
+   },
+   {
+    "equipo": "ATL. CORUÑA MONTAÑEROS C.F. \"C\"",
+    "pts": 12,
+    "pj": 9,
+    "g": 4,
+    "e": 0,
+    "p": 5,
+    "gf": 36,
+    "gc": 24,
     "propio": false
    },
    {
@@ -11320,7 +11320,7 @@ const EQUIPOS = [
    "Alejandro Álvarez Buceta": 14,
    "Pablo Bello Caamaño": 16
   },
-  "descargado": "2026-11-28T16:59"
+  "descargado": "2026-11-30T03:32"
  },
  {
   "id": "alevin-e",
@@ -11354,35 +11354,35 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "VICTORIA C.F. \"C\"",
-    "pts": 24,
-    "pj": 8,
-    "g": 8,
+    "pts": 27,
+    "pj": 9,
+    "g": 9,
     "e": 0,
     "p": 0,
-    "gf": 86,
-    "gc": 7,
+    "gf": 90,
+    "gc": 10,
     "propio": false
    },
    {
     "equipo": "ATL. CORUÑA MONTAÑEROS C.F \"B\"",
     "pts": 24,
-    "pj": 8,
+    "pj": 9,
     "g": 8,
     "e": 0,
-    "p": 0,
-    "gf": 67,
-    "gc": 12,
+    "p": 1,
+    "gf": 70,
+    "gc": 16,
     "propio": false
    },
    {
     "equipo": "CLUB XESUITINAS \"A\"",
-    "pts": 16,
-    "pj": 8,
-    "g": 5,
+    "pts": 19,
+    "pj": 9,
+    "g": 6,
     "e": 1,
     "p": 2,
-    "gf": 45,
-    "gc": 28,
+    "gf": 50,
+    "gc": 29,
     "propio": false
    },
    {
@@ -11419,14 +11419,25 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "ESCOLAS DEPORTIVAS NA PEGADA",
+    "equipo": "COMPAÑIA DE MARIA \"B\"",
     "pts": 6,
-    "pj": 8,
+    "pj": 9,
     "g": 2,
     "e": 0,
-    "p": 6,
-    "gf": 11,
-    "gc": 60,
+    "p": 7,
+    "gf": 13,
+    "gc": 63,
+    "propio": false
+   },
+   {
+    "equipo": "ESCOLAS DEPORTIVAS NA PEGADA",
+    "pts": 6,
+    "pj": 9,
+    "g": 2,
+    "e": 0,
+    "p": 7,
+    "gf": 13,
+    "gc": 63,
     "propio": false
    },
    {
@@ -11443,23 +11454,12 @@ const EQUIPOS = [
    {
     "equipo": "OZA JUVENIL S.D. \"D\"",
     "pts": 3,
-    "pj": 8,
+    "pj": 9,
     "g": 1,
     "e": 0,
-    "p": 7,
-    "gf": 14,
-    "gc": 67,
-    "propio": false
-   },
-   {
-    "equipo": "COMPAÑIA DE MARIA \"B\"",
-    "pts": 3,
-    "pj": 8,
-    "g": 1,
-    "e": 0,
-    "p": 7,
-    "gf": 10,
-    "gc": 61,
+    "p": 8,
+    "gf": 15,
+    "gc": 72,
     "propio": false
    }
   ],
@@ -11916,7 +11916,7 @@ const EQUIPOS = [
    "Gael Platas González": 16,
    "Martiño Teixeira Vega": 9
   },
-  "descargado": "2026-11-28T16:59"
+  "descargado": "2026-11-30T03:32"
  },
  {
   "id": "benjamin-a",
@@ -12865,7 +12865,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-11-28T16:59"
+  "descargado": "2026-11-30T03:32"
  },
  {
   "id": "benjamin-b",
@@ -12962,24 +12962,24 @@ const EQUIPOS = [
    },
    {
     "equipo": "SANTA MARIA DEL MAR \"D\"",
-    "pts": 5,
-    "pj": 8,
-    "g": 1,
+    "pts": 8,
+    "pj": 9,
+    "g": 2,
     "e": 2,
     "p": 5,
-    "gf": 14,
+    "gf": 16,
     "gc": 56,
     "propio": false
    },
    {
     "equipo": "C.D. CIUDAD JARDIN",
     "pts": 4,
-    "pj": 8,
+    "pj": 9,
     "g": 1,
     "e": 1,
-    "p": 6,
+    "p": 7,
     "gf": 6,
-    "gc": 61,
+    "gc": 63,
     "propio": false
    },
    {
@@ -13433,7 +13433,7 @@ const EQUIPOS = [
    "Bruno Castro Rial Pena": 2,
    "Matias Regueiro Callau": 3
   },
-  "descargado": "2026-11-28T22:51"
+  "descargado": "2026-11-30T03:33"
  },
  {
   "id": "benjamin-c",
@@ -13986,7 +13986,7 @@ const EQUIPOS = [
    "Danilo Molina Rocha": 14,
    "Jorge Fernández De Tejera Mosquera": 1
   },
-  "descargado": "2026-11-28T22:51"
+  "descargado": "2026-11-30T03:33"
  },
  {
   "id": "prebenjamin-a",
@@ -14071,6 +14071,17 @@ const EQUIPOS = [
     "propio": false
    },
    {
+    "equipo": "C.D. CALASANZ",
+    "pts": 14,
+    "pj": 8,
+    "g": 4,
+    "e": 2,
+    "p": 2,
+    "gf": 18,
+    "gc": 13,
+    "propio": false
+   },
+   {
     "equipo": "VICTORIA C.F.",
     "pts": 13,
     "pj": 8,
@@ -14079,17 +14090,6 @@ const EQUIPOS = [
     "p": 3,
     "gf": 11,
     "gc": 15,
-    "propio": false
-   },
-   {
-    "equipo": "C.D. CALASANZ",
-    "pts": 11,
-    "pj": 7,
-    "g": 3,
-    "e": 2,
-    "p": 2,
-    "gf": 15,
-    "gc": 12,
     "propio": false
    },
    {
@@ -14150,12 +14150,12 @@ const EQUIPOS = [
    {
     "equipo": "ATLETICO ARTEIXO",
     "pts": 1,
-    "pj": 7,
+    "pj": 8,
     "g": 0,
     "e": 1,
-    "p": 6,
-    "gf": 4,
-    "gc": 18,
+    "p": 7,
+    "gf": 5,
+    "gc": 21,
     "propio": false
    },
    {
@@ -14766,7 +14766,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-11-28T22:52"
+  "descargado": "2026-11-30T03:33"
  },
  {
   "id": "prebenjamin-b",
