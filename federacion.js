@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-04T15:04";
+const ACTUALIZADO = "2026-12-04T22:37";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -6329,7 +6329,7 @@ const EQUIPOS = [
    "Álvaro Ramil García": 12,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-02T04:40"
+  "descargado": "2026-12-04T22:36"
  },
  {
   "id": "infantil-b",
@@ -6660,11 +6660,11 @@ const EQUIPOS = [
    {
     "jornada": 13,
     "fecha": "2026-12-12",
-    "hora": "",
+    "hora": "12:15",
     "local": false,
     "rival": "RACING CLUB FERROL \"B\"",
     "resultado": "",
-    "campo": "A Gándara-1 (Ferrol)"
+    "campo": "Campo de Fútbol de Aneiros"
    },
    {
     "jornada": 14,
@@ -6835,10 +6835,10 @@ const EQUIPOS = [
    "A.D.C. A PIRINGALLA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000817463_ACDPiringalla_logo_Naranja_G.png",
    "C.D. AS PONTES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003337_ESCUDO_CD_AS_PONTES.jpg",
    "SADA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000931604_Sada_CF_escudo_FUTGAL.png",
-   "RACING CLUB FERROL \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624274_ESCUDO.jpg",
-   "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
    "S.D.C.y R. NARÓN O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
-   "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png"
+   "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png",
+   "RACING CLUB FERROL \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624274_ESCUDO.jpg",
+   "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg"
   },
   "actas": {
    "6": {
@@ -7479,7 +7479,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-02T04:40"
+  "descargado": "2026-12-04T22:36"
  },
  {
   "id": "infantil-c",
@@ -7599,13 +7599,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "OZA JUVENIL S.D. \"B\"",
-    "pts": 15,
-    "pj": 9,
-    "g": 5,
+    "pts": 18,
+    "pj": 10,
+    "g": 6,
     "e": 0,
     "p": 4,
-    "gf": 34,
-    "gc": 21,
+    "gf": 49,
+    "gc": 25,
     "propio": false
    },
    {
@@ -7644,12 +7644,12 @@ const EQUIPOS = [
    {
     "equipo": "SANTA MARIA DEL MAR",
     "pts": 9,
-    "pj": 9,
+    "pj": 10,
     "g": 3,
     "e": 0,
-    "p": 6,
-    "gf": 22,
-    "gc": 38,
+    "p": 7,
+    "gf": 26,
+    "gc": 53,
     "propio": false
    },
    {
@@ -8543,7 +8543,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-02T04:41"
+  "descargado": "2026-12-04T22:36"
  },
  {
   "id": "alevin-a-f11",
@@ -8557,7 +8557,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-02T04:41"
+  "descargado": "2026-12-04T22:37"
  },
  {
   "id": "alevin-b-f11",
@@ -8571,7 +8571,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-03T05:13"
+  "descargado": "2026-12-04T22:37"
  },
  {
   "id": "alevin-a",
@@ -8603,13 +8603,13 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "R.C. DEPORTIVO SAD",
-    "pts": 33,
-    "pj": 11,
-    "g": 11,
+    "pts": 36,
+    "pj": 12,
+    "g": 12,
     "e": 0,
     "p": 0,
-    "gf": 103,
-    "gc": 2,
+    "gf": 107,
+    "gc": 3,
     "propio": false
    },
    {
@@ -8637,12 +8637,12 @@ const EQUIPOS = [
    {
     "equipo": "FABRIL F.C.",
     "pts": 25,
-    "pj": 11,
+    "pj": 12,
     "g": 8,
     "e": 1,
-    "p": 2,
-    "gf": 71,
-    "gc": 18,
+    "p": 3,
+    "gf": 72,
+    "gc": 22,
     "propio": false
    },
    {
@@ -9531,7 +9531,7 @@ const EQUIPOS = [
    "Hugo Bodelón Rubio": 11,
    "Óliver Villar González": 14
   },
-  "descargado": "2026-12-03T05:14"
+  "descargado": "2026-12-04T22:37"
  },
  {
   "id": "alevin-b",
@@ -10132,7 +10132,7 @@ const EQUIPOS = [
    "Álvaro Grande Pedreira": 3,
    "Paulo Iglesias Botana": 11
   },
-  "descargado": "2026-12-03T05:14"
+  "descargado": "2026-12-04T22:37"
  },
  {
   "id": "alevin-c",
