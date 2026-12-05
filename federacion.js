@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-05T04:30";
+const ACTUALIZADO = "2026-12-05T14:32";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -837,7 +837,7 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-04T15:03"
+  "descargado": "2026-12-05T14:32"
  },
  {
   "id": "juvenil-b",
@@ -2246,7 +2246,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 12,
    "Rafael Sande Castro-Acuña": 14
   },
-  "descargado": "2026-12-04T15:04"
+  "descargado": "2026-12-05T14:32"
  },
  {
   "id": "cadete-a",
@@ -14900,13 +14900,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "LICEO DE MONELOS S.D.",
-    "pts": 13,
-    "pj": 8,
-    "g": 4,
+    "pts": 16,
+    "pj": 9,
+    "g": 5,
     "e": 1,
     "p": 3,
-    "gf": 18,
-    "gc": 12,
+    "gf": 21,
+    "gc": 13,
     "propio": false
    },
    {
@@ -14967,12 +14967,12 @@ const EQUIPOS = [
    {
     "equipo": "SILVA S.D.",
     "pts": 1,
-    "pj": 8,
+    "pj": 9,
     "g": 0,
     "e": 1,
-    "p": 7,
-    "gf": 3,
-    "gc": 26,
+    "p": 8,
+    "gf": 4,
+    "gc": 29,
     "propio": false
    }
   ],
@@ -15429,7 +15429,7 @@ const EQUIPOS = [
    "Daniel Seoane Paredes": 16,
    "Maximo Gundín Díaz": 13
   },
-  "descargado": "2026-12-04T06:07"
+  "descargado": "2026-12-05T14:29"
  },
  {
   "id": "prebenjamin-c",
@@ -15966,7 +15966,7 @@ const EQUIPOS = [
    "Logan Barros De Andrés": 15,
    "Simón Corgo Del Río": 16
   },
-  "descargado": "2026-12-04T06:07"
+  "descargado": "2026-12-05T14:29"
  },
  {
   "id": "biberon-a",
@@ -15991,7 +15991,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-04T15:02"
+  "descargado": "2026-12-05T14:30"
  },
  {
   "id": "veteranos-a",
@@ -16923,7 +16923,7 @@ const EQUIPOS = [
    "David Castro Santos": 13,
    "Miguel A Mejuto Pajaro": 28
   },
-  "descargado": "2026-12-04T15:02"
+  "descargado": "2026-12-05T14:30"
  },
  {
   "id": "biberon-a-fs",
@@ -17262,6 +17262,6 @@ const EQUIPOS = [
    "Gabriel Sixto Rodríguez": 10,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-04T15:02"
+  "descargado": "2026-12-05T14:30"
  }
 ];
