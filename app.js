@@ -197,7 +197,7 @@ function caraACara(e, p) {
 let vistaCentro = "dia";
 function filaCentro(p) {
   const m = p.resultado && marcador(p), [casa, fuera] = lados(p);
-  return `<li class="centro-fila${m ? ` centro-fila--${m.res}` : ""}">
+  return `<li class="centro-fila${m ? ` centro-fila--${m.res}` : ""}${p.e.id === recordado() ? " centro-fila--mio" : ""}">
     <span class="centro-hora">${m ? `<b class="res-txt-${m.res}">${m.l}-${m.v}</b>` : `<b>${esc(p.hora || "--:--")}</b>`}<small>${esc(mayus(fmt(p.fecha, { weekday: "short" })))}</small></span>
     <a class="centro-equipo" href="${rutaEquipo(p.e)}"><b>${esc(nombreEquipo(p.e))}</b><small>${esc(p.e.liga)}</small></a>
     <span class="centro-cruce">${casa.img}<span>${esc(casa.n)}</span><i>–</i><span>${esc(fuera.n)}</span>${fuera.img}</span>
@@ -206,6 +206,17 @@ function filaCentro(p) {
       <a href="${enlaceWhatsapp(p)}" target="_blank" rel="noopener" aria-label="Enviar por WhatsApp: ${esc(cruce(p))}" title="Enviar por WhatsApp">${icono("i-enviar")}</a>`}</span>
   </li>`;
 }
+// El equipo que sigue el visitante va primero en el centro de partidos
+function bloqueMio(lista, cat) {
+  const e = EQUIPOS.find((x) => x.id === recordado());
+  if (!e || (cat && cat !== e.categoria)) return "";
+  const suyos = lista.filter((p) => p.e.id === e.id);
+  return `<div class="centro-mio">
+    <h2 class="centro-grupo">${icono("i-estrella")} Tu equipo · ${esc(nombreEquipo(e))}<small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
+    ${suyos.length ? `<ul>${suyos.map(filaCentro).join("")}</ul>` : `<p class="vacio">${esc(nombreEquipo(e))} no juega esta semana.</p>`}
+  </div>`;
+}
+
 function centroPartidos(lun = "", cat = "") {
   const base = lun ? dia(lun) : lunesDe(hoy()), fin = sumarDias(base, 6);
   const semana = todosLosPartidos().filter((p) => p.fecha && dia(p.fecha) >= base && dia(p.fecha) <= fin)
@@ -224,6 +235,7 @@ function centroPartidos(lun = "", cat = "") {
         ${lista.some((p) => !p.resultado) ? `<button type="button" class="boton" data-cartel="${iso(base)}|${cat}">Descargar el cartel</button>` : ""}
       </div>
       <nav class="fichas" aria-label="Categoría"><a href="${url(base, "")}"${cat ? "" : ' aria-current="true"'}>Todas</a>${cats.map((c) => `<a href="${url(base, c.id)}"${cat === c.id ? ' aria-current="true"' : ""}>${esc(c.nombre)}</a>`).join("")}</nav>
+      ${bloqueMio(lista, cat)}
       ${grupos.map(([t, ps]) => `<h2 class="centro-grupo">${esc(t)}<small>${plural(ps.length, "partido")}</small></h2><ul>${ps.map(filaCentro).join("")}</ul>`).join("") || vacio("No hay partidos publicados esta semana.")}
     </section>`;
 }

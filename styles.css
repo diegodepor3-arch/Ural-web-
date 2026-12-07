@@ -360,6 +360,11 @@ a.partido:hover { transform: translateY(-3px); }
 .centro-grupo small { font: 500 0.9375rem var(--letra); text-transform: none; color: var(--suave); }
 .centro-fila { display: grid; grid-template-columns: 74px minmax(130px, 0.8fr) minmax(0, 2fr) minmax(0, 1fr) 96px; gap: 14px; align-items: center; padding: 12px 14px; margin-bottom: 6px; border-radius: var(--radio); background: var(--panel); border-left: 4px solid transparent; transition: transform 0.15s var(--sale); }
 .centro-fila:hover { transform: translateX(3px); }
+.centro-fila--mio { background: color-mix(in srgb, var(--acento) 16%, var(--panel)); box-shadow: inset 0 0 0 2px var(--acento); }
+.centro-mio { margin: 8px 0 18px; padding: 4px 16px 12px; border-radius: var(--radio); background: color-mix(in srgb, var(--acento) 8%, transparent); }
+.centro-mio .centro-grupo { margin-top: 14px; color: var(--acento); }
+.centro-mio .centro-grupo .icono { width: 0.9em; height: 0.9em; vertical-align: -0.05em; }
+.centro-mio .centro-fila { background: var(--panel); }
 .centro-fila--G { border-left-color: var(--pos); } .centro-fila--P { border-left-color: var(--neg); } .centro-fila--E { border-left-color: var(--emp); }
 .centro-hora b { display: block; font: var(--peso-titulo) 1.5rem/1 var(--titulo); font-variant-numeric: tabular-nums; }
 .centro-hora small, .centro-equipo small { color: var(--suave); font-size: 0.8125rem; }
