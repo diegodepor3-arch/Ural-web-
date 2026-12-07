@@ -93,6 +93,8 @@ function semanas() {
 // ¿Dónde juega tu hijo?: eliges el equipo y sale su próximo partido como un cartel
 const CLAVE_EQUIPO = "ural-equipo";
 const recordado = () => { try { return localStorage.getItem(CLAVE_EQUIPO); } catch { return null; } };
+// Los partidos del equipo que sigue el visitante, delante (sin cambiar el orden del resto)
+const mioPrimero = (lista) => { const id = recordado(); return id ? [...lista.filter((p) => p.e.id === id), ...lista.filter((p) => p.e.id !== id)] : lista; };
 function donde() {
   const elegido = equipo(recordado()) || equipo(PRINCIPAL) || EQUIPOS[0];
   if (!elegido) return "";
@@ -321,8 +323,9 @@ function bandaPartido(p) {
 // conEquipo: en la portada la tarjeta dice qué equipo juega y lleva a su página
 function tarjetaPartido(p, destacado = false, conEquipo = false) {
   const t = conEquipo ? "a" : "article";
-  return `<${t} class="partido${destacado ? " partido--proximo" : ""}"${conEquipo ? ` href="${rutaEquipo(p.e)}"` : ""}>
-    <p class="partido-cab"><span>${conEquipo ? esc(nombreEquipo(p.e)) : `Jornada ${p.jornada}`}</span>${destacado ? "<span>Próximo</span>" : ""}</p>
+  const mio = conEquipo && p.e.id === recordado();
+  return `<${t} class="partido${destacado ? " partido--proximo" : ""}${mio ? " partido--mio" : ""}"${conEquipo ? ` href="${rutaEquipo(p.e)}"` : ""}>
+    <p class="partido-cab"><span>${conEquipo ? esc(nombreEquipo(p.e)) : `Jornada ${p.jornada}`}</span>${destacado ? "<span>Próximo</span>" : mio ? "<span>Tu equipo</span>" : ""}</p>
     ${versus(p)}
     ${!p.resultado && p.campo ? `<p class="partido-campo">${esc(p.campo)}</p>` : ""}
   </${t}>`;
@@ -335,7 +338,7 @@ function cinta(partidos) {
   while (lista.length < 8) lista = [...lista, ...partidos];
   const item = (p, copia) => {
     const m = p.resultado && marcador(p);
-    return `<a class="cinta-item" href="${rutaEquipo(p.e)}"${copia ? ' tabindex="-1"' : ""}>${escudoDe(p.e, p.rival)}
+    return `<a class="cinta-item${p.e.id === recordado() ? " cinta-item--mio" : ""}" href="${rutaEquipo(p.e)}"${copia ? ' tabindex="-1"' : ""}>${escudoDe(p.e, p.rival)}
       <span><small>${esc(nombreEquipo(p.e))}</small>${p.local ? "vs" : "en"} ${esc(p.rival)} ${m ? `<b class="res-txt-${m.res}">${m.nos}-${m.ellos}</b>` : `<i>${esc(fechaCorta(p.fecha))}${p.hora ? ` ${esc(p.hora)}` : ""}</i>`}</span></a>`;
   };
   return `<section class="cinta" aria-label="Partidos y resultados"><div class="cinta-pista" style="--dur:${lista.length * 4}s">

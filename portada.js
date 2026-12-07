@@ -51,7 +51,7 @@ function inicio() {
       </div>
     </section>
     ${d.pp ? bandaPartido(d.pp) : ""}
-    ${cinta(d.pasada.concat(d.pendientes))}
+    ${cinta(mioPrimero(d.pasada.concat(d.pendientes)))}
     ${miFranja()}
     <section class="bloque" data-pestanas aria-labelledby="pes-t">
       <h2 class="titulo" id="pes-t">Esta semana</h2>
@@ -60,8 +60,8 @@ function inicio() {
         <button type="button" role="tab" data-pestana="res" aria-selected="false">Resultados</button>
         ${j ? `<button type="button" role="tab" data-pestana="tabla" aria-selected="false">División de Honor</button>` : ""}
       </div>
-      <div data-panel="prox"><ul>${d.pendientes.slice(0, 7).map(filaCentro).join("") || `<li>${vacio("Sin partidos publicados.")}</li>`}</ul><a class="enlace" href="#/partidos">Centro de partidos ${icono("i-flecha")}</a></div>
-      <div data-panel="res" hidden><div class="partidos">${d.pasada.slice(0, 9).map((p) => tarjetaPartido(p, false, true)).join("") || vacio("Sin resultados esta semana.")}</div></div>
+      <div data-panel="prox"><ul>${mioPrimero(d.pendientes).slice(0, 7).map(filaCentro).join("") || `<li>${vacio("Sin partidos publicados.")}</li>`}</ul><a class="enlace" href="#/partidos">Centro de partidos ${icono("i-flecha")}</a></div>
+      <div data-panel="res" hidden><div class="partidos">${mioPrimero(d.pasada).slice(0, 9).map((p) => tarjetaPartido(p, false, true)).join("") || vacio("Sin resultados esta semana.")}</div></div>
       ${j ? `<div data-panel="tabla" hidden>${tablaClasificacion(j)}</div>` : ""}
     </section>
     ${top.length === 3 ? `<section class="bloque" aria-labelledby="pod-t"><h2 class="titulo" id="pod-t">El podio del gol</h2>
