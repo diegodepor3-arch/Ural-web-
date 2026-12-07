@@ -91,10 +91,24 @@ function semanas() {
 }
 
 // ¿Dónde juega tu hijo?: eliges el equipo y sale su próximo partido como un cartel
-const CLAVE_EQUIPO = "ural-equipo";
-const recordado = () => { try { return localStorage.getItem(CLAVE_EQUIPO); } catch { return null; } };
-// Los partidos del equipo que sigue el visitante, delante (sin cambiar el orden del resto)
-const mioPrimero = (lista) => { const id = recordado(); return id ? [...lista.filter((p) => p.e.id === id), ...lista.filter((p) => p.e.id !== id)] : lista; };
+// Equipos que sigue el visitante (puede ser más de uno), guardados en este dispositivo.
+// "ural-equipo" era la clave antigua de un solo equipo: se respeta al pasar a la lista.
+const CLAVE_EQUIPO = "ural-equipo", CLAVE_EQUIPOS = "ural-equipos";
+function seguidos() {
+  try {
+    const lista = JSON.parse(localStorage.getItem(CLAVE_EQUIPOS) || "null") ?? [localStorage.getItem(CLAVE_EQUIPO)];
+    return lista.filter((id) => equipo(id));
+  } catch { return []; }
+}
+const esMio = (id) => seguidos().includes(id);
+const recordado = () => seguidos()[0] || null;
+const seguir = (id, si) => {
+  const lista = seguidos().filter((x) => x !== id);
+  if (si) lista.push(id);
+  try { localStorage.setItem(CLAVE_EQUIPOS, JSON.stringify(lista)); localStorage.removeItem(CLAVE_EQUIPO); } catch { /* sin almacenamiento: solo no se recuerda */ }
+};
+// Los partidos de los equipos que sigue el visitante, delante (sin cambiar el orden del resto)
+const mioPrimero = (lista) => { const ids = seguidos(); return [...lista.filter((p) => ids.includes(p.e.id)), ...lista.filter((p) => !ids.includes(p.e.id))]; };
 function donde() {
   const elegido = equipo(recordado()) || equipo(PRINCIPAL) || EQUIPOS[0];
   if (!elegido) return "";
@@ -199,7 +213,7 @@ function caraACara(e, p) {
 let vistaCentro = "dia";
 function filaCentro(p) {
   const m = p.resultado && marcador(p), [casa, fuera] = lados(p);
-  return `<li class="centro-fila${m ? ` centro-fila--${m.res}` : ""}${p.e.id === recordado() ? " centro-fila--mio" : ""}">
+  return `<li class="centro-fila${m ? ` centro-fila--${m.res}` : ""}${esMio(p.e.id) ? " centro-fila--mio" : ""}">
     <span class="centro-hora">${m ? `<b class="res-txt-${m.res}">${m.l}-${m.v}</b>` : `<b>${esc(p.hora || "--:--")}</b>`}<small>${esc(mayus(fmt(p.fecha, { weekday: "short" })))}</small></span>
     <a class="centro-equipo" href="${rutaEquipo(p.e)}"><b>${esc(nombreEquipo(p.e))}</b><small>${esc(p.e.liga)}</small></a>
     <span class="centro-cruce">${casa.img}<span>${esc(casa.n)}</span><i>–</i><span>${esc(fuera.n)}</span>${fuera.img}</span>
@@ -208,14 +222,17 @@ function filaCentro(p) {
       <a href="${enlaceWhatsapp(p)}" target="_blank" rel="noopener" aria-label="Enviar por WhatsApp: ${esc(cruce(p))}" title="Enviar por WhatsApp">${icono("i-enviar")}</a>`}</span>
   </li>`;
 }
-// El equipo que sigue el visitante va primero en el centro de partidos
+// Los equipos que sigue el visitante van primero en el centro de partidos
 function bloqueMio(lista, cat) {
-  const e = EQUIPOS.find((x) => x.id === recordado());
-  if (!e || (cat && cat !== e.categoria)) return "";
-  const suyos = lista.filter((p) => p.e.id === e.id);
+  const mios = seguidos().map(equipo).filter((e) => !cat || cat === e.categoria);
+  if (!mios.length) return "";
+  const suyos = lista.filter((p) => mios.includes(p.e));
+  const sinPartido = mios.filter((e) => !suyos.some((p) => p.e === e));
+  const titulo = mios.length === 1 ? `Tu equipo · ${esc(nombreEquipo(mios[0]))}` : "Tus equipos";
   return `<div class="centro-mio">
-    <h2 class="centro-grupo">${icono("i-estrella")} Tu equipo · ${esc(nombreEquipo(e))}<small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
-    ${suyos.length ? `<ul>${suyos.map(filaCentro).join("")}</ul>` : `<p class="vacio">${esc(nombreEquipo(e))} no juega esta semana.</p>`}
+    <h2 class="centro-grupo">${icono("i-estrella")} ${titulo}<small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
+    ${suyos.length ? `<ul>${suyos.map(filaCentro).join("")}</ul>` : ""}
+    ${sinPartido.length ? `<p class="vacio">${esc(sinPartido.map(nombreEquipo).join(", ").replace(/, ([^,]*)$/, " y $1"))} no ${sinPartido.length === 1 ? "juega" : "juegan"} esta semana.</p>` : ""}
   </div>`;
 }
 
@@ -279,13 +296,15 @@ async function descargarCartel(lun, cat) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = archivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-// Mi equipo: la web recuerda tu equipo en este dispositivo
+// Mi equipo: la web recuerda tus equipos en este dispositivo
 function miEquipo() {
-  const e = equipo(recordado());
-  if (e) return vistaEquipo(e.id);
-  return `${cabeceraSimple("Mi equipo", "Elige el equipo que sigues y lo tendrás siempre a mano en este móvil.")}<section class="seccion" aria-label="Elegir equipo">${muro()}</section>`;
+  const mios = seguidos().map(equipo);
+  if (mios.length === 1) return vistaEquipo(mios[0].id);
+  if (mios.length) return `${cabeceraSimple("Mis equipos", `Sigues ${plural(mios.length, "equipo")}. Para añadir otro, entra en él y pulsa «Seguir este equipo».`)}
+    <section class="seccion" aria-label="Tus equipos"><div class="cuadro"><section class="cuadro-cat"><ul>${mios.map(filaCuadro).join("")}</ul></section></div></section>
+    <section class="seccion" aria-label="Todos los equipos"><h2 class="titulo">Todos los equipos</h2>${muro()}</section>`;
+  return `${cabeceraSimple("Mi equipo", "Elige los equipos que sigues y los tendrás siempre a mano en este móvil.")}<section class="seccion" aria-label="Elegir equipo">${muro()}</section>`;
 }
-const seguir = (id) => { try { id ? localStorage.setItem(CLAVE_EQUIPO, id) : localStorage.removeItem(CLAVE_EQUIPO); } catch { /* sin almacenamiento: solo no se recuerda */ } };
 
 // --- Piezas de club ------------------------------------------------------
 const lados = (p) => p.local
@@ -323,7 +342,7 @@ function bandaPartido(p) {
 // conEquipo: en la portada la tarjeta dice qué equipo juega y lleva a su página
 function tarjetaPartido(p, destacado = false, conEquipo = false) {
   const t = conEquipo ? "a" : "article";
-  const mio = conEquipo && p.e.id === recordado();
+  const mio = conEquipo && esMio(p.e.id);
   return `<${t} class="partido${destacado ? " partido--proximo" : ""}${mio ? " partido--mio" : ""}"${conEquipo ? ` href="${rutaEquipo(p.e)}"` : ""}>
     <p class="partido-cab"><span>${conEquipo ? esc(nombreEquipo(p.e)) : `Jornada ${p.jornada}`}</span>${destacado ? "<span>Próximo</span>" : mio ? "<span>Tu equipo</span>" : ""}</p>
     ${versus(p)}
@@ -338,7 +357,7 @@ function cinta(partidos) {
   while (lista.length < 8) lista = [...lista, ...partidos];
   const item = (p, copia) => {
     const m = p.resultado && marcador(p);
-    return `<a class="cinta-item${p.e.id === recordado() ? " cinta-item--mio" : ""}" href="${rutaEquipo(p.e)}"${copia ? ' tabindex="-1"' : ""}>${escudoDe(p.e, p.rival)}
+    return `<a class="cinta-item${esMio(p.e.id) ? " cinta-item--mio" : ""}" href="${rutaEquipo(p.e)}"${copia ? ' tabindex="-1"' : ""}>${escudoDe(p.e, p.rival)}
       <span><small>${esc(nombreEquipo(p.e))}</small>${p.local ? "vs" : "en"} ${esc(p.rival)} ${m ? `<b class="res-txt-${m.res}">${m.nos}-${m.ellos}</b>` : `<i>${esc(fechaCorta(p.fecha))}${p.hora ? ` ${esc(p.hora)}` : ""}</i>`}</span></a>`;
   };
   return `<section class="cinta" aria-label="Partidos y resultados"><div class="cinta-pista" style="--dur:${lista.length * 4}s">
@@ -466,7 +485,7 @@ function vistaEquipo(id, sub = "", jugador = "") {
         <h1 class="cab-titulo">${esc(SECCION[sub] || nombreEquipo(e))}</h1>
         <p class="cab-sub">${sub ? `${esc(nombreEquipo(e))} · ` : ""}${esc(e.competicion || e.liga)}</p>
         <p class="fuente"><span class="punto"></span>Datos de ${esc(e.fuente || "futgal.es")}${e.descargado ? ` · actualizado ${esc(actualizado(e.descargado))}` : ""}</p>
-        <p class="cab-acciones"><button type="button" class="pastilla" data-seguir="${e.id}" aria-pressed="${recordado() === e.id}">${recordado() === e.id ? "Es mi equipo" : "Seguir este equipo"}</button>
+        <p class="cab-acciones"><button type="button" class="pastilla" data-seguir="${e.id}" aria-pressed="${esMio(e.id)}">${esMio(e.id) ? "Siguiendo ✓" : "Seguir este equipo"}</button>
           ${e.partidos.some((x) => !x.resultado) ? `<a class="pastilla" href="${calendarioTemporada(e)}" download="ural-${e.id}.ics">Temporada al calendario</a>` : ""}</p>
       </div>
     </section>
@@ -930,9 +949,9 @@ app.addEventListener("click", (ev) => {
   }
   const seg = t.closest("[data-seguir]");
   if (seg) {
-    const ya = recordado() === seg.dataset.seguir;
-    seguir(ya ? "" : seg.dataset.seguir);
-    seg.setAttribute("aria-pressed", !ya); seg.textContent = ya ? "Seguir este equipo" : "Es mi equipo";
+    const ya = esMio(seg.dataset.seguir);
+    seguir(seg.dataset.seguir, !ya);
+    seg.setAttribute("aria-pressed", !ya); seg.textContent = ya ? "Seguir este equipo" : "Siguiendo ✓";
     return;
   }
   const sem = t.closest("[data-semana]");
@@ -982,7 +1001,6 @@ app.addEventListener("keydown", (ev) => {
 app.addEventListener("change", (ev) => {
   if (ev.target.id !== "donde-equipo") return;
   const e = equipo(ev.target.value);
-  try { localStorage.setItem(CLAVE_EQUIPO, e.id); } catch { /* sin almacenamiento: solo no se recuerda */ }
   app.querySelector(".donde-cartel").innerHTML = cartel(e);
 });
 

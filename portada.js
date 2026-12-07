@@ -7,12 +7,10 @@ function datosPortada() {
     goles: pasada.reduce((s, p) => s + marcador(p).nos, 0) };
 }
 const seccionNoticias = () => `<section class="bloque" aria-labelledby="not-t"><div class="bloque-cab"><h2 class="titulo" id="not-t">Noticias</h2><a href="#/noticias">Ver todas</a></div>${listaNoticias(NOTICIAS.slice(0, 3))}</section>`;
-const miFranja = () => {
-  const e = equipo(recordado());
-  if (!e) return "";
+const miFranja = () => seguidos().map(equipo).map((e) => {
   const p = proximo(e);
   return `<a class="mi-franja" href="${rutaEquipo(e)}"><span>Tu equipo</span><b>${esc(nombreEquipo(e))}</b><span>${p ? `${esc(mayus(fechaCorta(p.fecha)))}${p.hora ? ` · ${esc(p.hora)}` : ""} · ${esc(cruce(p))}` : "Sin partidos pendientes"}</span></a>`;
-};
+}).join("");
 function alPintarPortada() {}
 // Cabecera: la franja anuncia el próximo partido y Equipos despliega los 23 equipos
 function cabeceraComun() {
