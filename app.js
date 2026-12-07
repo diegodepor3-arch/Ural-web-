@@ -474,9 +474,9 @@ function vistaEquipo(id, sub = "", jugador = "") {
       <section class="panel"><a class="panel-cab" href="${rutaEquipo(e)}/calendario"><h2>Calendario</h2>${icono("i-flecha")}</a>
         ${pendientes.length ? `<ul class="panel-lista">${pendientes.slice(0, 5).map((x) => `<li><span>${esc(mayus(fechaCorta(x.fecha)))}</span>${escudoDe(e, x.rival)}<b>${esc(x.rival)}</b><small>${x.local ? "casa" : "fuera"}</small></li>`).join("")}</ul>` : vacio("No hay partidos pendientes.")}</section>
       <section class="panel"><a class="panel-cab" href="${rutaEquipo(e)}/clasificacion"><h2>Clasificación</h2>${icono("i-flecha")}</a>
-        ${fila ? tablaMini(e, 5) : vacio("Pendiente de la federación.")}</section>
+        ${fila ? tablaMini(e, 5) : vacio("Próximamente.")}</section>
       <section class="panel"><a class="panel-cab" href="${rutaEquipo(e)}/plantilla"><h2>Plantilla</h2>${icono("i-flecha")}</a>
-        ${e.plantilla.length ? `<ul class="panel-lista panel-lista--jugadores">${e.plantilla.slice(0, 4).map((n) => `<li>${dorsal(e, n) != null ? `<span>${dorsal(e, n)}</span>` : ""}<a href="${rutaFicha(e, n)}">${esc(n)}</a></li>`).join("")}</ul><a class="panel-pie" href="${rutaEquipo(e)}/plantilla">Ver ${plural(e.plantilla.length, "jugador", "jugadores")} y cuerpo técnico</a>` : vacio("Pendiente de la federación.")}</section>
+        ${e.plantilla.length ? `<ul class="panel-lista panel-lista--jugadores">${e.plantilla.slice(0, 4).map((n) => `<li>${dorsal(e, n) != null ? `<span>${dorsal(e, n)}</span>` : ""}<a href="${rutaFicha(e, n)}">${esc(n)}</a></li>`).join("")}</ul><a class="panel-pie" href="${rutaEquipo(e)}/plantilla">Ver ${plural(e.plantilla.length, "jugador", "jugadores")} y cuerpo técnico</a>` : vacio("Próximamente.")}</section>
     </div>
     ${p ? caraACara(e, p) : ""}
     <section class="seccion dos" aria-label="La temporada">
@@ -563,13 +563,12 @@ function actasSinGoleadores(e) {
 }
 
 function plantilla(e) {
-  if (!e.plantilla.length && !e.entrenadores.length) return `<section class="seccion">${vacio("Plantilla pendiente de la federación.")}</section>`;
+  if (!e.plantilla.length && !e.entrenadores.length) return `<section class="seccion">${vacio("Plantilla próximamente.")}</section>`;
   const conFoto = CATEGORIAS_CON_FOTO.has(e.categoria), fotos = (EXTRA[e.id] || {}).fotos || {};
   const jugadores = ordenJugadores(e), inicial = Math.max(0, jugadores.findIndex((n) => slug(n) === ultimaFicha[e.id]));
   return `
     <section class="seccion" id="plantilla" aria-labelledby="plantilla-titulo">
       <h2 class="titulo" id="plantilla-titulo">Temporada 2026-27</h2>
-      ${actasSinGoleadores(e) ? `<p class="aviso">${actasSinGoleadores(e)}</p>` : ""}
       ${jugadores.length ? `
       <div class="carrusel" data-activo="${inicial}">
         <button type="button" class="redondo" data-paso="-1" aria-label="Jugador anterior">${icono("i-izq")}</button>
@@ -683,11 +682,7 @@ function vistaFicha(e, id) {
             ${est.encajados != null ? cifra(est.encajados, "Encajados") : ""}${cifra(est.amarillas, "Amarillas")}${cifra(est.rojas, "Rojas")}
             ${datos.edad != null ? cifra(datos.edad, "Edad") : ""}${datos.mvp ? cifra(datos.mvp, "MVP") : ""}
           </dl>
-          <h2 class="subtitulo">Jornada a jornada</h2>
-          ${est.totales ? vacio("La RFEF no publica en abierto las actas de División de Honor: hay totales de la temporada, pero no el detalle de cada jornada.") : tiraJornadas(est.jornadas)}
-          <p class="fuente">${est.totales
-            ? `Totales de la temporada: <a href="${esc(e.perfiles.url)}" target="_blank" rel="noopener">lapreferente.com</a> (web no oficial).`
-            : `Actas de la RFGF (futgal.es)${est.actas ? `, ${plural(est.actas, "acta")}` : ", pendientes de descargar"}.${actasSinGoleadores(e) ? ` ${actasSinGoleadores(e)}` : ""}`}</p>
+          ${est.totales ? "" : `<h2 class="subtitulo">Jornada a jornada</h2>${tiraJornadas(est.jornadas)}`}
         </div>
         ${prox.length ? `<h2 class="subtitulo">Próximos partidos</h2><div class="partidos">${prox.map((x) => tarjetaPartido(x)).join("")}</div>` : ""}
       </div>
@@ -800,7 +795,7 @@ function buscar(q) {
 // Pendiente: precios, ventajas y forma de pago los confirma el club.
 const contacto = (asunto) => CLUB.email
   ? `<a class="boton boton--oro" href="mailto:${esc(CLUB.email)}?subject=${encodeURIComponent(asunto)}">Escríbenos para hacerte socio</a>`
-  : `<p class="vacio">Forma de contacto pendiente de confirmar con el club.</p>`;
+  : "";
 const socios = () => `${cabeceraSimple("Hazte socio", `Cada carné sostiene a ${EQUIPOS.length} equipos de fútbol base.`)}
   <section class="seccion socio" aria-label="El carné">
     <div class="carne" aria-hidden="true">
@@ -810,7 +805,6 @@ const socios = () => `${cabeceraSimple("Hazte socio", `Cada carné sostiene a ${
     </div>
     <div class="articulo">
       <p>Con el carné del Ural apoyas a todos los equipos del club, de biberón a juvenil: material, desplazamientos, árbitros y entrenadores titulados.</p>
-      <p class="vacio">Precios y ventajas: pendiente de confirmar con el club.</p>
       ${contacto("Quiero hacerme socio")}
     </div>
   </section>`;
