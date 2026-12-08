@@ -230,7 +230,7 @@ function bloqueMio(lista, cat) {
   const sinPartido = mios.filter((e) => !suyos.some((p) => p.e === e));
   const titulo = mios.length === 1 ? `Tu equipo · ${esc(nombreEquipo(mios[0]))}` : "Tus equipos";
   return `<div class="centro-mio">
-    <h2 class="centro-grupo">${icono("i-estrella")} ${titulo}<small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
+    <h2 class="centro-grupo"><span>${icono("i-estrella")} ${titulo}</span><small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
     ${suyos.length ? `<ul>${suyos.map(filaCentro).join("")}</ul>` : ""}
     ${sinPartido.length ? `<p class="vacio">${esc(sinPartido.map(nombreEquipo).join(", ").replace(/, ([^,]*)$/, " y $1"))} no ${sinPartido.length === 1 ? "juega" : "juegan"} esta semana.</p>` : ""}
   </div>`;
