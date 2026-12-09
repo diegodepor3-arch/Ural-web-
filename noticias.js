@@ -1,14 +1,6 @@
 // Lo escribe el panel /admin (api/noticias.js) con un commit. Mejor no editarlo a mano.
 const NOTICIAS_ADMIN = [
  {
-  "id": "2026-12-09-primer-patrocinador",
-  "titulo": "Primer patrocinador",
-  "fecha": "2026-12-09",
-  "resumen": "ehfuighdusgsdsf",
-  "cuerpo": "ehfuighdusgsdsf",
-  "publicada": true
- },
- {
   "id": "2026-10-27-estrenamos-web",
   "fecha": "2026-10-27",
   "titulo": "El Ural Español estrena su nueva web",
