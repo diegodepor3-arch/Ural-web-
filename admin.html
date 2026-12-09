@@ -17,7 +17,9 @@
     .adm-cab img { width: 36px; }
     .adm-cab h1 { font-size: 1.125rem; line-height: 1.1; }
     .adm-cab h1 small { display: block; font: 600 0.75rem var(--letra); color: var(--suave); letter-spacing: 0; text-transform: none; }
-    .adm-cab .adm-fuera { margin-left: auto; min-height: 38px; padding: 0 14px; font-size: 0.875rem; }
+    .adm-cab .adm-fuera { min-height: 38px; padding: 0 14px; font-size: 0.875rem; }
+    .adm-web { margin-left: auto; display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel-2); color: var(--tinta); font: 700 0.875rem var(--letra); text-decoration: none; white-space: nowrap; }
+    @media (max-width: 420px) { .adm-cab h1 small { display: none; } }
 
     /* Piezas comunes */
     .adm button { min-height: 48px; padding: 0 20px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel-2); color: var(--tinta); font: 700 1rem var(--letra); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -123,6 +125,7 @@
     <header class="adm-cab">
       <img src="img/escudo.png" alt="" width="64" height="60">
       <h1>Panel del club <small>Ural Español</small></h1>
+      <a class="adm-web" href="/">← Volver a la web</a>
       <button class="adm-fuera" id="salir" type="button" hidden>Salir</button>
     </header>
 
