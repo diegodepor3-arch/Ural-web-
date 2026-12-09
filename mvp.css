@@ -1,5 +1,4 @@
 /* Centenario: verde botella y oro, Bebas Neue y Source Sans 3, el escudo manda. */
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap");
 :root { --bg: #0a261a; --panel: #0f3425; --panel-2: #174a34; --borde: #d8b24a40; --tinta: #f7f2e3; --suave: #c9d1bb; --acento: #e6bf52; --sobre-acento: #1c1500; --pos: #7fe0a0; --cam-a: #16703b; --cam-b: #0c4a26; --por-a: #e6bf52; --por-b: #b08c2c; --letra: "Source Sans 3", system-ui, sans-serif; --titulo: "Bebas Neue", sans-serif; --peso-titulo: 400; --tracking: 0.02em; --radio: 8px; --radio-p: 8px; --cab: 70px; --franja: #071c13; --cartel-fondo: #0f3425; --cartel-oscuro: #071c13; --cartel-acento: #e6bf52; --barra: #071c13; --barra-activo: #e6bf52; }
 .menu { background: #0a261a; border-bottom: 1px solid var(--acento); box-shadow: 0 3px 0 #0a261a, 0 4px 0 #e6bf5266; }
 .menu-marca img { width: 108px; margin-bottom: -58px; z-index: 2; filter: drop-shadow(0 6px 10px #0009); }

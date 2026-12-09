@@ -5,8 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ural Español C.F.</title>
   <meta name="description" content="Web oficial del Ural Español C.F. (Santa Lucía, A Coruña, desde 1929): los 23 equipos de fútbol base, de biberón a juvenil, con partidos, resultados, clasificaciones y plantillas.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a261a">
+  <link rel="canonical" href="https://ural-cf.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ural Español C.F.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://ural-cf.vercel.app/">
+  <meta property="og:title" content="Ural Español C.F. · Fútbol base desde 1929">
+  <meta property="og:description" content="Partidos, resultados, clasificaciones y plantillas de los 23 equipos del club, de biberón a juvenil.">
+  <meta property="og:image" content="https://ural-cf.vercel.app/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Escudo del Ural Español C.F.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Ural">
   <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="preload" href="img/escudo.png" as="image">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mvp.css">
 </head>
@@ -50,7 +69,7 @@
     <button class="menu-buscar" type="button" data-paleta aria-label="Buscar jugador o equipo"><svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg></button>
   </header>
 
-  <main id="app" tabindex="-1"></main>
+  <main id="app" tabindex="-1"><noscript><p style="padding:48px 24px;text-align:center">Para ver la web del Ural Español hay que activar JavaScript en el navegador.</p></noscript></main>
 
   <nav class="barra-movil" aria-label="Accesos rápidos">
     <a href="#/" data-seccion=""><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg>Inicio</a>
@@ -72,7 +91,7 @@
       <nav aria-label="Enlaces"><a id="pie-x" target="_blank" rel="noopener">X / Twitter</a><a id="pie-fed" target="_blank" rel="noopener">El club en la federación</a><a href="#/buscar">Buscar</a></nav>
     </div>
     <p id="pie-fuente"></p>
-    <p class="pie-creditos">Fotos de ambiente (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:UD_Ourense_-_Villalonga_CF,_lance_do_xogo_3.jpg">UD Ourense - Villalonga CF, lance do xogo 3</a>, Estevoaei, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Torre_de_H%C3%A9rcules_-_DivesGallaecia2012-62.jpg">Torre de Hércules - DivesGallaecia2012-62</a>, Luis Miguel Bugallo Sánchez (Lmbuga), CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_Galer%C3%ADas_07.JPG">A Coruña - Galerías 07</a>, Zarateman, CC0; <a href="https://commons.wikimedia.org/wiki/File:Galer%C3%ADas_(glazed_window_balconies),_A_Coru%C3%B1a,_Galicia,_Spain_(PPL1-Corrected)_2_julesvernex2.jpg">Galerías (glazed window balconies), A Coruña, Galicia, Spain</a>, Jules Verne Times Two, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Playa_de_El_Orz%C3%A1n_-_panoramio.jpg">Playa de El Orzán - panoramio</a>, Santi Garcia, CC BY 3.0; <a href="https://commons.wikimedia.org/wiki/File:R%C3%BAa_Real,_d%C3%ADa_de_lluvia_-_panoramio.jpg">Rúa Real, día de lluvia - panoramio</a>, carrodeguas, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Grass_roots_English_football_-_geograph.org.uk_-_4234422.jpg">Grass roots English football - geograph.org.uk - 4234422</a>, Fernweh, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Football_goal_net.jpg">Football goal net</a>, Santeri Viinamäki, CC BY-SA 4.0.</p>
+    <p class="pie-creditos">Fotos de ambiente (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Torre_de_H%C3%A9rcules_-_DivesGallaecia2012-62.jpg">Torre de Hércules - DivesGallaecia2012-62</a>, Luis Miguel Bugallo Sánchez (Lmbuga), CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Galer%C3%ADas_(glazed_window_balconies),_A_Coru%C3%B1a,_Galicia,_Spain_(PPL1-Corrected)_2_julesvernex2.jpg">Galerías (glazed window balconies), A Coruña, Galicia, Spain</a>, Jules Verne Times Two, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:R%C3%BAa_Real,_d%C3%ADa_de_lluvia_-_panoramio.jpg">Rúa Real, día de lluvia - panoramio</a>, carrodeguas, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Grass_roots_English_football_-_geograph.org.uk_-_4234422.jpg">Grass roots English football - geograph.org.uk - 4234422</a>, Fernweh, CC BY-SA 2.0.</p>
   </footer>
 
   <script src="data.js"></script>

@@ -21,14 +21,10 @@ const plural = (n, s, p = `${s}s`) => `${n} ${n === 1 ? s : p}`;
 
 // Fotos de A Coruña y del fútbol gallego (Wikimedia Commons, créditos en el pie). Ninguna es del club.
 const FOTO = {
-  red: { src: "assets/red-porteria.jpg", alt: "Red de una portería sobre el césped", w: 1600, h: 1200 },
-  niebla: { src: "assets/porteria-niebla.jpg", alt: "Portería de un campo de fútbol en la niebla", w: 1600, h: 1063 },
-  galerias: { src: "assets/a-coruna-galerias-07.jpg", alt: "Galerías de la Marina, A Coruña", w: 1600, h: 1200 },
-  galeriasDetalle: { src: "assets/galerias-glazed-window-balconies-a-coruna-galicia.jpg", alt: "Detalle de las galerías acristaladas de A Coruña", w: 1009, h: 1600 },
-  partido: { src: "assets/ud-ourense-villalonga-cf-lance-do-xogo.jpg", alt: "Partido de fútbol gallego: UD Ourense contra Villalonga", w: 1600, h: 958 },
-  torre: { src: "assets/torre-de-hercules-divesgallaecia2012-62.jpg", alt: "La Torre de Hércules, A Coruña", w: 1600, h: 1067 },
-  lluvia: { src: "assets/rua-real-dia-de-lluvia-panoramio.jpg", alt: "La Rúa Real de A Coruña en un día de lluvia", w: 1200, h: 1600 },
-  orzan: { src: "assets/playa-de-el-orzan-panoramio.jpg", alt: "Temporal en la playa del Orzán, A Coruña", w: 1600, h: 1200 },
+  niebla: { src: "assets/porteria-niebla.webp", alt: "Portería de un campo de fútbol en la niebla", w: 1600, h: 1063 },
+  galeriasDetalle: { src: "assets/galerias-glazed-window-balconies-a-coruna-galicia.webp", alt: "Detalle de las galerías acristaladas de A Coruña", w: 1009, h: 1600 },
+  torre: { src: "assets/torre-de-hercules-divesgallaecia2012-62.webp", alt: "La Torre de Hércules, A Coruña", w: 1600, h: 1067 },
+  lluvia: { src: "assets/rua-real-dia-de-lluvia-panoramio.webp", alt: "La Rúa Real de A Coruña en un día de lluvia", w: 1200, h: 1600 },
 };
 const foto = (f, cls = "", lazy = true) =>
   `<img class="${cls}" src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
