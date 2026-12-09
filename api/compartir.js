@@ -2,14 +2,13 @@
 // WhatsApp o Instagram muestren su foto y su título al compartirla; las personas pasan al momento a la web normal.
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// Lee un archivo de datos de la propia web (noticias.js u hoja.js) y devuelve la lista de noticias
-async function lista(origen, archivo, clave) {
+// Lee noticias.js de la propia web y devuelve la lista de noticias
+async function lista(origen) {
   try {
-    const r = await fetch(`${origen}/${archivo}`);
+    const r = await fetch(`${origen}/noticias.js`);
     if (!r.ok) return [];
     const t = await r.text();
-    const json = JSON.parse(t.slice(t.indexOf("=") + 1).trim().replace(/;\s*$/, ""));
-    return clave ? json[clave] || [] : json;
+    return JSON.parse(t.slice(t.indexOf("=") + 1).trim().replace(/;\s*$/, ""));
   } catch { return []; }
 }
 
@@ -17,8 +16,7 @@ module.exports = async (req, res) => {
   const origen = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
   const id = String(req.query.id || "");
   const ya = new Date().toISOString().slice(0, 16); // ponytail: compara en UTC; una programada puede asomar aquí 1-2 h antes que en la web
-  const ns = [...await lista(origen, "noticias.js"), ...await lista(origen, "hoja.js", "noticias")]
-    .filter((n) => n.publicada !== false && `${n.fecha}T${n.hora || "00:00"}` <= ya);
+  const ns = (await lista(origen)).filter((n) => n.publicada !== false && `${n.fecha}T${n.hora || "00:00"}` <= ya);
   const n = ns.find((x) => x.id === id);
   if (!n) { res.setHeader("Location", "/#/noticias"); return res.status(302).end(); }
 

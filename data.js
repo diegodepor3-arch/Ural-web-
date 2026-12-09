@@ -76,4 +76,4 @@ const HISTORIA = {
   ],
 };
 
-const NOTICIAS = []; // las noticias se publican desde /admin (noticias.js) o desde la hoja del club
+const NOTICIAS = []; // las noticias se publican desde /admin (noticias.js)

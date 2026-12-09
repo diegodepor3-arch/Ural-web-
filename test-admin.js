@@ -57,7 +57,7 @@ const llamar = (metodo, cuerpo, clave = "clave-buena") => new Promise((fin) => {
   const comp = require("./api/compartir.js");
   global.fetch = async (u) => ({ ok: true, text: async () => u.endsWith("noticias.js")
     ? `const NOTICIAS_ADMIN = ${JSON.stringify([{ id: "x", fecha: "2026-01-01", titulo: 'A "<b>"', resumen: "R", foto: "img/noticias/x.jpg" }, { id: "fut", fecha: "2099-01-01", titulo: "F" }])};`
-    : 'const HOJA = {"noticias": []};' });
+    : "" });
   const html = await new Promise((fin) => comp({ headers: { host: "ural.test" }, query: { id: "x" } },
     { setHeader() {}, end: fin, status() { return this; } }));
   assert.match(html, /og:image" content="https:\/\/ural.test\/img\/noticias\/x.jpg"/); assert.ok(!html.includes("<b>"));

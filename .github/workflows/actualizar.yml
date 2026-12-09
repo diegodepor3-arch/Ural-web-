@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: [federacion.js, escudos.js, "img/escudos/**", ".cache/**", hoja.js, "img/hoja/**", noticias.js, "img/noticias/**"]
+    paths-ignore: [federacion.js, escudos.js, "img/escudos/**", ".cache/**", noticias.js, "img/noticias/**"]
 concurrency:
   group: actualizar  # nunca dos a la vez
   cancel-in-progress: false
@@ -26,7 +26,7 @@ jobs:
       - run: python actualizar.py plantillas  # primero la plantilla de los equipos que no la tienen
         continue-on-error: true
       - run: python actualizar.py
-        continue-on-error: true  # si futgal bloquea, se guardan igual los cambios de la hoja
+        continue-on-error: true  # si futgal bloquea, se guardan igual los equipos ya descargados
       - run: python escudos.py
         continue-on-error: true  # si falla, se suben igual los datos; los escudos se intentan la próxima hora
       - run: |

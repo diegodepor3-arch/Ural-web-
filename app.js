@@ -1,26 +1,14 @@
 // Protección de menores: solo estas categorías muestran foto, diga lo que diga data.js.
 const CATEGORIAS_CON_FOTO = new Set(["juvenil"]);
 
-// Noticias: las del panel /admin (noticias.js) mandan, luego las de la hoja y por último las de data.js (mismo id = la primera)
+// Noticias: las del panel /admin (noticias.js), y después las de data.js (mismo id = la primera)
 {
   // Borradores fuera; las programadas (fecha y hora futuras) aparecen solas al llegar su hora, al recargar la página
   const ya = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const admin = typeof NOTICIAS_ADMIN !== "undefined" ? NOTICIAS_ADMIN.filter((n) => n.publicada !== false && `${n.fecha}T${n.hora || "00:00"}` <= ya) : [];
-  const hoja = typeof HOJA !== "undefined" ? HOJA.noticias : [];
   const vistas = new Set();
-  const todas = [...admin, ...hoja, ...NOTICIAS].filter((n) => !vistas.has(n.id) && vistas.add(n.id));
+  const todas = [...admin, ...NOTICIAS].filter((n) => !vistas.has(n.id) && vistas.add(n.id));
   NOTICIAS.splice(0, NOTICIAS.length, ...todas.sort((a, b) => Boolean(b.destacada) - Boolean(a.destacada) || b.fecha.localeCompare(a.fecha)));
-}
-
-// Lo que el club escribe en su hoja de Google (hoja.js, lo genera actualizar.py cada hora) manda sobre data.js
-if (typeof HOJA !== "undefined") {
-  Object.assign(CLUB, HOJA.club);
-  for (const [id, x] of Object.entries(HOJA.extra)) {
-    const e = (EXTRA[id] ||= {});
-    e.videos = x.videos || e.videos || [];
-    e.jugadores = { ...e.jugadores, ...x.jugadores };
-    e.fotos = { ...e.fotos, ...x.fotos };
-  }
 }
 
 const app = document.getElementById("app");
