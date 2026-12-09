@@ -25,9 +25,9 @@ CLUB = 1023  # Ural Español C.F. en futgal
 TEMPORADA = 22  # 2026-2027 (código interno de futgal)
 INICIO_TEMPORADA = "2026-07-01"  # partidos anteriores son de otra temporada (cambiar junto con TEMPORADA)
 # Hoja de Google donde el club escribe noticias, vídeos, datos de jugadores y del club (compartida "cualquiera con el enlace: lector")
-HOJA_ID = "1Kz8ZsDzWaAo07bvQDYqTv7tF-NlbZm8ZotTOIIvxOQc"
+HOJA_ID = "1RhUX8ZfoJ9S1P13IaD72EXphT9bIRDuCevlREPH3KNQ"  # carpeta WEBS > Ural (09/12/2026)
 # Hoja de respuestas del formulario «Publicar en la web del Ural» (vacío: aún no está vinculada)
-FORMULARIO_ID = "10ZPRyCmf-t_CGToB_plbOt-e5NlweA4ib2KLmuBfW44"
+FORMULARIO_ID = ""  # pendiente: vincular el formulario con una hoja de respuestas nueva
 MAX_ACTAS = int(os.environ.get("MAX_ACTAS", 5))  # actas nuevas por equipo y ejecución
 
 jar = http.cookiejar.CookieJar()
