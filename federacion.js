@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-09T12:37";
+const ACTUALIZADO = "2026-12-09T12:55";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -8571,7 +8571,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-09T02:45"
+  "descargado": "2026-12-09T12:53"
  },
  {
   "id": "alevin-a",
@@ -9053,10 +9053,10 @@ const EQUIPOS = [
   "competicion": "Alevin F-7 - Primera Futgal · A Coruña | Grupo Unico",
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=26991572&codcompeticion=26991566",
   "escudos": {
-   "S. D. ACEA DE AMA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001546559_IMG_20250120_WA0026.png",
-   "SPORTING CAMBRE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801589_ESCUDO_ESPORTING_CAMBRE.jpg",
    "SAN TIRSO S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
    "FABRIL F.C.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196159_EscudoFabrilFC_color.png",
+   "S. D. ACEA DE AMA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001546559_IMG_20250120_WA0026.png",
+   "SPORTING CAMBRE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801589_ESCUDO_ESPORTING_CAMBRE.jpg",
    "U.D. CARRAL": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001484347_Carral.jpg",
    "SANTA CRUZ C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000901695_EscudoSantaExpandido_002.jpg",
    "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png",
@@ -9570,7 +9570,7 @@ const EQUIPOS = [
    "Diego Canoura Seisdedos": 3,
    "Hugo Bodelón Rubio": 11
   },
-  "descargado": "2026-12-09T02:46"
+  "descargado": "2026-12-09T12:53"
  },
  {
   "id": "alevin-b",
@@ -10171,7 +10171,7 @@ const EQUIPOS = [
    "Álvaro Grande Pedreira": 3,
    "Paulo Iglesias Botana": 11
   },
-  "descargado": "2026-12-09T02:46"
+  "descargado": "2026-12-09T12:54"
  },
  {
   "id": "alevin-c",
@@ -10771,7 +10771,7 @@ const EQUIPOS = [
    "Martín Álvarez Arrojo": 16,
    "Luis Pesqueira Esteve De Miguel": 18
   },
-  "descargado": "2026-12-09T12:05"
+  "descargado": "2026-12-09T12:54"
  },
  {
   "id": "alevin-d",
@@ -11359,7 +11359,7 @@ const EQUIPOS = [
    "Alejandro Álvarez Buceta": 14,
    "Pablo Bello Caamaño": 16
   },
-  "descargado": "2026-12-09T12:05"
+  "descargado": "2026-12-09T12:54"
  },
  {
   "id": "alevin-e",
@@ -11955,7 +11955,7 @@ const EQUIPOS = [
    "Gael Platas González": 16,
    "Martiño Teixeira Vega": 9
   },
-  "descargado": "2026-12-09T12:06"
+  "descargado": "2026-12-09T12:54"
  },
  {
   "id": "benjamin-a",
@@ -12990,7 +12990,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-09T12:06"
+  "descargado": "2026-12-09T12:55"
  },
  {
   "id": "benjamin-b",
