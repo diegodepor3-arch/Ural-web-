@@ -1,11 +1,17 @@
 // Protección de menores: solo estas categorías muestran foto, diga lo que diga data.js.
 const CATEGORIAS_CON_FOTO = new Set(["juvenil"]);
 
+// Noticias: las del panel /admin (noticias.js) mandan, luego las de la hoja y por último las de data.js (mismo id = la primera)
+{
+  const admin = typeof NOTICIAS_ADMIN !== "undefined" ? NOTICIAS_ADMIN.filter((n) => n.publicada !== false) : [];
+  const hoja = typeof HOJA !== "undefined" ? HOJA.noticias : [];
+  const vistas = new Set();
+  const todas = [...admin, ...hoja, ...NOTICIAS].filter((n) => !vistas.has(n.id) && vistas.add(n.id));
+  NOTICIAS.splice(0, NOTICIAS.length, ...todas.sort((a, b) => b.fecha.localeCompare(a.fecha)));
+}
+
 // Lo que el club escribe en su hoja de Google (hoja.js, lo genera actualizar.py cada hora) manda sobre data.js
 if (typeof HOJA !== "undefined") {
-  // Las de la hoja, más las fijas de data.js que la hoja no repita (por id)
-  const fijas = NOTICIAS.filter((n) => !HOJA.noticias.some((h) => h.id === n.id));
-  NOTICIAS.splice(0, NOTICIAS.length, ...[...HOJA.noticias, ...fijas].sort((a, b) => b.fecha.localeCompare(a.fecha)));
   Object.assign(CLUB, HOJA.club);
   for (const [id, x] of Object.entries(HOJA.extra)) {
     const e = (EXTRA[id] ||= {});

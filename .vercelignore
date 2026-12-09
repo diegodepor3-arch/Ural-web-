@@ -8,3 +8,4 @@ PRODUCT.md
 __pycache__
 .taste-skill
 .playwright-cli
+test-admin.js

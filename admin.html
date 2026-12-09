@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Noticias · Ural Español C.F.</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 0 !important; }
+    .adm { max-width: 860px; margin: 0 auto; padding: 32px var(--m) 80px; }
+    .adm-cab { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .adm-cab img { width: 44px; }
+    .adm-cab h1 { font-size: 1.6rem; }
+    .adm-cab .adm-fuera { margin-left: auto; }
+    .adm-caja { background: var(--panel); border-radius: var(--radio); padding: 22px; margin-bottom: 22px; }
+    .adm h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .adm label { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; font-size: 0.9375rem; }
+    .adm label small { font-weight: 400; color: var(--suave); }
+    .adm input[type=text], .adm input[type=password], .adm input[type=date], .adm textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--borde); border-radius: 10px; background: var(--bg); color: var(--tinta); font: 400 1rem/1.5 var(--letra); }
+    .adm textarea { resize: vertical; }
+    .adm-fila { display: grid; grid-template-columns: 1fr 180px; gap: 14px; }
+    .adm-check { display: flex !important; align-items: center; gap: 10px !important; }
+    .adm-check input { width: 20px; height: 20px; accent-color: var(--acento); }
+    .adm button { min-height: 44px; padding: 0 18px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel-2); font-weight: 700; cursor: pointer; }
+    .adm button.prin { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+    .adm button.peligro { color: var(--neg); }
+    .adm button:disabled { opacity: 0.5; cursor: wait; }
+    .adm-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+    .adm-msg { margin-top: 14px; font-weight: 600; }
+    .adm-msg.ok { color: var(--pos); } .adm-msg.mal { color: var(--neg); }
+    .adm-lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--borde); }
+    .adm-lista li:first-child { border-top: 0; }
+    .adm-lista time, .adm-lista .estado { color: var(--suave); font-size: 0.875rem; }
+    .adm-lista .borrador { color: var(--emp); }
+    .adm-lista .acciones { grid-row: span 2; display: flex; gap: 8px; }
+    .adm-foto img { max-height: 180px; width: auto; border-radius: 10px; margin-bottom: 10px; }
+    @media (max-width: 560px) { .adm-fila { grid-template-columns: 1fr; } .adm-lista li { grid-template-columns: 1fr; } .adm-lista .acciones { grid-row: auto; } }
+  </style>
+</head>
+<body>
+  <main class="adm">
+    <header class="adm-cab">
+      <img src="img/escudo.png" alt="" width="64" height="60">
+      <h1>Noticias · Admin</h1>
+      <button class="adm-fuera" id="salir" type="button" hidden>Salir</button>
+    </header>
+
+    <form class="adm-caja" id="login">
+      <h2>Entrar</h2>
+      <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
+      <button class="prin" type="submit">Entrar</button>
+      <p class="adm-msg" role="status"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <form class="adm-caja" id="editor">
+        <h2 id="editor-t">Nueva noticia</h2>
+        <div class="adm-fila">
+          <label>Título<input type="text" name="titulo" maxlength="160" required></label>
+          <label>Fecha<input type="date" name="fecha" required></label>
+        </div>
+        <label>Resumen <small>Lo que se ve en la lista de noticias. Si lo dejas vacío se usa el principio del texto.</small>
+          <textarea name="resumen" rows="2" maxlength="300"></textarea></label>
+        <label>Texto <small>Deja una línea en blanco entre párrafos.</small>
+          <textarea name="cuerpo" rows="12" maxlength="20000" required></textarea></label>
+        <div class="adm-foto">
+          <label>Foto <small>Opcional. Se reduce sola antes de subirla.</small><input type="file" name="foto" accept="image/*"></label>
+          <img id="vista" alt="Vista previa de la foto" hidden>
+          <label class="adm-check" id="quitar-l" hidden><input type="checkbox" name="quitarFoto"> Quitar la foto</label>
+        </div>
+        <label class="adm-check"><input type="checkbox" name="publicada" checked> Publicada <small>(desmarca para guardarla como borrador)</small></label>
+        <div class="adm-botones">
+          <button class="prin" type="submit">Guardar</button>
+          <button type="button" id="nueva">Vaciar / nueva</button>
+        </div>
+        <p class="adm-msg" role="status"></p>
+      </form>
+
+      <section class="adm-caja">
+        <h2>Noticias publicadas desde aquí</h2>
+        <ul class="adm-lista" id="lista"></ul>
+        <p class="adm-msg"><small>Las noticias de la hoja de Google del club se siguen gestionando en la hoja.</small></p>
+      </section>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
