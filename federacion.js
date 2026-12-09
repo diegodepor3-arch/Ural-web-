@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-09T02:46";
+const ACTUALIZADO = "2026-12-09T12:07";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -10771,7 +10771,7 @@ const EQUIPOS = [
    "Martín Álvarez Arrojo": 16,
    "Luis Pesqueira Esteve De Miguel": 18
   },
-  "descargado": "2026-12-08T20:11"
+  "descargado": "2026-12-09T12:05"
  },
  {
   "id": "alevin-d",
@@ -11359,7 +11359,7 @@ const EQUIPOS = [
    "Alejandro Álvarez Buceta": 14,
    "Pablo Bello Caamaño": 16
   },
-  "descargado": "2026-12-08T20:11"
+  "descargado": "2026-12-09T12:05"
  },
  {
   "id": "alevin-e",
@@ -11955,7 +11955,7 @@ const EQUIPOS = [
    "Gael Platas González": 16,
    "Martiño Teixeira Vega": 9
   },
-  "descargado": "2026-12-08T20:15"
+  "descargado": "2026-12-09T12:06"
  },
  {
   "id": "benjamin-a",
@@ -12990,7 +12990,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-08T20:15"
+  "descargado": "2026-12-09T12:06"
  },
  {
   "id": "benjamin-b",
@@ -13587,7 +13587,7 @@ const EQUIPOS = [
    "Bruno Castro Rial Pena": 2,
    "Matias Regueiro Callau": 3
   },
-  "descargado": "2026-12-08T20:15"
+  "descargado": "2026-12-09T12:06"
  },
  {
   "id": "benjamin-c",
@@ -14140,7 +14140,7 @@ const EQUIPOS = [
    "Danilo Molina Rocha": 14,
    "Jorge Fernández De Tejera Mosquera": 1
   },
-  "descargado": "2026-12-08T20:16"
+  "descargado": "2026-12-09T12:06"
  },
  {
   "id": "prebenjamin-a",
@@ -14399,8 +14399,8 @@ const EQUIPOS = [
    },
    {
     "jornada": 9,
-    "fecha": "2026-12-12",
-    "hora": "",
+    "fecha": "2026-12-11",
+    "hora": "18:00",
     "local": false,
     "rival": "SANTA MARIA DEL MAR",
     "resultado": "",
@@ -14920,7 +14920,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-08T20:16"
+  "descargado": "2026-12-09T12:07"
  },
  {
   "id": "prebenjamin-b",
