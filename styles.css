@@ -441,6 +441,7 @@ button.pastilla { border: 0; cursor: pointer; color: inherit; }
 .banda-dentro { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px 32px; align-items: center; max-width: var(--ancho); margin: 0 auto; padding: 18px var(--m); }
 .banda-fecha { display: grid; gap: 1px; }
 .banda-fecha small { font-weight: 600; opacity: 0.85; }
+.banda-fecha small a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .banda-fecha b { font: var(--peso-titulo) 1.5rem/1.1 var(--titulo); text-transform: var(--mayus); }
 .banda-cruce { display: flex; align-items: center; gap: 14px; }
 .banda-cruce strong { font: var(--peso-titulo) clamp(1.5rem, 1rem + 1.6vw, 2.5rem)/1 var(--titulo); text-transform: var(--mayus); }

@@ -104,15 +104,16 @@ def lista_personas(s, titulo):
     return [nombre_persona(texto(td)) for td in re.findall(r"<td>(.*?)</t[dr]>", m.group(1), flags=re.S)] if m else []
 
 
-def competicion_actual(cod):
+def competiciones(cod):
+    """Ligas del equipo en futgal, en el orden de la web: 1ª fase, 2ª fase… (sin copas ni torneos amistosos)."""
     s = get(f"{BASE}NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo={cod}&codtemporada={TEMPORADA}")
     temporada = s[s.find("</thead>"):].split("</table>")[0]
+    out = []
     for f in filas(temporada):
         m = re.search(r"codcompeticion=(\d+)'>(.*?)</a>.*?codgrupo=(\d+)'>(.*?)</a>", f, flags=re.S)
-        # La liga, no copas ni torneos amistosos
         if m and not re.search(r"COPA|TORNEO|NO OFICIAL|ELIMINATORIA", texto(m.group(2)).upper()):
-            return m.group(1), texto(m.group(2)), m.group(3), texto(m.group(4))
-    return None
+            out.append((m.group(1), texto(m.group(2)), m.group(3), texto(m.group(4))))
+    return out
 
 
 def clasificacion(comp, grupo):
@@ -446,7 +447,16 @@ def descargar_equipo(cod, nombre, cat, anterior=None):
     e = equipo_basico(cod, nombre, cat)
     e.update(plantilla=lista_personas(ficha, "Jugadores"), entrenadores=lista_personas(ficha, "cnicos"),
              delegados=lista_personas(ficha, "Delegados"))
-    comp = competicion_actual(cod)
+    # La fase más reciente que tenga partidos de esta temporada: al acabar la 1ª fase, futgal añade la 2ª debajo.
+    # futgal a veces devuelve competiciones de otra temporada (p. ej. la de 2021 de un equipo que este año no está
+    # inscrito): si ningún partido es de esta temporada, no vale
+    comp = None
+    for cand in reversed(competiciones(cod)):
+        ps = partidos(cod, cand[2])
+        if any(p["fecha"] >= INICIO_TEMPORADA for p in ps):
+            comp, e["partidos"] = cand, ps
+            break
+        print("  competición sin partidos de esta temporada, se descarta:", cand[1], cand[3])
     if not comp and "DIVISION DE HONOR JUVENIL" in cat.upper():
         try:
             juvenil_division_honor(e)
@@ -459,14 +469,6 @@ def descargar_equipo(cod, nombre, cat, anterior=None):
                     e[k] = anterior[k]
     if comp:
         cc, cnombre, grupo, gnombre = comp
-        e["partidos"] = partidos(cod, grupo)
-        # futgal a veces devuelve una competición de otra temporada (p. ej. la de 2021 de un equipo que este año
-        # no está inscrito, o un torneo de Navidad del año pasado): si ningún partido es de esta temporada, no vale
-        if not any(p["fecha"] >= INICIO_TEMPORADA for p in e["partidos"]):
-            print("  competición de otra temporada, se descarta:", cnombre)
-            e["partidos"] = []
-            comp = None
-    if comp:
         e["competicion"] = f"{cnombre.title()} · {gnombre.title()}"
         e["urlClasificacion"] = f"https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo={grupo}&codcompeticion={cc}"
         e["clasificacion"] = clasificacion(cc, grupo)
@@ -474,7 +476,9 @@ def descargar_equipo(cod, nombre, cat, anterior=None):
         if proximo:
             completar_proximo(proximo, cod, cc, grupo, e)
         # actas de todas las categorías: estadísticas y dorsal de cada jugador
-        e["actas"] = actas(cod, cc, grupo, [p for p in e["partidos"] if p["resultado"]], (anterior or {}).get("actas"))
+        # Las actas van por número de jornada: al cambiar de fase (otro grupo) las de la fase anterior no valen
+        previas = (anterior or {}).get("actas") if f"codgrupo={grupo}&" in (anterior or {}).get("urlClasificacion", "") else None
+        e["actas"] = actas(cod, cc, grupo, [p for p in e["partidos"] if p["resultado"]], previas)
         e["dorsales"] = dorsales(e["actas"])
     e["descargado"] = datetime.now().isoformat(timespec="minutes")
     return e

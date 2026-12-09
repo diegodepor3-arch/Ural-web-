@@ -2,15 +2,14 @@
 function datosPortada() {
   const { esta, pasada } = semanas();
   const principal = equipo(PRINCIPAL), pp = principal && proximo(principal);
-  return { esta, pasada, principal, pp: pp && { ...pp, e: principal }, pendientes: esta.filter((p) => !p.resultado),
+  // Cuenta atrás: el partido más cercano de los equipos que sigue el visitante; si no sigue ninguno (o no juegan), el del primer equipo
+  const mio = seguidos().map(equipo).filter(Boolean).map((e) => proximo(e) && { ...proximo(e), e, mio: true }).filter(Boolean)
+    .sort((a, b) => (a.fecha + (a.hora || "99")).localeCompare(b.fecha + (b.hora || "99")))[0];
+  return { esta, pasada, principal, pp: mio || (pp && { ...pp, e: principal }), pendientes: esta.filter((p) => !p.resultado),
     pos: principal ? filaPropia(principal) : -1, ganados: pasada.filter((p) => marcador(p).res === "G").length,
     goles: pasada.reduce((s, p) => s + marcador(p).nos, 0) };
 }
 const seccionNoticias = () => `<section class="bloque" aria-labelledby="not-t"><div class="bloque-cab"><h2 class="titulo" id="not-t">Noticias</h2><a href="#/noticias">Ver todas</a></div>${listaNoticias(NOTICIAS.slice(0, 3))}</section>`;
-const miFranja = () => seguidos().map(equipo).map((e) => {
-  const p = proximo(e);
-  return `<a class="mi-franja" href="${rutaEquipo(e)}"><span>Tu equipo</span><b>${esc(nombreEquipo(e))}</b><span>${p ? `${esc(mayus(fechaCorta(p.fecha)))}${p.hora ? ` · ${esc(p.hora)}` : ""} · ${esc(cruce(p))}` : "Sin partidos pendientes"}</span></a>`;
-}).join("");
 function alPintarPortada() {}
 // Cabecera: la franja anuncia el próximo partido y Equipos despliega los 23 equipos
 function cabeceraComun() {
@@ -51,7 +50,6 @@ function inicio() {
     ${seccionVideos(VIDEOS.filter(enDirecto), "En directo", "bloque")}
     ${d.pp ? bandaPartido(d.pp) : ""}
     ${cinta(mioPrimero(d.pasada.concat(d.pendientes)))}
-    ${miFranja()}
     <section class="bloque" data-pestanas aria-labelledby="pes-t">
       <h2 class="titulo" id="pes-t">Esta semana</h2>
       <div class="pestanas" role="tablist">
