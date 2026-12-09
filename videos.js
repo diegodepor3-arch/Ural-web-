@@ -4,7 +4,7 @@ const VIDEOS_ADMIN = [
   "id": "2026-12-09-cadete-a-vs-celta",
   "titulo": "cadete A vs CELTA",
   "url": "https://www.youtube.com/watch?v=4yPBZtMpNis&pp=ygUHdXJhbCBjZg%3D%3D",
-  "tipo": "directo",
+  "tipo": "partido",
   "fecha": "2026-12-09",
   "publicada": true,
   "hora": "14:38",
