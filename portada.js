@@ -2,15 +2,33 @@
 function datosPortada() {
   const { esta, pasada } = semanas();
   const principal = equipo(PRINCIPAL), pp = principal && proximo(principal);
-  // Cuenta atrás: el partido más cercano de los equipos que sigue el visitante; si no sigue ninguno (o no juegan), el del primer equipo
-  const mio = seguidos().map(equipo).filter(Boolean).map((e) => proximo(e) && { ...proximo(e), e, mio: true }).filter(Boolean)
-    .sort((a, b) => (a.fecha + (a.hora || "99")).localeCompare(b.fecha + (b.hora || "99")))[0];
-  return { esta, pasada, principal, pp: mio || (pp && { ...pp, e: principal }), pendientes: esta.filter((p) => !p.resultado),
+  // Cuenta atrás: los próximos partidos de los equipos que sigue el visitante (el más cercano primero);
+  // si no sigue ninguno (o no les queda partido), el del primer equipo
+  const mios = seguidos().map(equipo).filter(Boolean).map((e) => proximo(e) && { ...proximo(e), e, mio: true }).filter(Boolean)
+    .sort((a, b) => (a.fecha + (a.hora || "99")).localeCompare(b.fecha + (b.hora || "99")));
+  return { esta, pasada, principal, bandas: mios.length ? mios : pp ? [{ ...pp, e: principal }] : [], pendientes: esta.filter((p) => !p.resultado),
     pos: principal ? filaPropia(principal) : -1, ganados: pasada.filter((p) => marcador(p).res === "G").length,
     goles: pasada.reduce((s, p) => s + marcador(p).nos, 0) };
 }
 const seccionNoticias = () => `<section class="bloque" aria-labelledby="not-t"><div class="bloque-cab"><h2 class="titulo" id="not-t">Noticias</h2><a href="#/noticias">Ver todas</a></div>${listaNoticias(NOTICIAS.slice(0, 3))}</section>`;
-function alPintarPortada() {}
+// Varias bandas (sigues más de un equipo): carrusel con desplazamiento nativo; avanza solo cada 6 s y con los puntos
+const bandas = (ps) => ps.length < 2 ? ps.map(bandaPartido).join("") : `<div class="bandas" aria-roledescription="carrusel">
+  <div class="bandas-pista">${ps.map(bandaPartido).join("")}</div>
+  <p class="bandas-puntos">${ps.map((p, i) => `<button type="button" data-banda="${i}" aria-label="${esc(nombreEquipo(p.e))}" aria-current="${i === 0}"></button>`).join("")}</p></div>`;
+let girarBandas;
+function alPintarPortada() {
+  clearInterval(girarBandas);
+  const c = app.querySelector(".bandas");
+  if (!c) return;
+  const pista = c.querySelector(".bandas-pista"), puntos = [...c.querySelectorAll("[data-banda]")];
+  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  const ir = (i) => pista.scrollTo({ left: i * pista.clientWidth, behavior: "smooth" });
+  pista.addEventListener("scroll", () => puntos.forEach((b, i) => b.setAttribute("aria-current", i === actual())), { passive: true });
+  puntos.forEach((b, i) => b.addEventListener("click", () => { clearInterval(girarBandas); ir(i); }));
+  // Se para al tocarlo, y si el visitante prefiere menos movimiento no gira solo
+  pista.addEventListener("pointerdown", () => clearInterval(girarBandas), { once: true });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) girarBandas = setInterval(() => ir((actual() + 1) % puntos.length), 6000);
+}
 // Cabecera: la franja anuncia el próximo partido y Equipos despliega los 23 equipos
 function cabeceraComun() {
   const j = equipo(PRINCIPAL), p = j && proximo(j);
@@ -48,7 +66,7 @@ function inicio() {
       </div>
     </section>
     ${seccionVideos(VIDEOS.filter(enDirecto), "En directo", "bloque")}
-    ${d.pp ? bandaPartido(d.pp) : ""}
+    ${bandas(d.bandas)}
     ${cinta(mioPrimero(d.pasada.concat(d.pendientes)))}
     <section class="bloque" data-pestanas aria-labelledby="pes-t">
       <h2 class="titulo" id="pes-t">Esta semana</h2>

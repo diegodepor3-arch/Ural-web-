@@ -448,6 +448,16 @@ button.pastilla { border: 0; cursor: pointer; color: inherit; }
 .banda-cruce i { font-style: normal; opacity: 0.75; }
 .banda-cruce .escudo { flex: none; width: 56px; height: 56px; }
 .banda .cuenta { justify-self: end; }
+.bandas { position: relative; margin-top: 24px; background: var(--acento); }
+.bandas-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bandas-pista::-webkit-scrollbar { display: none; }
+.bandas .banda { flex: 0 0 100%; margin-top: 0; scroll-snap-align: start; }
+.bandas .banda-dentro { padding-bottom: 30px; }
+.bandas-puntos { position: absolute; inset: auto 0 10px; display: flex; justify-content: center; gap: 8px; }
+.bandas-puntos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--sobre-acento); opacity: 0.3; cursor: pointer; transition: width 0.2s, opacity 0.2s; }
+.bandas-puntos button[aria-current=true] { width: 22px; opacity: 0.85; }
+.bandas-puntos button::after { content: ""; position: absolute; inset: -10px -4px; } /* zona táctil mayor que el punto */
+.bandas-puntos button { position: relative; }
 .banda .cuenta span { background: #0000001f; }
 .banda .cuenta b, .banda .cuenta small { color: inherit; }
 .paneles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: var(--ancho); margin: 28px auto 0; padding: 0 var(--m); }
