@@ -111,7 +111,7 @@ a.partido:hover { transform: translateY(-3px); }
 .cinta-item small { display: block; font-size: 0.75rem; color: var(--suave); }
 .cinta-item i { font-style: normal; color: var(--suave); }
 @keyframes cinta { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cinta-pista, .en-vivo::before { animation: none; } }
 
 /* Semana y categorías */
 .semana-cats, .categorias { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
@@ -303,6 +303,14 @@ a.partido:hover { transform: translateY(-3px); }
 @media (max-width: 760px) { .socio { grid-template-columns: 1fr; } }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radio); }
+.video figcaption { display: grid; gap: 2px; margin-top: 8px; }
+.video figcaption small { color: var(--suave); font-size: 0.8125rem; }
+.video--vivo iframe { outline: 3px solid #e53935; outline-offset: 2px; }
+.en-vivo { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; background: #e53935; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.en-vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: latido 1.2s infinite; }
+@keyframes latido { 50% { opacity: 0.2; } }
+.video-fuera { display: grid; place-content: center; justify-items: center; gap: 6px; aspect-ratio: 16 / 9; border-radius: var(--radio); background: var(--panel-2); color: var(--tinta); font-weight: 700; text-decoration: none; }
+.video-fuera span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: 1.4rem; }
 .donde-etiqueta { display: block; margin-bottom: 6px; color: var(--suave); font-weight: 600; }
 .donde-select { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--borde); border-radius: 14px; background: var(--panel-2); color: var(--tinta); font: 600 1rem var(--letra); cursor: pointer; }
 .donde-select option, .donde-select optgroup { background: var(--panel); color: var(--tinta); }

@@ -1,4 +1,4 @@
-// Panel de noticias: habla con api/noticias.js, que hace el commit en GitHub (Vercel republica en ~1 minuto).
+// Panel de noticias y vídeos: habla con api/noticias.js, que hace el commit en GitHub (Vercel republica en ~1 minuto).
 const $ = (s) => document.querySelector(s);
 const login = $("#login"), panel = $("#panel"), editor = $("#editor"), lista = $("#lista"), vista = $("#vista");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -11,7 +11,7 @@ const nombreEquipo = (e) => {
   return e.categoria === "veteranos" ? "Veteranos" : `${c ? c.singular : e.categoria} ${e.letra}${mod}`;
 };
 const DIA = 86400000;
-function opcionesPartido(equipoId, elegido = "") {
+function opcionesPartido(equipoId, elegido = "", form = editor) {
   const hoyMs = Date.now();
   const ps = EQUIPOS.filter((e) => !equipoId || e.id === equipoId).flatMap((e) => e.partidos
     .filter((p) => Math.abs(Date.parse(p.fecha) - hoyMs) <= 60 * DIA)
@@ -19,12 +19,22 @@ function opcionesPartido(equipoId, elegido = "") {
     .sort((a, b) => b.v.split("|")[1].localeCompare(a.v.split("|")[1]));
   // Si la noticia ya tenía un partido fuera de la ventana de ±60 días, se conserva en la lista
   if (elegido && !ps.some((p) => p.v === elegido)) ps.unshift({ v: elegido, t: elegido.replace("|", " · ") });
-  editor.partido.innerHTML = `<option value="">Ninguno</option>${ps.map((p) => `<option value="${esc(p.v)}">${esc(p.t)}</option>`).join("")}`;
-  editor.partido.value = elegido;
+  form.partido.innerHTML = `<option value="">Ninguno</option>${ps.map((p) => `<option value="${esc(p.v)}">${esc(p.t)}</option>`).join("")}`;
+  form.partido.value = elegido;
 }
-editor.equipo.insertAdjacentHTML("beforeend", EQUIPOS.map((e) => `<option value="${esc(e.id)}">${esc(nombreEquipo(e))}</option>`).join(""));
-editor.equipo.addEventListener("change", () => opcionesPartido(editor.equipo.value));
-editor.partido.addEventListener("change", () => { if (editor.partido.value && !editor.equipo.value) { const id = editor.partido.value.split("|")[0]; editor.equipo.value = id; opcionesPartido(id, editor.partido.value); } });
+const editorV = $("#editor-v"), listaV = $("#lista-v");
+const catDe = (id) => (EQUIPOS.find((e) => e.id === id) || {}).categoria || "";
+for (const f of [editor, editorV]) {
+  f.equipo.insertAdjacentHTML("beforeend", EQUIPOS.map((e) => `<option value="${esc(e.id)}">${esc(nombreEquipo(e))}</option>`).join(""));
+  f.equipo.addEventListener("change", () => { opcionesPartido(f.equipo.value, "", f); if (f === editorV && f.equipo.value) f.categoria.value = catDe(f.equipo.value); });
+  f.partido.addEventListener("change", () => {
+    if (!f.partido.value || f.equipo.value) return;
+    const id = f.partido.value.split("|")[0]; f.equipo.value = id; opcionesPartido(id, f.partido.value, f);
+    if (f === editorV) f.categoria.value = catDe(id);
+  });
+}
+editorV.categoria.insertAdjacentHTML("beforeend", CATEGORIAS.filter((c) => EQUIPOS.some((e) => e.categoria === c.id)).map((c) => `<option value="${c.id}">${esc(c.nombre)}</option>`).join(""));
+editorV.categoria.addEventListener("change", () => { if (editorV.equipo.value && catDe(editorV.equipo.value) !== editorV.categoria.value) { editorV.equipo.value = ""; opcionesPartido("", "", editorV); } });
 const modoExterna = () => {
   const ext = editor.externa.checked;
   $("#externa-campos").hidden = !ext; $("#cuerpo-l").hidden = ext;
@@ -33,7 +43,7 @@ const modoExterna = () => {
 editor.externa.addEventListener("change", modoExterna);
 const rutaFoto = (f) => /^https?:/.test(f) ? f : `/${f}`;
 let clave = sessionStorage.getItem("ural-admin") || "";
-let noticias = [], editando = null;
+let noticias = [], editando = null, videos = [], editandoV = null;
 
 let borrarAviso;
 const aviso = (form, txt, ok, segundos = 0) => {
@@ -41,18 +51,25 @@ const aviso = (form, txt, ok, segundos = 0) => {
   clearTimeout(borrarAviso); if (segundos) borrarAviso = setTimeout(() => (p.textContent = ""), segundos * 1000);
 };
 
-// Pestañas Escribir / Noticias (en ordenador se ven las dos a la vez)
+// Pestañas Escribir / Lista dentro de cada zona (en ordenador se ven las dos a la vez)
 function verTab(id) {
-  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
-  editor.hidden = id !== "editor"; $("#listado").hidden = id !== "listado";
+  const zona = $(`[data-tab="${id}"]`).closest("[data-zona]");
+  zona.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
+  zona.querySelectorAll(".adm-vista-movil").forEach((el) => (el.hidden = el.id !== id));
   scrollTo({ top: 0 });
 }
 document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => verTab(b.dataset.tab)));
+// Zonas Noticias / Partidos
+document.querySelectorAll("[data-zona-btn]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-zona-btn]").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-zona]").forEach((z) => (z.hidden = z.dataset.zona !== b.dataset.zonaBtn));
+  scrollTo({ top: 0 });
+}));
 const ponerVista = (src) => { vista.src = src; vista.hidden = !src; $("#foto-txt").hidden = Boolean(src); };
 const FECHA = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" });
 
-async function api(cuerpo) {
-  const r = await fetch("/api/noticias", {
+async function api(cuerpo, col = "noticias") {
+  const r = await fetch(`/api/noticias?col=${col}`, {
     method: cuerpo ? "POST" : "GET",
     headers: { Authorization: `Bearer ${clave}`, ...(cuerpo ? { "Content-Type": "application/json" } : {}) },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined,
@@ -97,10 +114,10 @@ function vaciar(n = null) {
 
 async function entrar() {
   try {
-    noticias = (await api()).noticias;
+    [{ noticias }, { videos }] = await Promise.all([api(), api(null, "videos")]);
     sessionStorage.setItem("ural-admin", clave);
     login.hidden = true; panel.hidden = false; $("#salir").hidden = false;
-    pintar(); vaciar();
+    pintar(); vaciar(); pintarV(); vaciarV();
   } catch (e) { aviso(login, e.message, false); }
 }
 
@@ -165,6 +182,67 @@ lista.addEventListener("click", async (e) => {
     if (!confirm(`¿Borrar «${n.titulo}»? No se puede deshacer desde aquí.`)) return;
     bo.disabled = true;
     try { noticias = (await api({ accion: "borrar", id: n.id })).noticias; pintar(); if (editando?.id === n.id) vaciar(); }
+    catch (err) { alert(err.message); bo.disabled = false; }
+  }
+});
+
+
+// --- Partidos: vídeos y directos (videos.js) ----------------------------
+const TIPOS = { directo: "Directo", resumen: "Resumen", partido: "Partido completo", entrevista: "Entrevista", otro: "Vídeo" };
+const PLATAFORMAS = { youtube: "YouTube", "youtube-canal": "YouTube", twitch: "Twitch", "twitch-video": "Twitch", vimeo: "Vimeo", facebook: "Facebook", enlace: "Enlace" };
+const SIN_MINI = '<span class="mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
+function pintarV() {
+  $("#cuenta-v").textContent = videos.length;
+  listaV.innerHTML = videos.length ? videos.map((v) => {
+    const donde = v.equipo ? nombreEquipo(EQUIPOS.find((e) => e.id === v.equipo) || { categoria: "", liga: "", letra: v.equipo }) : (CATEGORIAS.find((c) => c.id === v.categoria) || {}).nombre || "General";
+    return `<li>
+      ${v.plataforma === "youtube" ? `<img class="mini" src="https://i.ytimg.com/vi/${esc(v.ref)}/mqdefault.jpg" alt="" loading="lazy">` : SIN_MINI}
+      <div><strong>${esc(v.titulo)}</strong>
+        <div class="meta"><span class="chip ${v.publicada === false ? "bor" : v.tipo === "directo" ? "pro" : "pub"}">${v.publicada === false ? "Oculto" : TIPOS[v.tipo]}</span><span class="chip">${PLATAFORMAS[v.plataforma] || "Enlace"}</span>
+          <span>${esc(FECHA.format(new Date(`${v.fecha}T${v.hora || "00:00"}`)))}${v.hora ? ` · ${esc(v.hora)}` : ""} · ${esc(donde)}</span></div></div>
+      <div class="acciones"><button type="button" data-editar="${esc(v.id)}">Editar</button><button type="button" class="peligro" data-borrar="${esc(v.id)}">Borrar</button></div>
+    </li>`;
+  }).join("") : '<li class="vacia">Todavía no hay vídeos ni directos.</li>';
+}
+
+function vaciarV(v = null) {
+  editandoV = v;
+  editorV.reset();
+  editorV.titulo.value = v?.titulo || ""; editorV.url.value = v?.url || ""; editorV.tipo.value = v?.tipo || "directo";
+  editorV.cuando.value = v ? `${v.fecha}T${v.hora || "00:00"}` : ahora();
+  editorV.estado.value = v?.publicada === false ? "borrador" : "publicada";
+  editorV.categoria.value = v?.categoria || ""; editorV.equipo.value = v?.equipo || "";
+  opcionesPartido(editorV.equipo.value, v?.partido || "", editorV);
+  $("#editor-v-t").textContent = v ? "Editando vídeo" : "Nuevo vídeo o directo";
+  aviso(editorV, "", true);
+}
+
+$("#nuevo-v").addEventListener("click", () => { vaciarV(); scrollTo({ top: 0, behavior: "smooth" }); });
+editorV.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const boton = editorV.querySelector("button[type=submit]");
+  boton.disabled = true; aviso(editorV, "Guardando…", true);
+  try {
+    const r = await api({ accion: "guardar", video: {
+      id: editandoV?.id, titulo: editorV.titulo.value, url: editorV.url.value, tipo: editorV.tipo.value,
+      fecha: editorV.cuando.value.slice(0, 10), hora: editorV.cuando.value.slice(11, 16) === "00:00" ? "" : editorV.cuando.value.slice(11, 16),
+      categoria: editorV.categoria.value, equipo: editorV.equipo.value, partido: editorV.partido.value, publicada: editorV.estado.value === "publicada",
+    } }, "videos");
+    videos = r.videos; pintarV();
+    const v = videos.find((x) => x.id === r.id); vaciarV(v);
+    aviso(editorV, v.plataforma === "enlace" ? "✓ Guardado. Esa plataforma no se puede ver dentro de la web: saldrá como botón." : "✓ Guardado. Sale en la web en un minuto.", true, 8);
+  } catch (err) { aviso(editorV, err.message, false, 8); }
+  boton.disabled = false;
+});
+
+listaV.addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-editar]"), bo = e.target.closest("[data-borrar]");
+  if (ed) { vaciarV(videos.find((v) => v.id === ed.dataset.editar)); verTab("editor-v"); }
+  if (bo) {
+    const v = videos.find((x) => x.id === bo.dataset.borrar);
+    if (!confirm(`¿Borrar «${v.titulo}»?`)) return;
+    bo.disabled = true;
+    try { videos = (await api({ accion: "borrar", id: v.id }, "videos")).videos; pintarV(); if (editandoV?.id === v.id) vaciarV(); }
     catch (err) { alert(err.message); bo.disabled = false; }
   }
 });

@@ -512,6 +512,7 @@ function vistaEquipo(id, sub = "", jugador = "") {
       <div><h2 class="titulo">Así va la temporada</h2>${perfilTemporada(jugados)}</div>
       <div><h2 class="titulo">Goleadores</h2>${listaGoleadores(goleadoresEquipo(e).slice(0, 6))}</div>
     </section>
+    ${seccionVideos(VIDEOS.filter((v) => v.equipo === e.id), "Vídeos y directos")}
     ${videos("highlight").length ? `<section class="seccion"><h2 class="titulo">Resúmenes</h2>${listaVideos(videos("highlight"))}</section>` : ""}
     ${videos("entrevista").length ? `<section class="seccion"><h2 class="titulo">Entrevistas</h2>${listaVideos(videos("entrevista"))}</section>` : ""}`;
 }
@@ -736,7 +737,8 @@ function cantera(catId) {
   const c = categoria(catId), eqs = EQUIPOS.filter((e) => e.categoria === catId);
   if (!eqs.length) return noEncontrado();
   return `${cabeceraSimple(c.nombre, `${esc(c.edad || "")} · ${plural(eqs.length, "equipo")} esta temporada`, `<p class="migas"><a href="#/cantera">Equipos</a></p>`)}
-    <section class="seccion" aria-label="${esc(c.nombre)}"><div class="cuadro"><ul>${eqs.map(filaCuadro).join("")}</ul></div></section>`;
+    <section class="seccion" aria-label="${esc(c.nombre)}"><div class="cuadro"><ul>${eqs.map(filaCuadro).join("")}</ul></div></section>
+    ${seccionVideos(VIDEOS.filter((v) => v.categoria === catId), `Vídeos y directos · ${c.nombre}`)}`;
 }
 
 // --- Historia -----------------------------------------------------------
@@ -807,6 +809,35 @@ function partidoNoticia(n) {
   return `<a class="noticia-partido" href="${rutaEquipo(e)}"><span>Partido relacionado · ${esc(fechaNoticia(p))}</span>
     <strong>${p.local ? `${esc(nos)}${marcador}${esc(ellos)}` : `${esc(ellos)}${marcador}${esc(nos)}`}</strong></a>`;
 }
+
+// Vídeos y directos del panel /admin (videos.js). Un directo sale "EN DIRECTO" desde 30 min antes hasta 3 h después
+const VIDEOS = (typeof VIDEOS_ADMIN === "undefined" ? [] : VIDEOS_ADMIN).filter((v) => v.publicada !== false);
+const enDirecto = (v) => {
+  const t = Date.now() - new Date(`${v.fecha}T${v.hora || "00:00"}`).getTime();
+  return v.tipo === "directo" && t > -30 * 60000 && t < 3 * 3600000;
+};
+const ordenVideos = (vs) => [...vs].sort((a, b) => enDirecto(b) - enDirecto(a) || `${b.fecha}${b.hora || ""}`.localeCompare(`${a.fecha}${a.hora || ""}`));
+const REPRODUCTOR = {
+  youtube: (r) => `https://www.youtube-nocookie.com/embed/${r}`,
+  "youtube-canal": (r) => `https://www.youtube.com/embed/live_stream?channel=${r}`,
+  twitch: (r) => `https://player.twitch.tv/?channel=${r}&parent=${location.hostname}`,
+  "twitch-video": (r) => `https://player.twitch.tv/?video=${r}&parent=${location.hostname}`,
+  vimeo: (r) => `https://player.vimeo.com/video/${r}`,
+  facebook: (r) => `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(r)}&show_text=false`,
+};
+const TIPO_VIDEO = { directo: "Directo", resumen: "Resumen", partido: "Partido completo", entrevista: "Entrevista", otro: "Vídeo" };
+function tarjetaVideo(v) {
+  const src = REPRODUCTOR[v.plataforma]?.(v.ref), vivo = enDirecto(v), e = equipo(v.equipo);
+  const [, fp] = (v.partido || "").split("|"), p = e && e.partidos.find((x) => x.fecha === fp);
+  const cuando = `${fmt(v.fecha, { day: "numeric", month: "short" })}${v.hora ? ` · ${v.hora}` : ""}`;
+  const pie = [vivo ? "" : TIPO_VIDEO[v.tipo], e ? nombreEquipo(e) : v.categoria && categoria(v.categoria).nombre, p && `${p.local ? "vs" : "en"} ${p.rival}`, cuando].filter(Boolean).map(esc).join(" · ");
+  return `<figure class="video${vivo ? " video--vivo" : ""}">
+    ${src ? `<iframe src="${esc(src)}" title="${esc(v.titulo)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+      : `<a class="video-fuera" href="${esc(v.url)}" target="_blank" rel="noopener"><span>▶</span>Ver en ${esc(new URL(v.url).hostname.replace(/^www\./, ""))}</a>`}
+    <figcaption>${vivo ? '<b class="en-vivo">En directo</b>' : ""}<strong>${esc(v.titulo)}</strong><small>${pie}</small></figcaption></figure>`;
+}
+const seccionVideos = (vs, titulo = "Vídeos", clase = "seccion") => vs.length
+  ? `<section class="${clase}"><h2 class="titulo">${esc(titulo)}</h2><div class="videos">${ordenVideos(vs).map(tarjetaVideo).join("")}</div></section>` : "";
 
 const listaVideos = (vs) => `<div class="videos">${vs.map((v) => `
   <figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.titulo)}" loading="lazy" allowfullscreen></iframe>

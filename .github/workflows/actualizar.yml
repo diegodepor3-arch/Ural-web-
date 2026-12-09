@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: [federacion.js, escudos.js, "img/escudos/**", ".cache/**", noticias.js, "img/noticias/**"]
+    paths-ignore: [federacion.js, escudos.js, "img/escudos/**", ".cache/**", noticias.js, videos.js, "img/noticias/**"]
 concurrency:
   group: actualizar  # nunca dos a la vez
   cancel-in-progress: false

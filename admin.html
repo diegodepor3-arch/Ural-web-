@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0b1f14">
-  <title>Admin · Noticias · Ural Español C.F.</title>
+  <title>Admin · Ural Español C.F.</title>
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -60,6 +60,12 @@
     .adm details summary::-webkit-details-marker { display: none; }
     .adm details summary::after { content: "+"; font-size: 1.4rem; color: var(--suave); }
     .adm details[open] summary { margin-bottom: 14px; } .adm details[open] summary::after { content: "–"; }
+
+    /* Noticias / Partidos */
+    .adm-zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+    .adm-zonas button { min-height: 52px; border-radius: 16px; font-size: 1rem; }
+    .adm-zonas button[aria-selected=true] { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+    .adm-ayuda-url { margin: -8px 0 16px; }
 
     /* Pestañas (solo móvil) */
     .adm-tabs { position: sticky; top: calc(57px + env(safe-area-inset-top)); z-index: 15; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px 0 0; padding: 4px; border-radius: 99px; background: var(--panel); border: 1px solid var(--borde); }
@@ -116,7 +122,7 @@
   <main class="adm">
     <header class="adm-cab">
       <img src="img/escudo.png" alt="" width="64" height="60">
-      <h1>Noticias <small>Panel del club</small></h1>
+      <h1>Panel del club <small>Ural Español</small></h1>
       <button class="adm-fuera" id="salir" type="button" hidden>Salir</button>
     </header>
 
@@ -129,6 +135,12 @@
     </form>
 
     <div id="panel" hidden>
+      <div class="adm-zonas" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-zona-btn="noticias">Noticias</button>
+        <button type="button" role="tab" aria-selected="false" data-zona-btn="videos">Partidos · vídeos</button>
+      </div>
+
+      <div data-zona="noticias">
       <div class="adm-tabs" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-tab="editor" id="tab-editor">Escribir</button>
         <button type="button" role="tab" aria-selected="false" data-tab="listado">Noticias<b id="cuenta">0</b></button>
@@ -200,6 +212,57 @@
         <section id="listado" class="adm-vista-movil" hidden aria-label="Noticias del panel">
           <ul class="adm-lista" id="lista"></ul>
         </section>
+      </div>
+      </div>
+
+      <div data-zona="videos" hidden>
+      <div class="adm-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="editor-v">Añadir</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="listado-v">Vídeos<b id="cuenta-v">0</b></button>
+      </div>
+
+      <div class="adm-columnas">
+        <form id="editor-v" class="adm-vista-movil" novalidate>
+          <div class="adm-caja">
+            <h2 id="editor-v-t">Nuevo vídeo o directo</h2>
+            <label>Tipo<select name="tipo">
+              <option value="directo">Directo (retransmisión en vivo)</option><option value="resumen">Resumen</option>
+              <option value="partido">Partido completo</option><option value="entrevista">Entrevista</option><option value="otro">Otro vídeo</option></select></label>
+            <label>Título<input class="grande" type="text" name="titulo" maxlength="200" required placeholder="Juvenil A – Celta"></label>
+            <label>Enlace<input type="text" name="url" inputmode="url" maxlength="2000" required placeholder="https://youtube.com/live/…" autocapitalize="off"></label>
+            <p class="ayuda adm-ayuda-url">YouTube, Twitch, Vimeo y Facebook se ven dentro de la web. De otras plataformas sale un botón que abre el vídeo allí.</p>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Dónde sale</h2>
+            <div class="adm-par">
+              <label>Categoría<select name="categoria"><option value="">General (solo portada)</option></select></label>
+              <label>Equipo<select name="equipo"><option value="">Toda la categoría</option></select></label>
+            </div>
+            <label>Partido<select name="partido"><option value="">Ninguno</option></select></label>
+            <p class="ayuda">Sale en la página de la categoría y, si eliges equipo, también en la del equipo. Los últimos vídeos salen en la portada.</p>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Cuándo</h2>
+            <div class="adm-par">
+              <label>Fecha y hora<input type="datetime-local" name="cuando" required></label>
+              <label>Estado<select name="estado"><option value="publicada">Visible</option><option value="borrador">Oculto</option></select></label>
+            </div>
+            <p class="ayuda">Un directo sale «En directo», arriba en la portada, desde 30 minutos antes de esta hora hasta 3 horas después.</p>
+          </div>
+
+          <div class="adm-acciones">
+            <button type="button" id="nuevo-v">Nuevo</button>
+            <button class="prin" type="submit">Guardar vídeo</button>
+            <p class="adm-msg" role="status"></p>
+          </div>
+        </form>
+
+        <section id="listado-v" class="adm-vista-movil" hidden aria-label="Vídeos del panel">
+          <ul class="adm-lista" id="lista-v"></ul>
+        </section>
+      </div>
       </div>
     </div>
   </main>

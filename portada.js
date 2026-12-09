@@ -48,6 +48,7 @@ function inicio() {
         <p class="cent-acc"><a class="boton" href="#/partidos">Partidos de esta semana</a><a class="boton boton--claro" href="#/mi-equipo">Mi equipo</a></p>
       </div>
     </section>
+    ${seccionVideos(VIDEOS.filter(enDirecto), "En directo", "bloque")}
     ${d.pp ? bandaPartido(d.pp) : ""}
     ${cinta(mioPrimero(d.pasada.concat(d.pendientes)))}
     ${miFranja()}
@@ -76,5 +77,6 @@ function inicio() {
       <ul class="palmares">${HISTORIA.palmares.map((p) => `<li><b data-cuenta="${p.veces}">${p.veces}</b><span>${esc(p.titulo)}</span><small>${esc(p.anios)}</small></li>`).join("")}</ul>
     </section>
     ${donde()}
+    ${seccionVideos(VIDEOS.filter((v) => !enDirecto(v)).slice(0, 3), "Últimos vídeos", "bloque")}
     ${seccionNoticias()}`;
 }

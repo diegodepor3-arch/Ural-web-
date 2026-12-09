@@ -1,12 +1,16 @@
-// Panel /admin: lee y guarda las noticias de noticias.js haciendo commits en GitHub; Vercel republica la web sola.
+// Panel /admin: lee y guarda las noticias (noticias.js) y los vídeos y directos (videos.js, ?col=videos)
+// haciendo commits en GitHub; Vercel republica la web sola.
 // Variables en Vercel: ADMIN_PASSWORD (la contraseña del panel) y GITHUB_TOKEN (token fine-grained con
 // "Contents: read and write" solo sobre este repo).
 const crypto = require("crypto");
 
 const REPO = "diegodepor3-arch/Ural-web-";
 const RAMA = "main";
-const ARCHIVO = "noticias.js";
-const CABECERA = "// Lo escribe el panel /admin (api/noticias.js) con un commit. Mejor no editarlo a mano.\nconst NOTICIAS_ADMIN = ";
+const AVISO = "// Lo escribe el panel /admin (api/noticias.js) con un commit. Mejor no editarlo a mano.\n";
+const COLECCIONES = {
+  noticias: { archivo: "noticias.js", cabecera: `${AVISO}const NOTICIAS_ADMIN = ` },
+  videos: { archivo: "videos.js", cabecera: `${AVISO}const VIDEOS_ADMIN = ` },
+};
 const MAX_FOTO = 3 * 1024 * 1024;
 
 const hash = (s) => crypto.createHash("sha256").update(String(s)).digest();
@@ -27,13 +31,13 @@ async function github(ruta, opciones = {}) {
   return { estado: r.status, datos };
 }
 
-async function leer() {
-  const { estado, datos } = await github(`${ARCHIVO}?ref=${RAMA}`);
-  if (estado === 404) return { noticias: [], sha: undefined };
-  if (estado !== 200) throw new Error(`GitHub respondió ${estado} al leer las noticias`);
+async function leer(col = "noticias") {
+  const { estado, datos } = await github(`${COLECCIONES[col].archivo}?ref=${RAMA}`);
+  if (estado === 404) return { lista: [], sha: undefined };
+  if (estado !== 200) throw new Error(`GitHub respondió ${estado} al leer ${col}`);
   const texto = Buffer.from(datos.content, "base64").toString("utf8");
   const json = texto.slice(texto.indexOf("=") + 1).trim().replace(/;$/, "");
-  return { noticias: JSON.parse(json), sha: datos.sha };
+  return { lista: JSON.parse(json), sha: datos.sha };
 }
 
 const subir = (ruta, contenido, mensaje, sha) => github(ruta, {
@@ -42,12 +46,12 @@ const subir = (ruta, contenido, mensaje, sha) => github(ruta, {
 });
 
 // Aplica `cambio` a la lista y la sube; si otro commit se cuela entre medias (409), lo reintenta una vez sobre lo nuevo.
-async function escribir(cambio, mensaje) {
+async function escribir(cambio, mensaje, col = "noticias") {
   for (let intento = 0; intento < 2; intento++) {
-    const { noticias, sha } = await leer();
-    const nuevas = cambio(noticias);
-    nuevas.sort((a, b) => b.fecha.localeCompare(a.fecha));
-    const { estado } = await subir(ARCHIVO, `${CABECERA}${JSON.stringify(nuevas, null, 1)};\n`, mensaje, sha);
+    const { lista, sha } = await leer(col);
+    const nuevas = cambio(lista);
+    nuevas.sort((a, b) => `${b.fecha}${b.hora || ""}`.localeCompare(`${a.fecha}${a.hora || ""}`));
+    const { estado } = await subir(COLECCIONES[col].archivo, `${COLECCIONES[col].cabecera}${JSON.stringify(nuevas, null, 1)};\n`, mensaje, sha);
     if (estado === 200 || estado === 201) return nuevas;
     if (estado !== 409 && estado !== 422) throw new Error(`GitHub respondió ${estado} al guardar`);
   }
@@ -88,6 +92,53 @@ function validar(n) {
   return { v: { titulo, fecha, resumen, cuerpo: externa ? "" : cuerpo, publicada: n.publicada !== false, ...limpios }, fotoUrl, slugPedido: slug(texto(n.slug, 120)) };
 }
 
+// De qué plataforma es un enlace de vídeo y qué hace falta para incrustarlo (app.js monta el reproductor).
+// Lo que no se reconoce se guarda como "enlace": en la web sale un botón que abre la otra plataforma.
+function plataforma(url) {
+  const u = new URL(url), h = u.hostname.replace(/^(www|m)\./, ""), ruta = u.pathname;
+  const yt = (id) => /^[\w-]{11}$/.test(id || "") ? { plataforma: "youtube", ref: id } : null;
+  let m;
+  if (h === "youtu.be") return yt(ruta.slice(1)) || { plataforma: "enlace" };
+  if (h === "youtube.com") {
+    if (u.searchParams.get("v")) return yt(u.searchParams.get("v")) || { plataforma: "enlace" };
+    if ((m = ruta.match(/^\/(?:live|shorts|embed)\/([\w-]{11})/))) return yt(m[1]);
+    // Canal: incrusta el directo que tenga en marcha ese canal
+    if ((m = ruta.match(/^\/channel\/(UC[\w-]{22})/))) return { plataforma: "youtube-canal", ref: m[1] };
+  }
+  if (h === "twitch.tv") {
+    if ((m = ruta.match(/^\/videos\/(\d+)/))) return { plataforma: "twitch-video", ref: m[1] };
+    if ((m = ruta.match(/^\/([a-z0-9_]{3,25})\/?$/i)) && !["videos", "directory", "search"].includes(m[1])) return { plataforma: "twitch", ref: m[1].toLowerCase() };
+  }
+  if (h === "vimeo.com" && (m = ruta.match(/^\/(\d+)/))) return { plataforma: "vimeo", ref: m[1] };
+  if (h === "facebook.com" && /\/(videos|watch|reel|live)/.test(u.href)) return { plataforma: "facebook", ref: u.href };
+  return { plataforma: "enlace" };
+}
+
+const TIPOS = ["directo", "resumen", "partido", "entrevista", "otro"];
+function validarVideo(n) {
+  const titulo = texto(n.titulo, 200), url = urlWeb(n.url), fecha = texto(n.fecha, 10), hora = texto(n.hora, 5);
+  const tipo = TIPOS.includes(n.tipo) ? n.tipo : "otro", categoria = texto(n.categoria, 40), equipo = texto(n.equipo, 40), partido = texto(n.partido, 60);
+  if (!titulo) return { error: "Falta el título." };
+  if (!url) return { error: "Falta un enlace válido (https://…) al vídeo o directo." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || isNaN(Date.parse(fecha))) return { error: "La fecha no es válida." };
+  if (hora && !/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) return { error: "La hora no es válida." };
+  if ([categoria, equipo].some((x) => x && !/^[a-z0-9-]+$/.test(x))) return { error: "La categoría o el equipo no son válidos." };
+  if (partido && !/^[a-z0-9-]+\|\d{4}-\d{2}-\d{2}$/.test(partido)) return { error: "El partido no es válido." };
+  const opcionales = { hora, categoria, equipo, partido, ref: undefined, ...plataforma(url) };
+  return { v: { titulo, url, tipo, fecha, publicada: n.publicada !== false, ...Object.fromEntries(Object.entries(opcionales).filter(([, x]) => x)) } };
+}
+
+async function guardarVideo(res, video) {
+  const r = validarVideo(video);
+  if (r.error) return res.status(400).json(r);
+  const { lista } = await leer("videos");
+  const existente = typeof video.id === "string" && lista.find((x) => x.id === video.id);
+  let id = existente ? existente.id : `${r.v.fecha}-${slug(r.v.titulo)}`;
+  for (let i = 2; !existente && lista.some((x) => x.id === id); i++) id = `${r.v.fecha}-${slug(r.v.titulo)}-${i}`;
+  const videos = await escribir((vs) => [...vs.filter((x) => x.id !== id), { id, ...r.v }], `Admin: ${existente ? "editar" : "nuevo"} vídeo «${r.v.titulo}»`, "videos");
+  return res.json({ videos, id });
+}
+
 function fotoJpeg(f) {
   if (!f || typeof f.datos !== "string") return null;
   const bytes = Buffer.from(f.datos, "base64");
@@ -105,10 +156,17 @@ module.exports = async (req, res) => {
   }
 
   try {
-    if (req.method === "GET") return res.json({ noticias: (await leer()).noticias });
+    const col = new URL(req.url || "/", "http://x").searchParams.get("col") === "videos" ? "videos" : "noticias";
+    if (req.method === "GET") return res.json({ [col]: (await leer(col)).lista });
     if (req.method !== "POST") return res.status(405).json({ error: "Método no permitido." });
 
-    const { accion, noticia = {}, id, foto, quitarFoto } = req.body || {};
+    const { accion, noticia = {}, id, foto, quitarFoto, video = {} } = req.body || {};
+
+    if (col === "videos") {
+      if (accion === "guardar") return await guardarVideo(res, video);
+      if (accion !== "borrar" || typeof id !== "string") return res.status(400).json({ error: "Acción desconocida." });
+      return res.json({ videos: await escribir((vs) => vs.filter((x) => x.id !== id), `Admin: borrar vídeo ${id}`, "videos") });
+    }
 
     if (accion === "borrar") {
       if (typeof id !== "string") return res.status(400).json({ error: "Falta la noticia." });
@@ -124,7 +182,7 @@ module.exports = async (req, res) => {
     const bytes = fotoJpeg(foto);
     if (bytes === false) return res.status(400).json({ error: "La foto no es válida o pasa de 3 MB." });
 
-    const { noticias: actuales } = await leer();
+    const { lista: actuales } = await leer();
     const existente = typeof noticia.id === "string" && actuales.find((n) => n.id === noticia.id);
     const libre = (id) => !actuales.some((n) => n.id === id && n !== existente);
     let nuevoId;

@@ -53,6 +53,45 @@ const llamar = (metodo, cuerpo, clave = "clave-buena") => new Promise((fin) => {
   assert.equal(ex.url, "https://lavozdegalicia.es/x"); assert.equal(ex.cuerpo, "");
   await llamar("POST", { accion: "borrar", id: "cronica-nueva" }); r = await llamar("POST", { accion: "borrar", id: ex.id });
 
+  // Vídeos y directos (?col=videos)
+  const llamarV = (cuerpo) => new Promise((fin) => {
+    const res = { c: 200, setHeader() {}, status(c) { this.c = c; return this; }, json(d) { fin({ c: this.c, d }); } };
+    api({ method: cuerpo ? "POST" : "GET", url: "/api/noticias?col=videos", headers: { authorization: "Bearer clave-buena" }, body: cuerpo }, res);
+  });
+  assert.deepEqual((await llamarV()).d, { videos: [] });
+  const vid = (url, extra = {}) => llamarV({ accion: "guardar", video: { titulo: "Juvenil A - Celta", url, fecha: "2026-12-13", hora: "11:00", tipo: "directo", categoria: "juvenil", equipo: "juvenil-a", ...extra } });
+  const casos = {
+    "https://youtu.be/dQw4w9WgXcQ?t=3": ["youtube", "dQw4w9WgXcQ"],
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ": ["youtube", "dQw4w9WgXcQ"],
+    "https://youtube.com/live/dQw4w9WgXcQ?si=x": ["youtube", "dQw4w9WgXcQ"],
+    "https://m.youtube.com/shorts/dQw4w9WgXcQ": ["youtube", "dQw4w9WgXcQ"],
+    "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa": ["youtube-canal", "UCaaaaaaaaaaaaaaaaaaaaaa"],
+    "https://www.twitch.tv/UralTV": ["twitch", "uraltv"],
+    "https://www.twitch.tv/videos/123456": ["twitch-video", "123456"],
+    "https://vimeo.com/76979871": ["vimeo", "76979871"],
+    "https://www.facebook.com/uralespanol/videos/987/": ["facebook", "https://www.facebook.com/uralespanol/videos/987/"],
+    "https://www.footters.com/partido/1": ["enlace", undefined],
+  };
+  for (const [url, [pl, ref]] of Object.entries(casos)) {
+    r = await vid(url, { titulo: url });
+    const v = r.d.videos.find((x) => x.id === r.d.id);
+    assert.deepEqual([v.plataforma, v.ref], [pl, ref], url);
+    await llamarV({ accion: "borrar", id: r.d.id });
+  }
+  assert.equal((await vid("javascript:alert(1)")).c, 400);
+  assert.equal((await vid("")).c, 400);
+  assert.equal((await vid("https://youtu.be/dQw4w9WgXcQ", { equipo: "<b>" })).c, 400);
+  r = await vid("https://youtu.be/dQw4w9WgXcQ", { partido: "juvenil-a|2026-12-13", tipo: "raro" });
+  assert.equal(r.c, 200); assert.equal(r.d.id, "2026-12-13-juvenil-a-celta");
+  const v1 = r.d.videos[0]; assert.deepEqual([v1.tipo, v1.categoria, v1.partido, v1.publicada], ["otro", "juvenil", "juvenil-a|2026-12-13", true]);
+  r = await vid("https://youtu.be/dQw4w9WgXcQ"); assert.equal(r.d.id, "2026-12-13-juvenil-a-celta-2");
+  r = await vid("https://vimeo.com/1", { id: "2026-12-13-juvenil-a-celta", publicada: false });
+  assert.equal(r.d.videos.length, 2); assert.equal(r.d.videos.find((x) => x.id === "2026-12-13-juvenil-a-celta").plataforma, "vimeo");
+  r = await llamarV({ accion: "borrar", id: "2026-12-13-juvenil-a-celta" }); assert.equal(r.d.videos.length, 1);
+  assert.ok(archivos["videos.js"].texto.startsWith("// Lo escribe") && archivos["videos.js"].texto.includes("const VIDEOS_ADMIN = ["));
+  const noticiasTrasVideos = (await llamar("GET")).d.noticias;
+  assert.ok(!noticiasTrasVideos.some((n) => n.plataforma)); // las noticias no se mezclan con los vídeos
+
   // Vista previa para redes: etiquetas OG con la noticia, y texto escapado
   const comp = require("./api/compartir.js");
   global.fetch = async (u) => ({ ok: true, text: async () => u.endsWith("noticias.js")
@@ -65,6 +104,7 @@ const llamar = (metodo, cuerpo, clave = "clave-buena") => new Promise((fin) => {
     { setHeader(k, v) { h[k] = v; }, status() { return { end: () => fin(h.Location) }; } }); });
   assert.equal(loc, "/#/noticias"); // programada: aún no se comparte
   eval(archivos["noticias.js"].texto.replace("const NOTICIAS_ADMIN", "global.N")); // el archivo generado es JS válido
-  assert.equal(N.length, r.d.noticias.length);
+  assert.equal(N.length, noticiasTrasVideos.length);
+  eval(archivos["videos.js"].texto.replace("const VIDEOS_ADMIN", "global.V")); assert.equal(V.length, 1);
   console.log("ok");
 })();
