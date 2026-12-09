@@ -3,7 +3,9 @@ const CATEGORIAS_CON_FOTO = new Set(["juvenil"]);
 
 // Lo que el club escribe en su hoja de Google (hoja.js, lo genera actualizar.py cada hora) manda sobre data.js
 if (typeof HOJA !== "undefined") {
-  NOTICIAS.splice(0, NOTICIAS.length, ...HOJA.noticias);
+  // Las de la hoja, más las fijas de data.js que la hoja no repita (por id)
+  const fijas = NOTICIAS.filter((n) => !HOJA.noticias.some((h) => h.id === n.id));
+  NOTICIAS.splice(0, NOTICIAS.length, ...[...HOJA.noticias, ...fijas].sort((a, b) => b.fecha.localeCompare(a.fecha)));
   Object.assign(CLUB, HOJA.club);
   for (const [id, x] of Object.entries(HOJA.extra)) {
     const e = (EXTRA[id] ||= {});
