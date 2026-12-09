@@ -3,6 +3,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/noticia/:id",
+      "destination": "/api/compartir?id=:id"
     }
   ],
   "headers": [

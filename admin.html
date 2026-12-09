@@ -18,7 +18,10 @@
     .adm h2 { font-size: 1.25rem; margin-bottom: 14px; }
     .adm label { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; font-size: 0.9375rem; }
     .adm label small { font-weight: 400; color: var(--suave); }
-    .adm input[type=text], .adm input[type=password], .adm input[type=date], .adm textarea {
+    .adm-2 { grid-template-columns: 1fr 1fr; }
+    .adm-foto input[type=text] { margin: -6px 0 14px; }
+    .adm select { color-scheme: dark; }
+    .adm input[type=text], .adm input[type=password], .adm input[type=datetime-local], .adm select, .adm textarea {
       width: 100%; padding: 11px 13px; border: 1px solid var(--borde); border-radius: 10px; background: var(--bg); color: var(--tinta); font: 400 1rem/1.5 var(--letra); }
     .adm textarea { resize: vertical; }
     .adm-fila { display: grid; grid-template-columns: 1fr 180px; gap: 14px; }
@@ -58,20 +61,34 @@
     <div id="panel" hidden>
       <form class="adm-caja" id="editor">
         <h2 id="editor-t">Nueva noticia</h2>
-        <div class="adm-fila">
-          <label>Título<input type="text" name="titulo" maxlength="160" required></label>
-          <label>Fecha<input type="date" name="fecha" required></label>
+        <label class="adm-check"><input type="checkbox" name="externa"> Es una noticia externa (enlaza a otra web)</label>
+        <label class="adm-check"><input type="checkbox" name="destacada"> Noticia destacada (sale la primera en la web)</label>
+        <div class="adm-fila adm-2">
+          <label>Título<input type="text" name="titulo" maxlength="200" required></label>
+          <label>Slug (URL) <small>se genera del título si se deja vacío</small><input type="text" name="slug" maxlength="120" placeholder="se genera del título si se deja vacío"></label>
+          <label>Categoría<input type="text" name="categoria" maxlength="60" placeholder="Resultados, Crónicas, Club…"></label>
+          <label>Equipo<select name="equipo"><option value="">General (todo el club)</option></select></label>
+          <label>Partido relacionado<select name="partido"><option value="">Ninguno</option></select></label>
+          <div class="adm-foto">
+            <label>Imagen de portada <small>Se reduce sola antes de subirla.</small><input type="file" name="foto" accept="image/*"></label>
+            <input type="text" name="fotoUrl" placeholder="o pega una URL (https://…)">
+            <img id="vista" alt="Vista previa de la foto" hidden>
+            <label class="adm-check" id="quitar-l" hidden><input type="checkbox" name="quitarFoto"> Quitar la imagen</label>
+          </div>
+          <label>Fecha de publicación <small>si es futura, la noticia sale a esa hora</small><input type="datetime-local" name="cuando" required></label>
+          <label>Fuente<input type="text" name="fuente" maxlength="100" placeholder="La Voz de Galicia, Futgal…"></label>
+          <label>Autor<input type="text" name="autor" maxlength="100" placeholder="Opcional"></label>
+          <label>Estado<select name="estado"><option value="publicada">Publicada</option><option value="borrador">Borrador (no visible al público)</option></select></label>
         </div>
-        <label>Resumen <small>Lo que se ve en la lista de noticias. Si lo dejas vacío se usa el principio del texto.</small>
+        <div id="externa-campos" hidden>
+          <label>Enlace a la noticia<input type="text" name="url" maxlength="2000" placeholder="https://…"></label>
+        </div>
+        <label><span id="resumen-l">Resumen</span> <small>Lo que se ve en la lista de noticias. Si lo dejas vacío se usa el principio del texto.</small>
           <textarea name="resumen" rows="2" maxlength="300"></textarea></label>
-        <label>Texto <small>Deja una línea en blanco entre párrafos.</small>
-          <textarea name="cuerpo" rows="12" maxlength="20000" required></textarea></label>
-        <div class="adm-foto">
-          <label>Foto <small>Opcional. Se reduce sola antes de subirla.</small><input type="file" name="foto" accept="image/*"></label>
-          <img id="vista" alt="Vista previa de la foto" hidden>
-          <label class="adm-check" id="quitar-l" hidden><input type="checkbox" name="quitarFoto"> Quitar la foto</label>
-        </div>
-        <label class="adm-check"><input type="checkbox" name="publicada" checked> Publicada <small>(desmarca para guardarla como borrador)</small></label>
+        <label>Descripción SEO <small>Para buscadores y redes sociales (máx. 160 caracteres). Si se deja vacía, se usa el resumen.</small>
+          <textarea name="seo" rows="2" maxlength="160"></textarea></label>
+        <label id="cuerpo-l">Contenido <small>Deja una línea en blanco entre párrafos.</small>
+          <textarea name="cuerpo" rows="12" maxlength="20000"></textarea></label>
         <div class="adm-botones">
           <button class="prin" type="submit">Guardar</button>
           <button type="button" id="nueva">Vaciar / nueva</button>
@@ -86,6 +103,8 @@
       </section>
     </div>
   </main>
+  <script src="data.js"></script>
+  <script src="federacion.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

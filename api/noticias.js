@@ -57,13 +57,35 @@ async function escribir(cambio, mensaje) {
 const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 const texto = (v, max) => (typeof v === "string" ? v.trim() : "").slice(0, max);
 
+
+// Solo http(s): nada de javascript: ni data: en enlaces que acaban en un href o un src
+function urlWeb(v, max = 2000) {
+  const s = texto(v, max);
+  if (!s) return "";
+  try { const u = new URL(s); return u.protocol === "https:" || u.protocol === "http:" ? u.href : null; } catch { return null; }
+}
+
 function validar(n) {
-  const titulo = texto(n.titulo, 160), cuerpo = texto(n.cuerpo, 20000), fecha = texto(n.fecha, 10);
+  const titulo = texto(n.titulo, 200), cuerpo = texto(n.cuerpo, 20000), fecha = texto(n.fecha, 10), hora = texto(n.hora, 5);
+  const externa = n.externa === true, url = urlWeb(n.url), fotoUrl = urlWeb(n.fotoUrl);
+  const equipo = texto(n.equipo, 40), partido = texto(n.partido, 60);
   if (!titulo) return { error: "Falta el título." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || isNaN(Date.parse(fecha))) return { error: "La fecha no es válida." };
-  if (!cuerpo) return { error: "Falta el texto de la noticia." };
+  if (hora && !/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) return { error: "La hora no es válida." };
+  if (externa && !url) return { error: "Falta un enlace válido (https://…) para la noticia externa." };
+  if (url === null) return { error: "El enlace de la noticia no es válido." };
+  if (fotoUrl === null) return { error: "La URL de la imagen no es válida." };
+  if (!externa && !cuerpo) return { error: "Falta el texto de la noticia." };
+  if (equipo && !/^[a-z0-9-]+$/.test(equipo)) return { error: "El equipo no es válido." };
+  if (partido && !/^[a-z0-9-]+\|\d{4}-\d{2}-\d{2}$/.test(partido)) return { error: "El partido no es válido." };
   const resumen = texto(n.resumen, 300) || (cuerpo.length > 160 ? `${cuerpo.slice(0, 157).trim()}…` : cuerpo);
-  return { titulo, fecha, resumen, cuerpo, publicada: n.publicada !== false };
+  const opcionales = {
+    hora, externa: externa || undefined, url: externa ? url : "", categoria: texto(n.categoria, 60), equipo, partido,
+    fuente: texto(n.fuente, 100), autor: texto(n.autor, 100), seo: texto(n.seo, 160), destacada: n.destacada === true || undefined,
+  };
+  // Solo se guardan los campos con valor, para que noticias.js no se llene de vacíos
+  const limpios = Object.fromEntries(Object.entries(opcionales).filter(([, v]) => v));
+  return { v: { titulo, fecha, resumen, cuerpo: externa ? "" : cuerpo, publicada: n.publicada !== false, ...limpios }, fotoUrl, slugPedido: slug(texto(n.slug, 120)) };
 }
 
 function fotoJpeg(f) {
@@ -96,17 +118,28 @@ module.exports = async (req, res) => {
     }
 
     if (accion !== "guardar") return res.status(400).json({ error: "Acción desconocida." });
-    const v = validar(noticia);
-    if (v.error) return res.status(400).json(v);
+    const r = validar(noticia);
+    if (r.error) return res.status(400).json(r);
+    const { v, fotoUrl, slugPedido } = r;
     const bytes = fotoJpeg(foto);
     if (bytes === false) return res.status(400).json({ error: "La foto no es válida o pasa de 3 MB." });
 
     const { noticias: actuales } = await leer();
     const existente = typeof noticia.id === "string" && actuales.find((n) => n.id === noticia.id);
-    let nuevoId = existente ? existente.id : `${v.fecha}-${slug(v.titulo)}`;
-    for (let i = 2; !existente && actuales.some((n) => n.id === nuevoId); i++) nuevoId = `${v.fecha}-${slug(v.titulo)}-${i}`;
+    const libre = (id) => !actuales.some((n) => n.id === id && n !== existente);
+    let nuevoId;
+    if (slugPedido) {
+      // Slug elegido a mano: se respeta tal cual, y si ya lo usa otra noticia se avisa en vez de inventar otro
+      if (!libre(slugPedido)) return res.status(400).json({ error: `Ya hay otra noticia con la URL «${slugPedido}».` });
+      nuevoId = slugPedido;
+    } else if (existente) nuevoId = existente.id;
+    else {
+      const base = `${v.fecha}-${slug(v.titulo)}`;
+      nuevoId = base;
+      for (let i = 2; !libre(nuevoId); i++) nuevoId = `${base}-${i}`;
+    }
 
-    let rutaFoto = quitarFoto ? undefined : existente && existente.foto;
+    let rutaFoto = quitarFoto ? undefined : fotoUrl || (existente && existente.foto);
     if (bytes) {
       rutaFoto = `img/noticias/${nuevoId}-${Date.now().toString(36)}.jpg`;
       const { estado } = await subir(rutaFoto, bytes, `Admin: foto de ${v.titulo}`);
@@ -115,7 +148,8 @@ module.exports = async (req, res) => {
 
     const guardada = { id: nuevoId, ...v, ...(rutaFoto ? { foto: rutaFoto } : {}) };
     const noticias = await escribir(
-      (ns) => [...ns.filter((n) => n.id !== nuevoId), guardada],
+      // Quita también la versión anterior si se le cambió el slug
+      (ns) => [...ns.filter((n) => n.id !== nuevoId && !(existente && n.id === existente.id)), guardada],
       `Admin: ${existente ? "editar" : "nueva"} noticia «${v.titulo}»`,
     );
     return res.json({ noticias, id: nuevoId });

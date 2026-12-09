@@ -3,11 +3,13 @@ const CATEGORIAS_CON_FOTO = new Set(["juvenil"]);
 
 // Noticias: las del panel /admin (noticias.js) mandan, luego las de la hoja y por último las de data.js (mismo id = la primera)
 {
-  const admin = typeof NOTICIAS_ADMIN !== "undefined" ? NOTICIAS_ADMIN.filter((n) => n.publicada !== false) : [];
+  // Borradores fuera; las programadas (fecha y hora futuras) aparecen solas al llegar su hora, al recargar la página
+  const ya = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const admin = typeof NOTICIAS_ADMIN !== "undefined" ? NOTICIAS_ADMIN.filter((n) => n.publicada !== false && `${n.fecha}T${n.hora || "00:00"}` <= ya) : [];
   const hoja = typeof HOJA !== "undefined" ? HOJA.noticias : [];
   const vistas = new Set();
   const todas = [...admin, ...hoja, ...NOTICIAS].filter((n) => !vistas.has(n.id) && vistas.add(n.id));
-  NOTICIAS.splice(0, NOTICIAS.length, ...todas.sort((a, b) => b.fecha.localeCompare(a.fecha)));
+  NOTICIAS.splice(0, NOTICIAS.length, ...todas.sort((a, b) => Boolean(b.destacada) - Boolean(a.destacada) || b.fecha.localeCompare(a.fecha)));
 }
 
 // Lo que el club escribe en su hoja de Google (hoja.js, lo genera actualizar.py cada hora) manda sobre data.js
@@ -22,6 +24,7 @@ if (typeof HOJA !== "undefined") {
 }
 
 const app = document.getElementById("app");
+const META_DESC = document.querySelector('meta[name="description"]'), DESC_BASE = META_DESC.content;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const icono = (id, cls = "icono") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const normal = (s) => String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -783,12 +786,39 @@ function historia() {
 }
 
 // --- Noticias y búsqueda ------------------------------------------------
+const fechaNoticia = (n) => fmt(n.fecha, { day: "numeric", month: "long", year: "numeric" });
+const enlaceNoticia = (n) => n.externa ? `href="${esc(n.url)}" target="_blank" rel="noopener"` : `href="#/noticia/${esc(n.id)}"`;
 const listaNoticias = (ns) => ns.length ? `<ul class="noticias">${ns.map((n) => `
-  <li><a class="noticia" href="#/noticia/${esc(n.id)}">
-    <time datetime="${esc(n.fecha)}">${esc(fmt(n.fecha, { day: "numeric", month: "long", year: "numeric" }))}</time>
-    <strong>${esc(n.titulo)}</strong>
+  <li><a class="noticia${n.destacada ? " noticia-destacada" : ""}" ${enlaceNoticia(n)}>
+    ${n.foto ? `<img class="noticia-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ""}
+    <time datetime="${esc(n.fecha)}">${n.categoria ? `${esc(n.categoria)} · ` : ""}${esc(fechaNoticia(n))}</time>
+    <strong>${esc(n.titulo)}${n.externa ? ` ${icono("i-diagonal")}` : ""}</strong>
     <p>${esc(n.resumen)}</p>
+    ${n.externa && n.fuente ? `<span class="noticia-fuente">${esc(n.fuente)}</span>` : ""}
   </a></li>`).join("")}</ul>` : vacio("Todavía no hay noticias.");
+
+// Enlace limpio /noticia/<id>: lo sirve api/compartir.js con la foto y el título para la vista previa en redes
+const urlCompartir = (n) => `${location.origin}/noticia/${encodeURIComponent(n.id)}`;
+const compartir = (n) => {
+  const u = encodeURIComponent(urlCompartir(n)), txt = encodeURIComponent(n.titulo);
+  return `<div class="compartir" aria-label="Compartir">
+    <span>Compartir</span>
+    <a href="https://x.com/intent/post?text=${txt}&url=${u}" target="_blank" rel="noopener">X</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=${txt}%20${u}" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" data-compartir="${esc(n.id)}">Instagram y más</button>
+    <button type="button" data-copiar="${esc(n.id)}">Copiar enlace</button>
+  </div>`;
+};
+// Ficha del partido enlazado: "equipo|fecha"
+function partidoNoticia(n) {
+  const [eid, f] = (n.partido || "").split("|"), e = equipo(eid), p = e && e.partidos.find((x) => x.fecha === f);
+  if (!p) return "";
+  const [nos, ellos] = [nombreEquipo(e), p.rival];
+  const marcador = p.resultado ? ` ${esc(p.resultado)} ` : " vs ";
+  return `<a class="noticia-partido" href="${rutaEquipo(e)}"><span>Partido relacionado · ${esc(fechaNoticia(p))}</span>
+    <strong>${p.local ? `${esc(nos)}${marcador}${esc(ellos)}` : `${esc(ellos)}${marcador}${esc(nos)}`}</strong></a>`;
+}
 
 const listaVideos = (vs) => `<div class="videos">${vs.map((v) => `
   <figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.titulo)}" loading="lazy" allowfullscreen></iframe>
@@ -802,8 +832,14 @@ const cabeceraSimple = (tit, sub = "", migas = "") => `
 function noticia(id) {
   const n = NOTICIAS.find((x) => x.id === id);
   if (!n) return noEncontrado();
-  return `${cabeceraSimple(n.titulo, esc(fmt(n.fecha, { day: "numeric", month: "long", year: "numeric" })), `<p class="migas"><a href="#/noticias">Noticias</a></p>`)}
-    <article class="seccion articulo">${n.foto ? `<img class="articulo-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ""}${n.cuerpo.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}${n.video ? listaVideos([{ youtube: n.video, titulo: "" }]) : ""}</article>`;
+  const e = equipo(n.equipo);
+  const sub = [n.categoria, fechaNoticia(n), n.autor && `Por ${n.autor}`, n.fuente && `Fuente: ${n.fuente}`].filter(Boolean).map(esc).join(" · ");
+  const migas = `<p class="migas"><a href="#/noticias">Noticias</a>${e ? ` · <a href="${rutaEquipo(e)}">${esc(nombreEquipo(e))}</a>` : ""}</p>`;
+  const cuerpo = n.externa
+    ? `<p>${esc(n.resumen)}</p><p><a class="boton" href="${esc(n.url)}" target="_blank" rel="noopener">Leer la noticia completa ${icono("i-diagonal")}</a></p>`
+    : (n.cuerpo || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
+  return `${cabeceraSimple(n.titulo, sub, migas)}
+    <article class="seccion articulo">${n.foto ? `<img class="articulo-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ""}${cuerpo}${n.video ? listaVideos([{ youtube: n.video, titulo: "" }]) : ""}${partidoNoticia(n)}${compartir(n)}</article>`;
 }
 
 function buscar(q) {
@@ -871,6 +907,8 @@ function render() {
   contadores();
   if (!ruta && typeof alPintarPortada === "function") alPintarPortada();
   document.title = `${ruta ? app.querySelector("h1")?.textContent.trim() + " · " : ""}${CLUB.nombre}`;
+  const not = ruta === "noticia" && NOTICIAS.find((x) => x.id === a);
+  META_DESC.content = not ? not.seo || not.resumen : DESC_BASE;
   document.querySelectorAll("[data-seccion]").forEach((l) => {
     const s = l.dataset.seccion;
     l.toggleAttribute("aria-current", s ? `${ruta}/${a}`.startsWith(s) || ruta === s : !ruta);
@@ -942,6 +980,14 @@ setInterval(tic, 15000);
 
 app.addEventListener("click", (ev) => {
   const t = ev.target;
+  const sh = t.closest("[data-compartir], [data-copiar]");
+  if (sh) {
+    const n = NOTICIAS.find((x) => x.id === (sh.dataset.compartir || sh.dataset.copiar)), url = urlCompartir(n);
+    // El menú del móvil es la única vía a Instagram desde una web; donde no existe, se copia el enlace
+    if (sh.dataset.compartir && navigator.share) navigator.share({ title: n.titulo, text: n.resumen, url }).catch(() => {});
+    else navigator.clipboard.writeText(url).then(() => { const t0 = sh.textContent; sh.textContent = "¡Enlace copiado!"; setTimeout(() => (sh.textContent = t0), 2000); });
+    return;
+  }
   const vis = t.closest("[data-vista]");
   if (vis) { vistaCentro = vis.dataset.vista; render(); return; }
   const car = t.closest("[data-cartel]");

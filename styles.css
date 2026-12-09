@@ -266,6 +266,15 @@ a.partido:hover { transform: translateY(-3px); }
 .noticia strong { font: var(--peso-titulo) 1.25rem/1.15 var(--titulo); }
 .noticia p { color: var(--suave); }
 .articulo-foto { display: block; width: 100%; max-width: 62ch; height: auto; margin-bottom: 1.25em; }
+.noticia-foto { width: calc(100% + 36px); max-width: none; margin: -18px -18px 6px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio) var(--radio) 0 0; }
+.noticia { overflow: hidden; } .noticia-destacada { border-color: var(--acento); }
+.noticia-fuente { font-size: 0.8125rem; color: var(--suave); }
+.noticia-partido { display: grid; gap: 4px; max-width: 62ch; margin-top: 1.5em; padding: 16px 18px; border-radius: var(--radio); background: var(--panel); text-decoration: none; font-size: 1rem; }
+.noticia-partido span { color: var(--suave); font-size: 0.8125rem; font-weight: 700; }
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 62ch; margin-top: 1.75em; padding-top: 1.25em; border-top: 1px solid var(--borde); font-size: 0.9375rem; }
+.compartir span { font-weight: 700; margin-right: 4px; }
+.compartir a, .compartir button { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel); color: inherit; text-decoration: none; font: 600 0.9375rem var(--letra); cursor: pointer; }
+.compartir a:hover, .compartir button:hover { background: var(--panel-2); }
 .articulo { font-size: 1.1875rem; line-height: 1.6; } .articulo p { max-width: 62ch; } .articulo p + p { margin-top: 1em; }
 .buscador { display: grid; gap: 10px; max-width: 700px; }
 .buscador > span { display: flex; gap: 8px; }

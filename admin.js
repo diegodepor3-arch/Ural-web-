@@ -2,7 +2,36 @@
 const $ = (s) => document.querySelector(s);
 const login = $("#login"), panel = $("#panel"), editor = $("#editor"), lista = $("#lista"), vista = $("#vista");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const hoy = () => new Date().toLocaleDateString("sv-SE"); // AAAA-MM-DD en hora local
+const ahora = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }; // AAAA-MM-DDTHH:MM local
+
+// Equipos y partidos salen de data.js y federacion.js, los mismos que usa la web
+const nombreEquipo = (e) => {
+  const c = CATEGORIAS.find((x) => x.id === e.categoria);
+  const mod = e.liga.includes("F-11") ? " F-11" : e.liga.includes("F-7") ? " F-7" : e.liga.includes("F.S") ? " sala" : "";
+  return e.categoria === "veteranos" ? "Veteranos" : `${c ? c.singular : e.categoria} ${e.letra}${mod}`;
+};
+const DIA = 86400000;
+function opcionesPartido(equipoId, elegido = "") {
+  const hoyMs = Date.now();
+  const ps = EQUIPOS.filter((e) => !equipoId || e.id === equipoId).flatMap((e) => e.partidos
+    .filter((p) => Math.abs(Date.parse(p.fecha) - hoyMs) <= 60 * DIA)
+    .map((p) => ({ v: `${e.id}|${p.fecha}`, t: `${equipoId ? "" : `${nombreEquipo(e)} · `}vs ${p.rival} · ${p.fecha}${p.resultado ? ` · ${p.resultado}` : ""}` })))
+    .sort((a, b) => b.v.split("|")[1].localeCompare(a.v.split("|")[1]));
+  // Si la noticia ya tenía un partido fuera de la ventana de ±60 días, se conserva en la lista
+  if (elegido && !ps.some((p) => p.v === elegido)) ps.unshift({ v: elegido, t: elegido.replace("|", " · ") });
+  editor.partido.innerHTML = `<option value="">Ninguno</option>${ps.map((p) => `<option value="${esc(p.v)}">${esc(p.t)}</option>`).join("")}`;
+  editor.partido.value = elegido;
+}
+editor.equipo.insertAdjacentHTML("beforeend", EQUIPOS.map((e) => `<option value="${esc(e.id)}">${esc(nombreEquipo(e))}</option>`).join(""));
+editor.equipo.addEventListener("change", () => opcionesPartido(editor.equipo.value));
+editor.partido.addEventListener("change", () => { if (editor.partido.value && !editor.equipo.value) { const id = editor.partido.value.split("|")[0]; editor.equipo.value = id; opcionesPartido(id, editor.partido.value); } });
+const modoExterna = () => {
+  const ext = editor.externa.checked;
+  $("#externa-campos").hidden = !ext; $("#cuerpo-l").hidden = ext;
+  $("#resumen-l").textContent = ext ? "Descripción de la noticia externa" : "Resumen";
+};
+editor.externa.addEventListener("change", modoExterna);
+const rutaFoto = (f) => /^https?:/.test(f) ? f : `/${f}`;
 let clave = sessionStorage.getItem("ural-admin") || "";
 let noticias = [], editando = null;
 
@@ -20,23 +49,26 @@ async function api(cuerpo) {
   return datos;
 }
 
+const estado = (n) => n.publicada === false ? "Borrador" : `${n.fecha}T${n.hora || "00:00"}` > ahora() ? "Programada" : "Publicada";
 function pintar() {
   lista.innerHTML = noticias.length ? noticias.map((n) => `
     <li><strong>${esc(n.titulo)}</strong>
       <span class="acciones"><button type="button" data-editar="${esc(n.id)}">Editar</button><button type="button" class="peligro" data-borrar="${esc(n.id)}">Borrar</button></span>
-      <span><time>${esc(n.fecha)}</time> · <span class="estado ${n.publicada === false ? "borrador" : ""}">${n.publicada === false ? "Borrador" : "Publicada"}</span></span></li>`).join("")
+      <span><time>${esc(n.fecha)}${n.hora ? ` ${esc(n.hora)}` : ""}</time> · <span class="estado ${n.publicada === false ? "borrador" : ""}">${estado(n)}</span>${n.destacada ? " · ★ Destacada" : ""}${n.externa ? " · Externa" : ""}${n.categoria ? ` · ${esc(n.categoria)}` : ""}</span></li>`).join("")
     : "<li>Todavía no hay noticias publicadas desde el panel.</li>";
 }
 
 function vaciar(n = null) {
   editando = n;
   editor.reset();
-  editor.titulo.value = n?.titulo || "";
-  editor.fecha.value = n?.fecha || hoy();
-  editor.resumen.value = n?.resumen || "";
-  editor.cuerpo.value = n?.cuerpo || "";
-  editor.publicada.checked = n ? n.publicada !== false : true;
-  vista.hidden = !n?.foto; if (n?.foto) vista.src = `/${n.foto}`;
+  for (const k of ["titulo", "categoria", "fuente", "autor", "resumen", "seo", "cuerpo", "url"]) editor[k].value = n?.[k] || "";
+  editor.slug.value = n?.id || "";
+  editor.externa.checked = Boolean(n?.externa); editor.destacada.checked = Boolean(n?.destacada);
+  editor.cuando.value = n ? `${n.fecha}T${n.hora || "00:00"}` : ahora();
+  editor.estado.value = n?.publicada === false ? "borrador" : "publicada";
+  editor.equipo.value = n?.equipo || ""; opcionesPartido(editor.equipo.value, n?.partido || "");
+  modoExterna();
+  vista.hidden = !n?.foto; if (n?.foto) vista.src = rutaFoto(n.foto);
   $("#quitar-l").hidden = !n?.foto;
   $("#editor-t").textContent = n ? "Editar noticia" : "Nueva noticia";
   aviso(editor, "", true);
@@ -73,8 +105,9 @@ $("#nueva").addEventListener("click", () => vaciar());
 editor.foto.addEventListener("change", async () => {
   const f = editor.foto.files[0];
   if (!f) return;
-  try { vista.src = (await fotoJpeg(f)).url; vista.hidden = false; } catch { aviso(editor, "No se pudo leer esa imagen.", false); }
+  try { vista.src = (await fotoJpeg(f)).url; vista.hidden = false; editor.fotoUrl.value = ""; } catch { aviso(editor, "No se pudo leer esa imagen.", false); }
 });
+editor.fotoUrl.addEventListener("change", () => { const u = editor.fotoUrl.value.trim(); if (/^https:\/\//.test(u)) { vista.src = u; vista.hidden = false; } });
 
 editor.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -84,7 +117,15 @@ editor.addEventListener("submit", async (e) => {
     const f = editor.foto.files[0];
     const r = await api({
       accion: "guardar",
-      noticia: { id: editando?.id, titulo: editor.titulo.value, fecha: editor.fecha.value, resumen: editor.resumen.value, cuerpo: editor.cuerpo.value, publicada: editor.publicada.checked },
+      noticia: {
+        id: editando?.id, slug: editor.slug.value, titulo: editor.titulo.value,
+        fecha: editor.cuando.value.slice(0, 10), hora: editor.cuando.value.slice(11, 16) === "00:00" ? "" : editor.cuando.value.slice(11, 16),
+        externa: editor.externa.checked, destacada: editor.destacada.checked, url: editor.url.value,
+        categoria: editor.categoria.value, equipo: editor.equipo.value, partido: editor.partido.value,
+        fuente: editor.fuente.value, autor: editor.autor.value, seo: editor.seo.value,
+        resumen: editor.resumen.value, cuerpo: editor.cuerpo.value, publicada: editor.estado.value === "publicada",
+        fotoUrl: f ? "" : editor.fotoUrl.value,
+      },
       foto: f ? { datos: (await fotoJpeg(f)).datos } : undefined,
       quitarFoto: editor.quitarFoto.checked,
     });
