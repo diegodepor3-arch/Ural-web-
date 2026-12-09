@@ -1,4 +1,4 @@
+# Mientras la web no se presente: Google puede leerla, pero la cabecera «noindex» le dice que no la muestre.
+# El día de la entrega: quitar el noindex de index.html y de vercel.json, y volver a poner aquí la línea del sitemap.
 User-agent: *
 Allow: /
-
-Sitemap: https://ural-cf.vercel.app/sitemap.xml
