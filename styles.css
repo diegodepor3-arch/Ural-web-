@@ -306,6 +306,7 @@ a.partido:hover { transform: translateY(-3px); }
 .video figcaption { display: grid; gap: 2px; margin-top: 8px; }
 .video figcaption small { color: var(--suave); font-size: 0.8125rem; }
 .video--vivo iframe { outline: 3px solid #e53935; outline-offset: 2px; }
+.tipo-video { justify-self: start; padding: 2px 10px; border-radius: 99px; background: var(--panel-2); color: var(--suave); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .en-vivo { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; background: #e53935; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .en-vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: latido 1.2s infinite; }
 @keyframes latido { 50% { opacity: 0.2; } }

@@ -834,11 +834,11 @@ function tarjetaVideo(v) {
   const src = REPRODUCTOR[v.plataforma]?.(v.ref), vivo = enDirecto(v), e = equipo(v.equipo);
   const [, fp] = (v.partido || "").split("|"), p = e && e.partidos.find((x) => x.fecha === fp);
   const cuando = `${fmt(v.fecha, { day: "numeric", month: "short" })}${v.hora ? ` · ${v.hora}` : ""}`;
-  const pie = [vivo ? "" : TIPO_VIDEO[v.tipo], e ? nombreEquipo(e) : v.categoria && categoria(v.categoria).nombre, p && `${p.local ? "vs" : "en"} ${p.rival}`, cuando].filter(Boolean).map(esc).join(" · ");
+  const pie = [e ? nombreEquipo(e) : v.categoria && categoria(v.categoria).nombre, p && `${p.local ? "vs" : "en"} ${p.rival}`, cuando].filter(Boolean).map(esc).join(" · ");
   return `<figure class="video${vivo ? " video--vivo" : ""}">
     ${src ? `<iframe src="${esc(src)}" title="${esc(v.titulo)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`
       : `<a class="video-fuera" href="${esc(v.url)}" target="_blank" rel="noopener"><span>▶</span>Ver en ${esc(new URL(v.url).hostname.replace(/^www\./, ""))}</a>`}
-    <figcaption>${vivo ? '<b class="en-vivo">En directo</b>' : ""}<strong>${esc(v.titulo)}</strong><small>${pie}</small></figcaption></figure>`;
+    <figcaption>${vivo ? '<b class="en-vivo">En directo</b>' : `<b class="tipo-video">${esc(TIPO_VIDEO[v.tipo] || "Vídeo")}</b>`}<strong>${esc(v.titulo)}</strong><small>${pie}</small></figcaption></figure>`;
 }
 const seccionVideos = (vs, titulo = "Vídeos", clase = "seccion") => vs.length
   ? `<section class="${clase}"><h2 class="titulo">${esc(titulo)}</h2><div class="videos">${ordenVideos(vs).map(tarjetaVideo).join("")}</div></section>` : "";
