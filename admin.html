@@ -2,105 +2,204 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1f14">
   <title>Admin · Noticias · Ural Español C.F.</title>
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="styles.css">
   <style>
-    body { padding: 0 !important; }
-    .adm { max-width: 860px; margin: 0 auto; padding: 32px var(--m) 80px; }
-    .adm-cab { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-    .adm-cab img { width: 44px; }
-    .adm-cab h1 { font-size: 1.6rem; }
-    .adm-cab .adm-fuera { margin-left: auto; }
-    .adm-caja { background: var(--panel); border-radius: var(--radio); padding: 22px; margin-bottom: 22px; }
-    .adm h2 { font-size: 1.25rem; margin-bottom: 14px; }
-    .adm label { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; font-size: 0.9375rem; }
-    .adm label small { font-weight: 400; color: var(--suave); }
-    .adm-2 { grid-template-columns: 1fr 1fr; }
-    .adm-foto input[type=text] { margin: -6px 0 14px; }
-    .adm select { color-scheme: dark; }
-    .adm input[type=text], .adm input[type=password], .adm input[type=datetime-local], .adm select, .adm textarea {
-      width: 100%; padding: 11px 13px; border: 1px solid var(--borde); border-radius: 10px; background: var(--bg); color: var(--tinta); font: 400 1rem/1.5 var(--letra); }
-    .adm textarea { resize: vertical; }
-    .adm-fila { display: grid; grid-template-columns: 1fr 180px; gap: 14px; }
-    .adm-check { display: flex !important; align-items: center; gap: 10px !important; }
-    .adm-check input { width: 20px; height: 20px; accent-color: var(--acento); }
-    .adm button { min-height: 44px; padding: 0 18px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel-2); font-weight: 700; cursor: pointer; }
+    body { padding: 0 !important; min-height: 100dvh; }
+    .adm { max-width: 1180px; margin: 0 auto; padding: 0 16px calc(110px + env(safe-area-inset-bottom)); }
+
+    /* Barra superior */
+    .adm-cab { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--borde); }
+    .adm-cab img { width: 36px; }
+    .adm-cab h1 { font-size: 1.125rem; line-height: 1.1; }
+    .adm-cab h1 small { display: block; font: 600 0.75rem var(--letra); color: var(--suave); letter-spacing: 0; text-transform: none; }
+    .adm-cab .adm-fuera { margin-left: auto; min-height: 38px; padding: 0 14px; font-size: 0.875rem; }
+
+    /* Piezas comunes */
+    .adm button { min-height: 48px; padding: 0 20px; border: 1px solid var(--borde); border-radius: var(--radio-p); background: var(--panel-2); color: var(--tinta); font: 700 1rem var(--letra); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .adm button:active { transform: scale(0.98); }
     .adm button.prin { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
-    .adm button.peligro { color: var(--neg); }
-    .adm button:disabled { opacity: 0.5; cursor: wait; }
-    .adm-botones { display: flex; flex-wrap: wrap; gap: 10px; }
-    .adm-msg { margin-top: 14px; font-weight: 600; }
+    .adm button.peligro { color: var(--neg); background: transparent; }
+    .adm button:disabled { opacity: 0.55; cursor: wait; }
+    .adm-caja { background: var(--panel); border: 1px solid var(--borde); border-radius: 20px; padding: 18px 16px; margin-top: 14px; }
+    .adm-caja > h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 0.8125rem; font-family: var(--letra); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+    .adm label { display: grid; gap: 7px; margin-bottom: 16px; font-weight: 700; font-size: 0.9375rem; }
+    .adm label:last-child { margin-bottom: 0; }
+    .adm label small, .adm .ayuda { font-weight: 400; font-size: 0.8125rem; color: var(--suave); line-height: 1.35; }
+    /* 16px: por debajo, el iPhone hace zoom al tocar el campo */
+    .adm input[type=text], .adm input[type=password], .adm input[type=datetime-local], .adm select, .adm textarea {
+      width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 14px; background: var(--bg); color: var(--tinta); font: 400 16px/1.45 var(--letra); color-scheme: dark; transition: border-color 0.15s; }
+    .adm input:focus, .adm select:focus, .adm textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); }
+    .adm textarea { resize: vertical; }
+    .adm .grande { font-size: 1.1875rem; font-weight: 700; }
+    .adm-par { display: grid; gap: 0 12px; }
+
+    /* Interruptores */
+    .adm-switch { display: flex !important; align-items: center; justify-content: space-between; gap: 14px !important; padding: 12px 0; margin: 0 !important; border-top: 1px solid var(--borde); cursor: pointer; }
+    .adm-switch:first-of-type { border-top: 0; padding-top: 0; }
+    .adm-switch span { display: grid; gap: 2px; }
+    .adm-switch input { appearance: none; flex: none; width: 52px; height: 32px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--borde); position: relative; cursor: pointer; transition: background 0.2s; }
+    .adm-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--tinta); transition: transform 0.2s var(--sale); }
+    .adm-switch input:checked { background: var(--acento); border-color: transparent; }
+    .adm-switch input:checked::after { transform: translateX(20px); background: var(--sobre-acento); }
+
+    /* Portada */
+    .adm-foto-caja { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border: 2px dashed var(--borde); border-radius: 16px; overflow: hidden; background: var(--bg); color: var(--suave); text-align: center; cursor: pointer; margin-bottom: 12px !important; font-weight: 600; }
+    .adm-foto-caja input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .adm-foto-caja img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .adm-foto-caja svg { width: 34px; height: 34px; margin: 0 auto 6px; }
+
+    /* Más opciones */
+    .adm details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-weight: 700; cursor: pointer; }
+    .adm details summary::-webkit-details-marker { display: none; }
+    .adm details summary::after { content: "+"; font-size: 1.4rem; color: var(--suave); }
+    .adm details[open] summary { margin-bottom: 14px; } .adm details[open] summary::after { content: "–"; }
+
+    /* Pestañas (solo móvil) */
+    .adm-tabs { position: sticky; top: calc(57px + env(safe-area-inset-top)); z-index: 15; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px 0 0; padding: 4px; border-radius: 99px; background: var(--panel); border: 1px solid var(--borde); }
+    .adm-tabs button { min-height: 40px; border: 0; background: transparent; font-size: 0.9375rem; color: var(--suave); }
+    .adm-tabs button[aria-selected=true] { background: var(--panel-2); color: var(--tinta); }
+    .adm-tabs b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; padding: 0 6px; border-radius: 99px; background: var(--acento); color: var(--sobre-acento); font-size: 0.75rem; }
+
+    /* Barra de guardar */
+    .adm-acciones { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--borde); }
+    .adm-acciones .prin { font-size: 1.0625rem; }
+    .adm-msg { margin-top: 12px; font-weight: 700; font-size: 0.9375rem; }
+    .adm-msg:empty { display: none; }
     .adm-msg.ok { color: var(--pos); } .adm-msg.mal { color: var(--neg); }
-    .adm-lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--borde); }
-    .adm-lista li:first-child { border-top: 0; }
-    .adm-lista time, .adm-lista .estado { color: var(--suave); font-size: 0.875rem; }
-    .adm-lista .borrador { color: var(--emp); }
-    .adm-lista .acciones { grid-row: span 2; display: flex; gap: 8px; }
-    .adm-foto img { max-height: 180px; width: auto; border-radius: 10px; margin-bottom: 10px; }
-    @media (max-width: 560px) { .adm-fila { grid-template-columns: 1fr; } .adm-lista li { grid-template-columns: 1fr; } .adm-lista .acciones { grid-row: auto; } }
+    .adm-acciones .adm-msg { grid-column: 1 / -1; margin: 0; text-align: center; }
+
+    /* Lista */
+    .adm-lista { display: grid; gap: 10px; }
+    .adm-lista li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--borde); }
+    .adm-lista .mini { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; background: var(--panel-2); display: grid; place-items: center; color: var(--suave); }
+    .adm-lista .mini svg { width: 26px; height: 26px; }
+    .adm-lista strong { display: block; font-size: 1rem; line-height: 1.25; }
+    .adm-lista .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.75rem; color: var(--suave); }
+    .adm-lista .chip { padding: 2px 8px; border-radius: 99px; background: var(--panel-2); font-weight: 700; }
+    .adm-lista .chip.pub { background: color-mix(in srgb, var(--pos) 18%, transparent); color: var(--pos); }
+    .adm-lista .chip.bor { background: color-mix(in srgb, var(--emp) 18%, transparent); color: var(--emp); }
+    .adm-lista .chip.pro { background: color-mix(in srgb, #7aa7ff 20%, transparent); color: #9dbcff; }
+    .adm-lista .acciones { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .adm-lista .acciones button { min-height: 42px; font-size: 0.9375rem; }
+    .adm-lista .vacia { display: block; padding: 28px 16px; text-align: center; color: var(--suave); }
+    .adm-nota { margin: 14px 4px 0; font-size: 0.8125rem; color: var(--suave); }
+
+    /* Entrar */
+    #login { max-width: 420px; margin: 12vh auto 0; text-align: center; }
+    #login img { width: 88px; margin: 0 auto 14px; }
+    #login h2 { justify-content: center; }
+    #login label { text-align: left; }
+    #login button { width: 100%; margin-top: 4px; }
+
+    .adm-vista-movil[hidden] { display: none !important; }
+    @media (min-width: 960px) {
+      .adm { padding-inline: 32px; }
+      .adm-cab { margin-inline: -32px; padding-inline: 32px; }
+      .adm-tabs { display: none; }
+      .adm-columnas { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+      .adm-columnas > [hidden] { display: block !important; }
+      .adm-columnas > section { position: sticky; top: 80px; }
+      .adm-par { grid-template-columns: 1fr 1fr; }
+      .adm-acciones { position: static; grid-template-columns: auto 1fr; padding: 14px 0 0; background: none; backdrop-filter: none; border: 0; }
+      .adm { padding-bottom: 60px; }
+    }
   </style>
 </head>
 <body>
   <main class="adm">
     <header class="adm-cab">
       <img src="img/escudo.png" alt="" width="64" height="60">
-      <h1>Noticias · Admin</h1>
+      <h1>Noticias <small>Panel del club</small></h1>
       <button class="adm-fuera" id="salir" type="button" hidden>Salir</button>
     </header>
 
     <form class="adm-caja" id="login">
-      <h2>Entrar</h2>
+      <img src="img/escudo.png" alt="" width="64" height="60">
+      <h2>Acceso al panel</h2>
       <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
       <button class="prin" type="submit">Entrar</button>
       <p class="adm-msg" role="status"></p>
     </form>
 
     <div id="panel" hidden>
-      <form class="adm-caja" id="editor">
-        <h2 id="editor-t">Nueva noticia</h2>
-        <label class="adm-check"><input type="checkbox" name="externa"> Es una noticia externa (enlaza a otra web)</label>
-        <label class="adm-check"><input type="checkbox" name="destacada"> Noticia destacada (sale la primera en la web)</label>
-        <div class="adm-fila adm-2">
-          <label>Título<input type="text" name="titulo" maxlength="200" required></label>
-          <label>Slug (URL) <small>se genera del título si se deja vacío</small><input type="text" name="slug" maxlength="120" placeholder="se genera del título si se deja vacío"></label>
-          <label>Categoría<input type="text" name="categoria" maxlength="60" placeholder="Resultados, Crónicas, Club…"></label>
-          <label>Equipo<select name="equipo"><option value="">General (todo el club)</option></select></label>
-          <label>Partido relacionado<select name="partido"><option value="">Ninguno</option></select></label>
-          <div class="adm-foto">
-            <label>Imagen de portada <small>Se reduce sola antes de subirla.</small><input type="file" name="foto" accept="image/*"></label>
-            <input type="text" name="fotoUrl" placeholder="o pega una URL (https://…)">
-            <img id="vista" alt="Vista previa de la foto" hidden>
-            <label class="adm-check" id="quitar-l" hidden><input type="checkbox" name="quitarFoto"> Quitar la imagen</label>
-          </div>
-          <label>Fecha de publicación <small>si es futura, la noticia sale a esa hora</small><input type="datetime-local" name="cuando" required></label>
-          <label>Fuente<input type="text" name="fuente" maxlength="100" placeholder="La Voz de Galicia, Futgal…"></label>
-          <label>Autor<input type="text" name="autor" maxlength="100" placeholder="Opcional"></label>
-          <label>Estado<select name="estado"><option value="publicada">Publicada</option><option value="borrador">Borrador (no visible al público)</option></select></label>
-        </div>
-        <div id="externa-campos" hidden>
-          <label>Enlace a la noticia<input type="text" name="url" maxlength="2000" placeholder="https://…"></label>
-        </div>
-        <label><span id="resumen-l">Resumen</span> <small>Lo que se ve en la lista de noticias. Si lo dejas vacío se usa el principio del texto.</small>
-          <textarea name="resumen" rows="2" maxlength="300"></textarea></label>
-        <label>Descripción SEO <small>Para buscadores y redes sociales (máx. 160 caracteres). Si se deja vacía, se usa el resumen.</small>
-          <textarea name="seo" rows="2" maxlength="160"></textarea></label>
-        <label id="cuerpo-l">Contenido <small>Deja una línea en blanco entre párrafos.</small>
-          <textarea name="cuerpo" rows="12" maxlength="20000"></textarea></label>
-        <div class="adm-botones">
-          <button class="prin" type="submit">Guardar</button>
-          <button type="button" id="nueva">Vaciar / nueva</button>
-        </div>
-        <p class="adm-msg" role="status"></p>
-      </form>
+      <div class="adm-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="editor" id="tab-editor">Escribir</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="listado">Noticias<b id="cuenta">0</b></button>
+      </div>
 
-      <section class="adm-caja">
-        <h2>Noticias publicadas desde aquí</h2>
-        <ul class="adm-lista" id="lista"></ul>
-        <p class="adm-msg"><small>Las noticias de la hoja de Google del club se siguen gestionando en la hoja.</small></p>
-      </section>
+      <div class="adm-columnas">
+        <form id="editor" class="adm-vista-movil" novalidate>
+          <div class="adm-caja">
+            <h2 id="editor-t">Nueva noticia</h2>
+            <label class="adm-switch"><span>Noticia externa<small>Enlaza a una noticia de otra web</small></span><input type="checkbox" name="externa"></label>
+            <label class="adm-switch"><span>Destacada<small>Sale la primera en la web</small></span><input type="checkbox" name="destacada"></label>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Contenido</h2>
+            <label>Título<input class="grande" type="text" name="titulo" maxlength="200" required placeholder="Escribe el titular"></label>
+            <div id="externa-campos" hidden>
+              <label>Enlace a la noticia<input type="text" name="url" inputmode="url" maxlength="2000" placeholder="https://…"></label>
+            </div>
+            <label><span id="resumen-l">Resumen</span><textarea name="resumen" rows="2" maxlength="300" placeholder="Una o dos frases. Si lo dejas vacío, se usa el principio del texto."></textarea></label>
+            <label id="cuerpo-l">Texto de la noticia<textarea name="cuerpo" rows="10" maxlength="20000" placeholder="Deja una línea en blanco entre párrafos."></textarea></label>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Portada</h2>
+            <label class="adm-foto-caja"><span id="foto-txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Toca para elegir una foto</span><input type="file" name="foto" accept="image/*" aria-label="Elegir foto de portada"><img id="vista" alt="Vista previa de la portada" hidden></label>
+            <label>o pega una URL de imagen<input type="text" name="fotoUrl" inputmode="url" placeholder="https://…"></label>
+            <label class="adm-switch" id="quitar-l" hidden><span>Quitar la imagen actual</span><input type="checkbox" name="quitarFoto"></label>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Clasificación</h2>
+            <label>Categoría<input type="text" name="categoria" maxlength="60" placeholder="Resultados, Crónicas, Club…" list="categorias"></label>
+            <datalist id="categorias"><option value="Resultados"><option value="Crónicas"><option value="Club"><option value="Fichajes"><option value="Galería"><option value="Eventos"></datalist>
+            <div class="adm-par">
+              <label>Equipo<select name="equipo"><option value="">General (todo el club)</option></select></label>
+              <label>Partido relacionado<select name="partido"><option value="">Ninguno</option></select></label>
+            </div>
+          </div>
+
+          <div class="adm-caja">
+            <h2>Publicación</h2>
+            <div class="adm-par">
+              <label>Estado<select name="estado"><option value="publicada">Publicada</option><option value="borrador">Borrador (no visible)</option></select></label>
+              <label>Fecha y hora<input type="datetime-local" name="cuando" required></label>
+            </div>
+            <p class="ayuda">Si eliges una fecha futura, la noticia se publica sola a esa hora.</p>
+          </div>
+
+          <div class="adm-caja">
+            <details>
+              <summary>Más opciones</summary>
+              <label>Dirección (slug) <small>Se genera del título si lo dejas vacío.</small><input type="text" name="slug" maxlength="120" placeholder="ej. victoria-ante-el-sporting" autocapitalize="off"></label>
+              <div class="adm-par">
+                <label>Autor<input type="text" name="autor" maxlength="100" placeholder="Opcional"></label>
+                <label>Fuente<input type="text" name="fuente" maxlength="100" placeholder="La Voz, Futgal…"></label>
+              </div>
+              <label>Descripción para Google y redes <small>Máximo 160 caracteres. Si la dejas vacía, se usa el resumen.</small><textarea name="seo" rows="2" maxlength="160"></textarea></label>
+            </details>
+          </div>
+
+          <div class="adm-acciones">
+            <button type="button" id="nueva">Nueva</button>
+            <button class="prin" type="submit">Guardar noticia</button>
+            <p class="adm-msg" role="status"></p>
+          </div>
+        </form>
+
+        <section id="listado" class="adm-vista-movil" hidden aria-label="Noticias del panel">
+          <ul class="adm-lista" id="lista"></ul>
+          <p class="adm-nota">Las noticias de la hoja de Google del club se siguen gestionando en la hoja.</p>
+        </section>
+      </div>
     </div>
   </main>
   <script src="data.js"></script>

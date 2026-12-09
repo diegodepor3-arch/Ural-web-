@@ -35,7 +35,21 @@ const rutaFoto = (f) => /^https?:/.test(f) ? f : `/${f}`;
 let clave = sessionStorage.getItem("ural-admin") || "";
 let noticias = [], editando = null;
 
-const aviso = (form, txt, ok) => { const p = form.querySelector(".adm-msg"); p.textContent = txt; p.className = `adm-msg ${ok ? "ok" : "mal"}`; };
+let borrarAviso;
+const aviso = (form, txt, ok, segundos = 0) => {
+  const p = form.querySelector(".adm-msg"); p.textContent = txt; p.className = `adm-msg ${ok ? "ok" : "mal"}`;
+  clearTimeout(borrarAviso); if (segundos) borrarAviso = setTimeout(() => (p.textContent = ""), segundos * 1000);
+};
+
+// Pestañas Escribir / Noticias (en ordenador se ven las dos a la vez)
+function verTab(id) {
+  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
+  editor.hidden = id !== "editor"; $("#listado").hidden = id !== "listado";
+  scrollTo({ top: 0 });
+}
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => verTab(b.dataset.tab)));
+const ponerVista = (src) => { vista.src = src; vista.hidden = !src; $("#foto-txt").hidden = Boolean(src); };
+const FECHA = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" });
 
 async function api(cuerpo) {
   const r = await fetch("/api/noticias", {
@@ -50,12 +64,19 @@ async function api(cuerpo) {
 }
 
 const estado = (n) => n.publicada === false ? "Borrador" : `${n.fecha}T${n.hora || "00:00"}` > ahora() ? "Programada" : "Publicada";
+const SIN_FOTO = '<span class="mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>';
 function pintar() {
-  lista.innerHTML = noticias.length ? noticias.map((n) => `
-    <li><strong>${esc(n.titulo)}</strong>
-      <span class="acciones"><button type="button" data-editar="${esc(n.id)}">Editar</button><button type="button" class="peligro" data-borrar="${esc(n.id)}">Borrar</button></span>
-      <span><time>${esc(n.fecha)}${n.hora ? ` ${esc(n.hora)}` : ""}</time> · <span class="estado ${n.publicada === false ? "borrador" : ""}">${estado(n)}</span>${n.destacada ? " · ★ Destacada" : ""}${n.externa ? " · Externa" : ""}${n.categoria ? ` · ${esc(n.categoria)}` : ""}</span></li>`).join("")
-    : "<li>Todavía no hay noticias publicadas desde el panel.</li>";
+  $("#cuenta").textContent = noticias.length;
+  lista.innerHTML = noticias.length ? noticias.map((n) => {
+    const est = estado(n), clase = { Publicada: "pub", Borrador: "bor", Programada: "pro" }[est];
+    return `<li>
+      ${n.foto ? `<img class="mini" src="${esc(rutaFoto(n.foto))}" alt="" loading="lazy">` : SIN_FOTO}
+      <div><strong>${esc(n.titulo)}</strong>
+        <div class="meta"><span class="chip ${clase}">${est}</span>${n.destacada ? '<span class="chip">★ Destacada</span>' : ""}${n.externa ? '<span class="chip">Externa</span>' : ""}
+          <span>${esc(FECHA.format(new Date(`${n.fecha}T${n.hora || "00:00"}`)))}${n.hora ? ` · ${esc(n.hora)}` : ""}${n.categoria ? ` · ${esc(n.categoria)}` : ""}</span></div></div>
+      <div class="acciones"><button type="button" data-editar="${esc(n.id)}">Editar</button><button type="button" class="peligro" data-borrar="${esc(n.id)}">Borrar</button></div>
+    </li>`;
+  }).join("") : '<li class="vacia">Todavía no hay noticias publicadas desde el panel.</li>';
 }
 
 function vaciar(n = null) {
@@ -68,9 +89,9 @@ function vaciar(n = null) {
   editor.estado.value = n?.publicada === false ? "borrador" : "publicada";
   editor.equipo.value = n?.equipo || ""; opcionesPartido(editor.equipo.value, n?.partido || "");
   modoExterna();
-  vista.hidden = !n?.foto; if (n?.foto) vista.src = rutaFoto(n.foto);
+  ponerVista(n?.foto ? rutaFoto(n.foto) : "");
   $("#quitar-l").hidden = !n?.foto;
-  $("#editor-t").textContent = n ? "Editar noticia" : "Nueva noticia";
+  $("#editor-t").textContent = n ? "Editando noticia" : "Nueva noticia";
   aviso(editor, "", true);
 }
 
@@ -100,14 +121,14 @@ async function fotoJpeg(archivo) {
 
 login.addEventListener("submit", (e) => { e.preventDefault(); clave = login.clave.value; entrar(); });
 $("#salir").addEventListener("click", salir);
-$("#nueva").addEventListener("click", () => vaciar());
+$("#nueva").addEventListener("click", () => { vaciar(); scrollTo({ top: 0, behavior: "smooth" }); });
 
 editor.foto.addEventListener("change", async () => {
   const f = editor.foto.files[0];
   if (!f) return;
-  try { vista.src = (await fotoJpeg(f)).url; vista.hidden = false; editor.fotoUrl.value = ""; } catch { aviso(editor, "No se pudo leer esa imagen.", false); }
+  try { ponerVista((await fotoJpeg(f)).url); editor.fotoUrl.value = ""; editor.quitarFoto.checked = false; } catch { aviso(editor, "No se pudo leer esa imagen.", false, 4); }
 });
-editor.fotoUrl.addEventListener("change", () => { const u = editor.fotoUrl.value.trim(); if (/^https:\/\//.test(u)) { vista.src = u; vista.hidden = false; } });
+editor.fotoUrl.addEventListener("change", () => { const u = editor.fotoUrl.value.trim(); if (/^https:\/\//.test(u)) ponerVista(u); });
 
 editor.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -131,14 +152,14 @@ editor.addEventListener("submit", async (e) => {
     });
     noticias = r.noticias; pintar();
     vaciar(noticias.find((n) => n.id === r.id));
-    aviso(editor, "Guardada. La web se actualiza en un minuto más o menos.", true);
-  } catch (err) { aviso(editor, err.message, false); }
+    aviso(editor, "✓ Guardada. Sale en la web en un minuto.", true, 6);
+  } catch (err) { aviso(editor, err.message, false, 8); }
   boton.disabled = false;
 });
 
 lista.addEventListener("click", async (e) => {
   const ed = e.target.closest("[data-editar]"), bo = e.target.closest("[data-borrar]");
-  if (ed) { vaciar(noticias.find((n) => n.id === ed.dataset.editar)); editor.scrollIntoView({ behavior: "smooth" }); }
+  if (ed) { vaciar(noticias.find((n) => n.id === ed.dataset.editar)); verTab("editor"); }
   if (bo) {
     const n = noticias.find((x) => x.id === bo.dataset.borrar);
     if (!confirm(`¿Borrar «${n.titulo}»? No se puede deshacer desde aquí.`)) return;
