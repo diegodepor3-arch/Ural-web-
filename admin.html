@@ -28,7 +28,7 @@
     .adm-caja { background: var(--panel); border: 1px solid var(--borde); border-radius: 20px; padding: 18px 16px; margin-top: 14px; }
     .adm-caja > h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 0.8125rem; font-family: var(--letra); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
     .adm label { display: grid; gap: 7px; margin-bottom: 16px; font-weight: 700; font-size: 0.9375rem; }
-    .adm label:last-child { margin-bottom: 0; }
+    .adm-caja > label:last-child, .adm details > label:last-child { margin-bottom: 0; }
     .adm label small, .adm .ayuda { font-weight: 400; font-size: 0.8125rem; color: var(--suave); line-height: 1.35; }
     /* 16px: por debajo, el iPhone hace zoom al tocar el campo */
     .adm input[type=text], .adm input[type=password], .adm input[type=datetime-local], .adm select, .adm textarea {
@@ -41,6 +41,7 @@
     /* Interruptores */
     .adm-switch { display: flex !important; align-items: center; justify-content: space-between; gap: 14px !important; padding: 12px 0; margin: 0 !important; border-top: 1px solid var(--borde); cursor: pointer; }
     .adm-switch:first-of-type { border-top: 0; padding-top: 0; }
+    .adm-switch[hidden] { display: none !important; }
     .adm-switch span { display: grid; gap: 2px; }
     .adm-switch input { appearance: none; flex: none; width: 52px; height: 32px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--borde); position: relative; cursor: pointer; transition: background 0.2s; }
     .adm-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--tinta); transition: transform 0.2s var(--sale); }
@@ -51,6 +52,7 @@
     .adm-foto-caja { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border: 2px dashed var(--borde); border-radius: 16px; overflow: hidden; background: var(--bg); color: var(--suave); text-align: center; cursor: pointer; margin-bottom: 12px !important; font-weight: 600; }
     .adm-foto-caja input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
     .adm-foto-caja img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #foto-txt { display: grid; justify-items: center; gap: 2px; }
     .adm-foto-caja svg { width: 34px; height: 34px; margin: 0 auto 6px; }
 
     /* Más opciones */
