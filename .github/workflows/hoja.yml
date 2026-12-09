@@ -1,3 +1,5 @@
+# APAGADA (09/12/2026): las lecturas automáticas están quitadas porque Diego prepara un panel de admin.
+# Para volver a encenderla, quitar los # de las dos líneas «cron» de abajo.
 # Lee la hoja del club a las 8:00, 14:00 y 20:00 (hora de España) y, si cambia algo,
 # hace commit de hoja.js (y de las fotos nuevas): Vercel vuelve a publicar la web sola.
 # GitHub solo entiende la hora UTC y España cambia de hora en verano: por eso hay dos horarios
@@ -6,9 +8,9 @@
 # Para leerla al momento: GitHub > Actions > «Leer la hoja del club» > Run workflow.
 name: Leer la hoja del club
 on:
-  schedule:
-    - cron: "0 7,13,19 * * *"  # invierno (España = UTC+1)
-    - cron: "0 6,12,18 * * *"  # verano (España = UTC+2)
+  # schedule:
+  #   - cron: "0 7,13,19 * * *"  # invierno (España = UTC+1)
+  #   - cron: "0 6,12,18 * * *"  # verano (España = UTC+2)
   workflow_dispatch:
 concurrency:
   group: hoja  # nunca dos a la vez
