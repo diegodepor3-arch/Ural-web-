@@ -223,11 +223,15 @@ function bloqueMio(lista, cat) {
   if (!mios.length) return "";
   const suyos = lista.filter((p) => mios.includes(p.e));
   const sinPartido = mios.filter((e) => !suyos.some((p) => p.e === e));
+  const aviso = sinPartido.length ? `<p class="vacio">${esc(sinPartido.map(nombreEquipo).join(", ").replace(/, ([^,]*)$/, " y $1"))} no ${sinPartido.length === 1 ? "juega" : "juegan"} esta semana.</p>` : "";
+  // Con una categoría elegida, o si todos los partidos son suyos, el recuadro repetiría la lista:
+  // entonces solo salen destacados en la lista de abajo (centro-fila--mio)
+  if (cat || (suyos.length && suyos.length === lista.length)) return aviso;
   const titulo = mios.length === 1 ? `Tu equipo · ${esc(nombreEquipo(mios[0]))}` : "Tus equipos";
   return `<div class="centro-mio">
     <h2 class="centro-grupo"><span>${icono("i-estrella")} ${titulo}</span><small>${suyos.length ? plural(suyos.length, "partido") : ""}</small></h2>
     ${suyos.length ? `<ul>${suyos.map(filaCentro).join("")}</ul>` : ""}
-    ${sinPartido.length ? `<p class="vacio">${esc(sinPartido.map(nombreEquipo).join(", ").replace(/, ([^,]*)$/, " y $1"))} no ${sinPartido.length === 1 ? "juega" : "juegan"} esta semana.</p>` : ""}
+    ${aviso}
   </div>`;
 }
 
