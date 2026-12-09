@@ -31,8 +31,8 @@ function alPintarPortada() {
 }
 // Cabecera: la franja anuncia el próximo partido y Equipos despliega los 23 equipos
 function cabeceraComun() {
-  const j = equipo(PRINCIPAL), p = j && proximo(j);
-  if (p) document.querySelector(".franja span").innerHTML = `<a href="${rutaEquipo(j)}">Próximo · ${esc(nombreEquipo(j))}: ${esc(cruce(p))} · ${esc(mayus(fechaCorta(p.fecha)))}${p.hora ? `, ${esc(p.hora)}` : ""}</a>`;
+  const p = datosPortada().bandas[0], j = p && p.e; // el de tu equipo si sigues alguno; si no, el del primer equipo
+  if (p) document.querySelector(".franja span").innerHTML = `<a href="${rutaEquipo(j)}">${p.mio ? "Tu equipo" : "Próximo"} · ${esc(nombreEquipo(j))}: ${esc(cruce(p))} · ${esc(mayus(fechaCorta(p.fecha)))}${p.hora ? `, ${esc(p.hora)}` : ""}</a>`;
   const menu = document.querySelector(".menu"), equipos = menu.querySelector('[data-seccion="cantera"]');
   menu.insertAdjacentHTML("beforeend", `<div class="mega" hidden>${CATEGORIAS.filter((c) => EQUIPOS.some((e) => e.categoria === c.id)).map((c) => `<div><h3><a href="#/cantera/${c.id}">${esc(c.nombre)}</a></h3><ul>${EQUIPOS.filter((e) => e.categoria === c.id).map((e) => `<li><a href="${rutaEquipo(e)}">${esc(nombreEquipo(e))}</a></li>`).join("")}</ul></div>`).join("")}</div>`);
   const mega = menu.querySelector(".mega"), ver = (si) => { mega.hidden = !si; };
