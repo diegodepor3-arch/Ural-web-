@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-09T13:11";
+const ACTUALIZADO = "2026-12-09T13:23";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -7479,7 +7479,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-09T12:37"
+  "descargado": "2026-12-09T13:22"
  },
  {
   "id": "infantil-c",
@@ -8543,7 +8543,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-09T12:37"
+  "descargado": "2026-12-09T13:22"
  },
  {
   "id": "alevin-a-f11",
@@ -8557,7 +8557,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-09T12:37"
+  "descargado": "2026-12-09T13:22"
  },
  {
   "id": "alevin-b-f11",
@@ -8571,7 +8571,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-09T12:53"
+  "descargado": "2026-12-09T13:23"
  },
  {
   "id": "alevin-a",
@@ -9570,7 +9570,7 @@ const EQUIPOS = [
    "Diego Canoura Seisdedos": 3,
    "Hugo Bodelón Rubio": 11
   },
-  "descargado": "2026-12-09T12:53"
+  "descargado": "2026-12-09T13:23"
  },
  {
   "id": "alevin-b",
@@ -10171,7 +10171,7 @@ const EQUIPOS = [
    "Álvaro Grande Pedreira": 3,
    "Paulo Iglesias Botana": 11
   },
-  "descargado": "2026-12-09T12:54"
+  "descargado": "2026-12-09T13:23"
  },
  {
   "id": "alevin-c",
@@ -10771,7 +10771,7 @@ const EQUIPOS = [
    "Martín Álvarez Arrojo": 16,
    "Luis Pesqueira Esteve De Miguel": 18
   },
-  "descargado": "2026-12-09T12:54"
+  "descargado": "2026-12-09T13:23"
  },
  {
   "id": "alevin-d",
