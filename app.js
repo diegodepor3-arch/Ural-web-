@@ -333,7 +333,7 @@ function bandaPartido(p) {
   const [casa, fuera] = lados(p);
   return `<section class="banda" aria-label="Próximo partido de ${esc(nombreEquipo(p.e))}"><div class="banda-dentro">
     <p class="banda-fecha"><small>${p.mio ? `<a href="${rutaEquipo(p.e)}">Tu equipo · ${esc(nombreEquipo(p.e))}</a> · ` : ""}Jornada ${p.jornada} · ${p.local ? "en casa" : "fuera"}</small><b>${esc(mayus(fechaCorta(p.fecha)))}${p.hora ? ` · ${esc(p.hora)}` : ""}</b><span>${p.campo ? esc(p.campo) : "Campo por confirmar"}</span></p>
-    <p class="banda-cruce">${casa.img}<strong>${esc(casa.n)}</strong><i>vs</i><strong>${esc(fuera.n)}</strong>${fuera.img}</p>
+    <p class="banda-cruce"><span class="banda-lado">${casa.img}<strong>${esc(casa.n)}</strong></span><i>vs</i><span class="banda-lado banda-lado--fuera">${fuera.img}<strong>${esc(fuera.n)}</strong></span></p>
     ${cuentaAtras(p)}
   </div></section>`;
 }

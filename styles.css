@@ -438,13 +438,16 @@ button.pastilla { border: 0; cursor: pointer; color: inherit; }
 
 /* --- Banda del próximo partido, paneles del equipo y cuadro de equipos -------- */
 .banda { margin-top: 24px; background: var(--acento); color: var(--sobre-acento); }
-.banda-dentro { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px 32px; align-items: center; max-width: var(--ancho); margin: 0 auto; padding: 18px var(--m); }
+.banda-dentro { display: grid; grid-template-columns: minmax(170px, 0.7fr) minmax(0, 2fr) minmax(170px, 0.7fr); gap: 16px 32px; align-items: center; max-width: var(--ancho); margin: 0 auto; padding: 18px var(--m); }
 .banda-fecha { display: grid; gap: 1px; }
 .banda-fecha small { font-weight: 600; opacity: 0.85; }
 .banda-fecha small a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .banda-fecha b { font: var(--peso-titulo) 1.5rem/1.1 var(--titulo); text-transform: var(--mayus); }
-.banda-cruce { display: flex; align-items: center; gap: 14px; }
-.banda-cruce strong { font: var(--peso-titulo) clamp(1.5rem, 1rem + 1.6vw, 2.5rem)/1 var(--titulo); text-transform: var(--mayus); }
+/* Los dos equipos a la misma distancia del "vs": el de casa pegado por la derecha, el de fuera por la izquierda */
+.banda-cruce { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.banda-lado { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; text-align: right; }
+.banda-lado--fuera { flex-direction: row-reverse; text-align: left; }
+.banda-cruce strong { font: var(--peso-titulo) clamp(1.375rem, 0.9rem + 1.4vw, 2.25rem)/1 var(--titulo); text-transform: var(--mayus); overflow-wrap: anywhere; }
 .banda-cruce i { font-style: normal; opacity: 0.75; }
 .banda-cruce .escudo { flex: none; width: 56px; height: 56px; }
 .banda .cuenta { justify-self: end; }
@@ -500,9 +503,15 @@ button.pastilla { border: 0; cursor: pointer; color: inherit; }
 .mega li a { display: block; padding: 5px 0; text-decoration: none; font-size: 0.9375rem; color: var(--suave); }
 .mega a:hover { color: var(--acento); }
 @media (max-width: 960px) {
-  .banda-dentro { grid-template-columns: 1fr; justify-items: start; }
-  .banda .cuenta { justify-self: start; }
-  .banda-cruce .escudo { width: 42px; height: 42px; }
+  .banda-dentro { grid-template-columns: 1fr; justify-items: center; gap: 16px; text-align: center; }
+  .banda-fecha { justify-items: center; }
+  .banda .cuenta { justify-self: center; }
+  /* Móvil: cada equipo en columna (escudo encima, nombre debajo) */
+  .banda-cruce { width: 100%; align-items: start; }
+  .banda-lado, .banda-lado--fuera { flex-direction: column; justify-content: flex-start; gap: 8px; text-align: center; }
+  .banda-cruce i { align-self: center; margin-top: -24px; }
+  .banda-cruce strong { font-size: 1.25rem; line-height: 1.05; }
+  .banda-cruce .escudo { width: 48px; height: 48px; }
   .paneles { grid-template-columns: 1fr; }
   .cuadro-cat { grid-template-columns: 1fr; gap: 10px; }
   .cuadro-cat h2 { position: static; }
