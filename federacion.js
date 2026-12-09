@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-09T13:30";
+const ACTUALIZADO = "2026-12-09T13:39";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -837,7 +837,7 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-09T13:09"
+  "descargado": "2026-12-09T13:39"
  },
  {
   "id": "juvenil-b",
@@ -2246,7 +2246,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 12,
    "Rafael Sande Castro-Acuña": 14
   },
-  "descargado": "2026-12-09T13:10"
+  "descargado": "2026-12-09T13:39"
  },
  {
   "id": "cadete-a",
@@ -3714,7 +3714,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-09T13:10"
+  "descargado": "2026-12-09T13:39"
  },
  {
   "id": "cadete-b",
@@ -16050,7 +16050,7 @@ const EQUIPOS = [
    "Logan Barros De Andrés": 15,
    "Simón Corgo Del Río": 16
   },
-  "descargado": "2026-12-09T12:57"
+  "descargado": "2026-12-09T13:37"
  },
  {
   "id": "biberon-a",
@@ -16075,7 +16075,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-09T12:58"
+  "descargado": "2026-12-09T13:37"
  },
  {
   "id": "veteranos-a",
@@ -17056,7 +17056,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-09T12:58"
+  "descargado": "2026-12-09T13:37"
  },
  {
   "id": "biberon-a-fs",
@@ -17395,6 +17395,6 @@ const EQUIPOS = [
    "Gabriel Sixto Rodríguez": 10,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-09T13:08"
+  "descargado": "2026-12-09T13:37"
  }
 ];
