@@ -56,6 +56,7 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000934032_Eiris.png": "img/escudos/00100_0000934032_Eiris.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000941018_ESCUDO_OFICIAL_ORILLAMAR_SD_PRINCIPAL.jpg": "img/escudos/00100_0000941018_ESCUDO_OFICIAL_ORILLAMAR_SD_PRINCIPAL.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000942446_escudo_club_pequeno.jpg": "img/escudos/00100_0000942446_escudo_club_pequeno.webp",
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000942895_Escudo_Santa_peque_o.png": "img/escudos/00100_0000942895_Escudo_Santa_peque_o.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003273_pontevedra_plano.jpg": "img/escudos/00100_0001003273_pontevedra_plano.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003337_ESCUDO_CD_AS_PONTES.jpg": "img/escudos/00100_0001003337_ESCUDO_CD_AS_PONTES.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003537_escudo_scdmilagrosa_hires.png": "img/escudos/00100_0001003537_escudo_scdmilagrosa_hires.webp",
@@ -71,6 +72,7 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001213904_Escudo_SC_rojo.png": "img/escudos/00100_0001213904_Escudo_SC_rojo.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001218414_Imagen_de_WhatsApp_2024_04_26_a_las_20.12.37_97ce5fe8.jpg": "img/escudos/00100_0001218414_Imagen_de_WhatsApp_2024_04_26_a_las_20_12_37_97ce5fe8.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001223589_CD_CIUDAD_TR_2.png": "img/escudos/00100_0001223589_CD_CIUDAD_TR_2.webp",
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001224529_CLUB_XESUITINAS__A_Corun__a___2_.png": "img/escudos/00100_0001224529_CLUB_XESUITINAS__A_Corun__a___2_.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001404224_WhatsApp_Image_2024_09_26_at_13.47.47.jpeg": "img/escudos/00100_0001404224_WhatsApp_Image_2024_09_26_at_13_47_47.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001406822_Screenshot_2024_09_30_23_24_06_656_com.android.chrome_edit.jpg": "img/escudos/00100_0001406822_Screenshot_2024_09_30_23_24_06_656_com_android_chrome_edit.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png": "img/escudos/00100_0001414249_Escudo_Arteixo.webp",
@@ -79,6 +81,7 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001546559_IMG_20250120_WA0026.png": "img/escudos/00100_0001546559_IMG_20250120_WA0026.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001611037_escudo128.png": "img/escudos/00100_0001611037_escudo128.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001611104_Escudo_sin_fondo.png": "img/escudos/00100_0001611104_Escudo_sin_fondo.webp",
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.jpg": "img/escudos/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624274_ESCUDO.jpg": "img/escudos/00100_0001624274_ESCUDO.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624693_Escudo_con_M__rgenes.jpg": "img/escudos/00100_0001624693_Escudo_con_M__rgenes.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg": "img/escudos/00100_0001672752_ESCUDO_RESIDENCIA.webp",
@@ -87,5 +90,6 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001826551_ESCUDO_SIN_FONDO.png": "img/escudos/00100_0001826551_ESCUDO_SIN_FONDO.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0011658042_IMG_0489.png": "img/escudos/00100_0011658042_IMG_0489.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0011661351_ESCUDO_AROSA_SC.png": "img/escudos/00100_0011661351_ESCUDO_AROSA_SC.webp",
- "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0012023275_ESCUDOS_EDXO_2.png": "img/escudos/00100_0012023275_ESCUDOS_EDXO_2.webp"
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0012023275_ESCUDOS_EDXO_2.png": "img/escudos/00100_0012023275_ESCUDOS_EDXO_2.webp",
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0012079561_Logo_Nuevo.png": "img/escudos/00100_0012079561_Logo_Nuevo.webp"
 };
