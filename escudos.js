@@ -66,6 +66,7 @@ const ESCUDOS = {
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001017519_Escudo_Galicia.png": "img/escudos/00100_0001017519_Escudo_Galicia.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001103292_escudo_rfgf.jpg": "img/escudos/00100_0001103292_escudo_rfgf.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg": "img/escudos/00100_0001120003_escudo_calasanz.webp",
+ "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001133115_4DA7C320_0949_4D89_A088_624E6471CBA6.jpeg": "img/escudos/00100_0001133115_4DA7C320_0949_4D89_A088_624E6471CBA6.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196017_ESCUDO_DEPOR.png": "img/escudos/00100_0001196017_ESCUDO_DEPOR.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196159_EscudoFabrilFC_color.png": "img/escudos/00100_0001196159_EscudoFabrilFC_color.webp",
  "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001213772_Atle__tico_Arteixo.png": "img/escudos/00100_0001213772_Atle__tico_Arteixo.webp",
