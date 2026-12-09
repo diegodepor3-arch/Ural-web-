@@ -438,7 +438,7 @@ button.pastilla { border: 0; cursor: pointer; color: inherit; }
 
 /* --- Banda del próximo partido, paneles del equipo y cuadro de equipos -------- */
 .banda { margin-top: 24px; background: var(--acento); color: var(--sobre-acento); }
-.banda-dentro { display: grid; grid-template-columns: minmax(170px, 0.7fr) minmax(0, 2fr) minmax(170px, 0.7fr); gap: 16px 32px; align-items: center; max-width: var(--ancho); margin: 0 auto; padding: 18px var(--m); }
+.banda-dentro { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 1.7fr) auto; gap: 16px 32px; align-items: center; max-width: var(--ancho); margin: 0 auto; padding: 18px var(--m); }
 .banda-fecha { display: grid; gap: 1px; }
 .banda-fecha small { font-weight: 600; opacity: 0.85; }
 .banda-fecha small a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
