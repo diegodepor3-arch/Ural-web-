@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-11T00:22";
+const ACTUALIZADO = "2026-12-11T16:33";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -9800,7 +9800,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-09T13:50"
+  "descargado": "2026-12-11T16:32"
  },
  {
   "id": "alevin-c",
@@ -10034,7 +10034,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-09T13:51"
+  "descargado": "2026-12-11T16:32"
  },
  {
   "id": "alevin-d",
@@ -10264,7 +10264,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-09T13:51"
+  "descargado": "2026-12-11T16:32"
  },
  {
   "id": "alevin-e",
@@ -10497,7 +10497,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-09T13:51"
+  "descargado": "2026-12-11T16:33"
  },
  {
   "id": "benjamin-a",
@@ -11532,7 +11532,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-09T13:52"
+  "descargado": "2026-12-11T16:33"
  },
  {
   "id": "benjamin-b",
@@ -11792,7 +11792,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-09T13:55"
+  "descargado": "2026-12-11T16:33"
  },
  {
   "id": "benjamin-c",
