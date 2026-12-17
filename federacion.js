@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-17T02:33";
+const ACTUALIZADO = "2026-12-17T10:05";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -10121,11 +10121,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "11:00",
     "local": false,
     "rival": "VICTORIA C.F. \"B\"",
     "resultado": "",
-    "campo": "Grela 1"
+    "campo": "Torre Nº2.1"
    },
    {
     "jornada": 3,
@@ -10222,10 +10222,10 @@ const EQUIPOS = [
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=29415690&codcompeticion=26991597",
   "escudos": {
    "CLUB XESUITINAS \"A\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001224529_CLUB_XESUITINAS__A_Corun__a___2_.png",
-   "SPORTING CORUÑES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801946_escudo-4154.jpg",
-   "ACADEMIA CORUÑA DEPORTIVA \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.jpg",
    "VICTORIA C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
    "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
+   "SPORTING CORUÑES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801946_escudo-4154.jpg",
+   "ACADEMIA CORUÑA DEPORTIVA \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.jpg",
    "C. D. CALASANZ \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
    "COMPAÑIA DE MARIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0012079561_Logo_Nuevo.png"
   },
@@ -10284,7 +10284,7 @@ const EQUIPOS = [
    "Víctor Loureiro Fraga": 12,
    "Sergio Capelan Cancelada": 15
   },
-  "descargado": "2026-12-14T06:32"
+  "descargado": "2026-12-17T10:03"
  },
  {
   "id": "alevin-c",
@@ -10408,11 +10408,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "09:00",
     "local": true,
     "rival": "VICTORIA C.F. \"D\"",
     "resultado": "",
-    "campo": "Torre Nº1.1"
+    "campo": "Torre Nº1.2"
    },
    {
     "jornada": 3,
@@ -10509,10 +10509,10 @@ const EQUIPOS = [
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=29415689&codcompeticion=26991597",
   "escudos": {
    "C. D. CALASANZ \"C\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
-   "IMPERATOR O.A.R.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000911974_ESCUDO__IMPERATOR_final.png",
-   "ACADEMIA CORUÑA DEPORTIVA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.jpg",
    "URAL ESPAÑOL C.F. \"C\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
    "VICTORIA C.F. \"D\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
+   "IMPERATOR O.A.R.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000911974_ESCUDO__IMPERATOR_final.png",
+   "ACADEMIA CORUÑA DEPORTIVA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001621171_ESCUDO_ACADEMIA_CORU_A.jpg",
    "ATL. CORUÑA MONTAÑEROS C.F \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png",
    "C.F. BATALLADOR S.D. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000918106_ESCUDO_.jpg"
   },
@@ -10571,7 +10571,7 @@ const EQUIPOS = [
    "Darío García Nión": 15,
    "Mauro Afonso Gómez": 17
   },
-  "descargado": "2026-12-14T06:32"
+  "descargado": "2026-12-17T10:04"
  },
  {
   "id": "alevin-d",
@@ -10691,11 +10691,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "10:00",
     "local": true,
     "rival": "SANTA MARIA DEL MAR \"D\"",
     "resultado": "",
-    "campo": "Torre Nº2.2"
+    "campo": "Torre Nº2.1"
    },
    {
     "jornada": 3,
@@ -10854,7 +10854,7 @@ const EQUIPOS = [
    "José Venancio Salcines Barros": 15,
    "Borja Pérez García": 16
   },
-  "descargado": "2026-12-14T06:33"
+  "descargado": "2026-12-17T10:04"
  },
  {
   "id": "alevin-e",
@@ -10977,11 +10977,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "09:30",
     "local": true,
     "rival": "SPORTING CORUÑES \"C\"",
     "resultado": "",
-    "campo": "Torre Nº1.1"
+    "campo": "Víctor Fernández Alonso - Antigua Leyma"
    },
    {
     "jornada": 3,
@@ -11140,7 +11140,7 @@ const EQUIPOS = [
    "Jaime Vidal Ordoñez": 14,
    "Gael Platas González": 16
   },
-  "descargado": "2026-12-15T03:48"
+  "descargado": "2026-12-17T10:04"
  },
  {
   "id": "benjamin-a",
@@ -11468,11 +11468,11 @@ const EQUIPOS = [
    {
     "jornada": 14,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "09:30",
     "local": false,
     "rival": "VICTORIA C.F.",
     "resultado": "",
-    "campo": "Grela 1"
+    "campo": "San Pedro de Visma 2"
    },
    {
     "jornada": 15,
@@ -11622,10 +11622,6 @@ const EQUIPOS = [
   "competicion": "Benjamin F-8 - Primera Futgal · A Coruña | Grupo Unico",
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=26991790&codcompeticion=26991783",
   "escudos": {
-   "U.D. CARRAL": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001484347_Carral.jpg",
-   "SILVA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001103292_escudo_rfgf.jpg",
-   "ATLETICO CORUÑA MONTAÑEROS": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png",
-   "S.C.D. PASTORIZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000001134_O_NOSO_ESCUDO_2.jpg",
    "SADA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000931604_Sada_CF_escudo_FUTGAL.png",
    "SANTA MARIA DEL MAR": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001611104_Escudo_sin_fondo.png",
    "VICTORIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
@@ -11634,10 +11630,14 @@ const EQUIPOS = [
    "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
    "FABRIL F.C.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196159_EscudoFabrilFC_color.png",
    "OZA JUVENIL S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000734970_00100_0000629374_Untitled_-_1.jpg",
+   "E.D. LUIS CALVO SANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001004731_LOGO_ALTA_RES_ESCOLAS_CALVO.jpg",
+   "OLIMPICO C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000867912_escudo_federaci_n.jpg",
+   "ATLETICO CORUÑA MONTAÑEROS": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png",
+   "S.C.D. PASTORIZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000001134_O_NOSO_ESCUDO_2.jpg",
    "SANTA CRUZ C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000901695_EscudoSantaExpandido_002.jpg",
    "R.C. DEPORTIVO SAD": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196017_ESCUDO_DEPOR.png",
-   "E.D. LUIS CALVO SANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001004731_LOGO_ALTA_RES_ESCOLAS_CALVO.jpg",
-   "OLIMPICO C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000867912_escudo_federaci_n.jpg"
+   "U.D. CARRAL": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001484347_Carral.jpg",
+   "SILVA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001103292_escudo_rfgf.jpg"
   },
   "actas": {
    "2": {
@@ -12218,7 +12218,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-15T03:49"
+  "descargado": "2026-12-17T10:05"
  },
  {
   "id": "benjamin-b",
@@ -12349,11 +12349,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "14:00",
     "local": true,
     "rival": "SPORTING CORUÑES \"B\"",
     "resultado": "",
-    "campo": "Torre Nº1.1"
+    "campo": "Torre Nº3.2"
    },
    {
     "jornada": 3,
@@ -12531,7 +12531,7 @@ const EQUIPOS = [
    "Rafael Ferreiro González": 11,
    "Pablo Moreira Trillo": 12
   },
-  "descargado": "2026-12-15T03:49"
+  "descargado": "2026-12-17T10:05"
  },
  {
   "id": "benjamin-c",
