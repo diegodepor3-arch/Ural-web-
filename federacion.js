@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-17T16:43";
+const ACTUALIZADO = "2026-12-17T21:22";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -44,120 +44,120 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "RC Celta de Vigo",
-    "pts": 37,
-    "pj": 13,
-    "g": 12,
+    "pts": 40,
+    "pj": 14,
+    "g": 13,
     "e": 1,
     "p": 0,
-    "gf": 44,
-    "gc": 9,
+    "gf": 46,
+    "gc": 10,
     "propio": false
    },
    {
     "equipo": "RC Deportivo de A Coruña",
-    "pts": 31,
-    "pj": 13,
-    "g": 10,
+    "pts": 34,
+    "pj": 14,
+    "g": 11,
     "e": 1,
     "p": 2,
-    "gf": 30,
+    "gf": 35,
     "gc": 11,
     "propio": false
    },
    {
     "equipo": "Real Sporting de Gijón",
-    "pts": 27,
-    "pj": 13,
-    "g": 8,
+    "pts": 30,
+    "pj": 14,
+    "g": 9,
     "e": 3,
     "p": 2,
-    "gf": 36,
-    "gc": 17,
+    "gf": 40,
+    "gc": 19,
     "propio": false
    },
    {
     "equipo": "CD Lugo",
-    "pts": 27,
-    "pj": 13,
-    "g": 8,
+    "pts": 30,
+    "pj": 14,
+    "g": 9,
     "e": 3,
     "p": 2,
-    "gf": 23,
+    "gf": 24,
     "gc": 13,
     "propio": false
    },
    {
     "equipo": "Real Racing Club",
     "pts": 26,
-    "pj": 13,
+    "pj": 14,
     "g": 8,
     "e": 2,
-    "p": 3,
-    "gf": 31,
-    "gc": 15,
-    "propio": false
-   },
-   {
-    "equipo": "Real Oviedo",
-    "pts": 23,
-    "pj": 13,
-    "g": 7,
-    "e": 2,
     "p": 4,
-    "gf": 26,
-    "gc": 12,
+    "gf": 33,
+    "gc": 19,
     "propio": false
    },
    {
     "equipo": "ED Val Miñor Nigrán",
-    "pts": 22,
-    "pj": 13,
-    "g": 7,
+    "pts": 25,
+    "pj": 14,
+    "g": 8,
     "e": 1,
     "p": 5,
-    "gf": 27,
-    "gc": 18,
+    "gf": 31,
+    "gc": 20,
     "propio": false
    },
    {
     "equipo": "Ural Español CF",
-    "pts": 22,
-    "pj": 13,
-    "g": 6,
+    "pts": 25,
+    "pj": 14,
+    "g": 7,
     "e": 4,
     "p": 3,
-    "gf": 23,
-    "gc": 20,
+    "gf": 25,
+    "gc": 21,
     "propio": true
+   },
+   {
+    "equipo": "Real Oviedo",
+    "pts": 23,
+    "pj": 14,
+    "g": 7,
+    "e": 2,
+    "p": 5,
+    "gf": 27,
+    "gc": 14,
+    "propio": false
    },
    {
     "equipo": "SD Compostela",
     "pts": 19,
-    "pj": 13,
+    "pj": 14,
     "g": 6,
     "e": 1,
-    "p": 6,
+    "p": 7,
     "gf": 21,
-    "gc": 22,
+    "gc": 23,
     "propio": false
    },
    {
     "equipo": "Victoria CF",
     "pts": 11,
-    "pj": 13,
+    "pj": 14,
     "g": 3,
     "e": 2,
-    "p": 8,
-    "gf": 15,
-    "gc": 36,
+    "p": 9,
+    "gf": 16,
+    "gc": 38,
     "propio": false
    },
    {
     "equipo": "Deportivo Roces",
-    "pts": 9,
-    "pj": 13,
+    "pts": 10,
+    "pj": 14,
     "g": 2,
-    "e": 3,
+    "e": 4,
     "p": 8,
     "gf": 14,
     "gc": 22,
@@ -165,10 +165,10 @@ const EQUIPOS = [
    },
    {
     "equipo": "Real Avilés Industrial CF",
-    "pts": 9,
-    "pj": 13,
+    "pts": 10,
+    "pj": 14,
     "g": 2,
-    "e": 3,
+    "e": 4,
     "p": 8,
     "gf": 11,
     "gc": 24,
@@ -176,10 +176,10 @@ const EQUIPOS = [
    },
    {
     "equipo": "CD Marina Sport",
-    "pts": 8,
-    "pj": 13,
+    "pts": 9,
+    "pj": 14,
     "g": 1,
-    "e": 5,
+    "e": 6,
     "p": 7,
     "gf": 12,
     "gc": 29,
@@ -187,10 +187,10 @@ const EQUIPOS = [
    },
    {
     "equipo": "RS Gimnástica",
-    "pts": 8,
-    "pj": 13,
+    "pts": 9,
+    "pj": 14,
     "g": 1,
-    "e": 5,
+    "e": 6,
     "p": 7,
     "gf": 15,
     "gc": 34,
@@ -199,23 +199,23 @@ const EQUIPOS = [
    {
     "equipo": "SD Solares-Medio Cudeyo",
     "pts": 7,
-    "pj": 13,
+    "pj": 14,
     "g": 1,
     "e": 4,
-    "p": 8,
+    "p": 9,
     "gf": 6,
-    "gc": 24,
+    "gc": 29,
     "propio": false
    },
    {
     "equipo": "Club Bansander",
     "pts": 5,
-    "pj": 13,
+    "pj": 14,
     "g": 1,
     "e": 2,
-    "p": 10,
-    "gf": 8,
-    "gc": 36,
+    "p": 11,
+    "gf": 10,
+    "gc": 40,
     "propio": false
    }
   ],
@@ -340,16 +340,16 @@ const EQUIPOS = [
    {
     "jornada": 14,
     "fecha": "2026-12-16",
-    "hora": "18:00",
+    "hora": "",
     "local": false,
     "rival": "Victoria CF",
-    "resultado": "",
+    "resultado": "1-2",
     "campo": ""
    },
    {
     "jornada": 15,
     "fecha": "2026-12-20",
-    "hora": "",
+    "hora": "12:00",
     "local": true,
     "rival": "RC Deportivo de A Coruña",
     "resultado": "",
@@ -837,7 +837,7 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-16T12:33"
+  "descargado": "2026-12-17T21:20"
  },
  {
   "id": "juvenil-b",
@@ -2326,7 +2326,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-16T12:33"
+  "descargado": "2026-12-17T21:21"
  },
  {
   "id": "cadete-a",
@@ -3871,7 +3871,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-16T12:33"
+  "descargado": "2026-12-17T21:21"
  },
  {
   "id": "cadete-b",
@@ -5415,7 +5415,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-16T12:34"
+  "descargado": "2026-12-17T21:21"
  },
  {
   "id": "infantil-a",
@@ -5901,6 +5901,8 @@ const EQUIPOS = [
   "competicion": "Infantil - División De Honor · Grupo Único",
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=26991095&codcompeticion=26991094",
   "escudos": {
+   "R.C. CELTA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000628703_RC_Celta.jpg",
+   "CIDADE DE RIBEIRA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000932504_Escudo_Cidade_de_Ribeira_bis.jpg",
    "SAN TIRSO S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
    "PONTEVEDRA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003273_pontevedra_plano.jpg",
    "E.D. XUVENTUDE OROSO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0012023275_ESCUDOS_EDXO_2.png",
@@ -5909,8 +5911,6 @@ const EQUIPOS = [
    "U.D. OURENSE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000029838_Escudo_Union_Deportiva_Ourense.jpg",
    "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
    "C.D. CONXO SANTIAGO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000727207_ESCUDO_CD_CONXO_SANTIAGO.jpg",
-   "R.C. CELTA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000628703_RC_Celta.jpg",
-   "CIDADE DE RIBEIRA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000932504_Escudo_Cidade_de_Ribeira_bis.jpg",
    "A.J. LÉREZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001793709_Logo_Juve_Imagen__1_.jpg",
    "URAL ESPAÑOL C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
    "PABELLON OURENSE C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000905211_IMG_20200628_WA0014.jpg",
@@ -6615,7 +6615,7 @@ const EQUIPOS = [
    "Álvaro Ramil García": 12,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-17T02:32"
+  "descargado": "2026-12-17T21:22"
  },
  {
   "id": "infantil-b",
@@ -15555,6 +15555,6 @@ const EQUIPOS = [
    "Hugo Díez Ferreras": 8,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-16T12:32"
+  "descargado": "2026-12-17T21:19"
  }
 ];
