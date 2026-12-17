@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-17T10:05";
+const ACTUALIZADO = "2026-12-17T16:43";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -12654,11 +12654,11 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "15:00",
     "local": false,
     "rival": "VICTORIA C.F. \"B\"",
     "resultado": "",
-    "campo": "Grela 1"
+    "campo": "Torre Nº1.2"
    },
    {
     "jornada": 3,
@@ -12821,7 +12821,7 @@ const EQUIPOS = [
    "Juan González Vázquez": 16,
    "Martín Lorenzo Beiro": 10
   },
-  "descargado": "2026-12-15T03:49"
+  "descargado": "2026-12-17T16:41"
  },
  {
   "id": "prebenjamin-a",
@@ -13642,7 +13642,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-16T00:31"
+  "descargado": "2026-12-17T16:41"
  },
  {
   "id": "prebenjamin-b",
@@ -13890,7 +13890,7 @@ const EQUIPOS = [
    "Maximo Gundín Díaz": 13,
    "Leo Moran Rey": 14
   },
-  "descargado": "2026-12-16T00:31"
+  "descargado": "2026-12-17T16:42"
  },
  {
   "id": "prebenjamin-c",
@@ -14129,7 +14129,7 @@ const EQUIPOS = [
    "Gabriel Sixto Rodríguez": 10,
    "Pepe Cotelo Uliarte": 12
   },
-  "descargado": "2026-12-16T00:31"
+  "descargado": "2026-12-17T16:42"
  },
  {
   "id": "biberon-a",
@@ -14154,7 +14154,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-16T00:32"
+  "descargado": "2026-12-17T16:42"
  },
  {
   "id": "veteranos-a",
@@ -15187,7 +15187,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-16T00:32"
+  "descargado": "2026-12-17T16:43"
  },
  {
   "id": "biberon-a-fs",
