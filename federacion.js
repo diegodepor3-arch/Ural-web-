@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-17T21:22";
+const ACTUALIZADO = "2026-12-18T01:33";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -7814,7 +7814,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-17T02:32"
+  "descargado": "2026-12-18T01:32"
  },
  {
   "id": "infantil-c",
@@ -8930,7 +8930,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-17T02:33"
+  "descargado": "2026-12-18T01:32"
  },
  {
   "id": "alevin-a-f11",
@@ -8944,7 +8944,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-17T02:33"
+  "descargado": "2026-12-18T01:32"
  },
  {
   "id": "alevin-b-f11",
@@ -8958,7 +8958,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-17T02:33"
+  "descargado": "2026-12-18T01:33"
  },
  {
   "id": "alevin-a",
@@ -9001,12 +9001,12 @@ const EQUIPOS = [
    },
    {
     "equipo": "ATL. CORUÑA MONTAÑEROS C.F.",
-    "pts": 36,
-    "pj": 13,
-    "g": 12,
+    "pts": 39,
+    "pj": 14,
+    "g": 13,
     "e": 0,
     "p": 1,
-    "gf": 57,
+    "gf": 60,
     "gc": 16,
     "propio": false
    },
@@ -9044,17 +9044,6 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "S. D. ACEA DE AMA",
-    "pts": 24,
-    "pj": 13,
-    "g": 7,
-    "e": 3,
-    "p": 3,
-    "gf": 35,
-    "gc": 32,
-    "propio": false
-   },
-   {
     "equipo": "C. D. CALASANZ",
     "pts": 23,
     "pj": 13,
@@ -9063,6 +9052,17 @@ const EQUIPOS = [
     "p": 4,
     "gf": 59,
     "gc": 21,
+    "propio": false
+   },
+   {
+    "equipo": "S. D. ACEA DE AMA",
+    "pts": 24,
+    "pj": 14,
+    "g": 7,
+    "e": 3,
+    "p": 4,
+    "gf": 35,
+    "gc": 35,
     "propio": false
    },
    {
@@ -10001,7 +10001,7 @@ const EQUIPOS = [
    "Óliver Villar González": 14,
    "Eduardo Gantes De La Campa": 6
   },
-  "descargado": "2026-12-17T02:33"
+  "descargado": "2026-12-18T01:33"
  },
  {
   "id": "alevin-b",
@@ -10284,7 +10284,7 @@ const EQUIPOS = [
    "Víctor Loureiro Fraga": 12,
    "Sergio Capelan Cancelada": 15
   },
-  "descargado": "2026-12-17T10:03"
+  "descargado": "2026-12-18T01:33"
  },
  {
   "id": "alevin-c",
