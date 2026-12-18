@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-18T08:29";
+const ACTUALIZADO = "2026-12-18T15:52";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -13254,10 +13254,10 @@ const EQUIPOS = [
    "SANTA MARIA DEL MAR": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001611104_Escudo_sin_fondo.png",
    "URAL ESPAÑOL C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
    "SANTA CRUZ C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000901695_EscudoSantaExpandido_002.jpg",
-   "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
-   "OZA JUVENIL S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000734970_00100_0000629374_Untitled_-_1.jpg",
    "SPORTING CORUÑES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801946_escudo-4154.jpg",
-   "ATL. CORUÑA MONTAÑEROS C.F": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png"
+   "ATL. CORUÑA MONTAÑEROS C.F": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png",
+   "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
+   "OZA JUVENIL S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000734970_00100_0000629374_Untitled_-_1.jpg"
   },
   "actas": {
    "1": {
@@ -13642,7 +13642,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-17T16:41"
+  "descargado": "2026-12-18T15:51"
  },
  {
   "id": "prebenjamin-b",
@@ -13890,7 +13890,7 @@ const EQUIPOS = [
    "Maximo Gundín Díaz": 13,
    "Leo Moran Rey": 14
   },
-  "descargado": "2026-12-17T16:42"
+  "descargado": "2026-12-18T15:51"
  },
  {
   "id": "prebenjamin-c",
@@ -14129,7 +14129,7 @@ const EQUIPOS = [
    "Gabriel Sixto Rodríguez": 10,
    "Pepe Cotelo Uliarte": 12
   },
-  "descargado": "2026-12-17T16:42"
+  "descargado": "2026-12-18T15:51"
  },
  {
   "id": "biberon-a",
@@ -14152,9 +14152,395 @@ const EQUIPOS = [
   ],
   "entrenadores": [],
   "delegados": [],
-  "clasificacion": [],
-  "partidos": [],
-  "descargado": "2026-12-17T16:42"
+  "clasificacion": [
+   {
+    "equipo": "A.D. CRISTO REY",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "ATLETICO ARTEIXO",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "ATLÉTICO CERCEDENSE",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "CABANA S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "HERCULES S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "IMPERATOR OAR",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "IMPERATOR OAR \"B\"",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "MUXIA C.F.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "OLIMPICO C.F.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "ORILLAMAR S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "SAN TIRSO S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "SILVA S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "SPORTING CAMBRE \"B\"",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "SPORTING CAMBRE",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "SPORTING CORUÑES S.D.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "U.D. JUVENIL DE ALMEIRAS",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "URAL ESPAÑOL C.F.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": true
+   },
+   {
+    "equipo": "VICTORIA C.F.",
+    "pts": 0,
+    "pj": 0,
+    "g": 0,
+    "e": 0,
+    "p": 0,
+    "gf": 0,
+    "gc": 0,
+    "propio": false
+   }
+  ],
+  "partidos": [
+   {
+    "jornada": 1,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": true,
+    "rival": "IMPERATOR OAR",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 2,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": false,
+    "rival": "OLIMPICO C.F.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 3,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": true,
+    "rival": "SAN TIRSO S.D.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 4,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": false,
+    "rival": "SPORTING CAMBRE",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 5,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": true,
+    "rival": "U.D. JUVENIL DE ALMEIRAS",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 6,
+    "fecha": "2026-12-27",
+    "hora": "",
+    "local": true,
+    "rival": "URAL ESPAÑOL C.F.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 8,
+    "fecha": "2027-02-14",
+    "hora": "",
+    "local": false,
+    "rival": "ATLETICO ARTEIXO",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 9,
+    "fecha": "2027-02-21",
+    "hora": "",
+    "local": true,
+    "rival": "CABANA S.D.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 10,
+    "fecha": "2027-02-28",
+    "hora": "",
+    "local": false,
+    "rival": "IMPERATOR OAR \"B\"",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 11,
+    "fecha": "2027-03-07",
+    "hora": "",
+    "local": true,
+    "rival": "MUXIA C.F.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 12,
+    "fecha": "2027-03-14",
+    "hora": "",
+    "local": false,
+    "rival": "ORILLAMAR S.D.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 13,
+    "fecha": "2027-03-21",
+    "hora": "",
+    "local": true,
+    "rival": "SILVA S.D.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 14,
+    "fecha": "2027-03-28",
+    "hora": "",
+    "local": false,
+    "rival": "SPORTING CORUÑES S.D.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 15,
+    "fecha": "2027-04-04",
+    "hora": "",
+    "local": false,
+    "rival": "SPORTING CAMBRE \"B\"",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 16,
+    "fecha": "2027-04-11",
+    "hora": "",
+    "local": true,
+    "rival": "VICTORIA C.F.",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 17,
+    "fecha": "2027-04-18",
+    "hora": "",
+    "local": false,
+    "rival": "A.D. CRISTO REY",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 18,
+    "fecha": "2027-04-25",
+    "hora": "",
+    "local": true,
+    "rival": "ATLÉTICO CERCEDENSE",
+    "resultado": "",
+    "campo": ""
+   },
+   {
+    "jornada": 19,
+    "fecha": "2027-05-02",
+    "hora": "",
+    "local": false,
+    "rival": "HERCULES S.D.",
+    "resultado": "",
+    "campo": ""
+   }
+  ],
+  "competicion": "Categoria Biberon · A Coruña | Goliños No Nadal",
+  "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=29453589&codcompeticion=26991267",
+  "escudos": {
+   "A.D. CRISTO REY": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001837770_ESCUDO_NARANJA_SIN_FONDO.png",
+   "ATLÉTICO CERCEDENSE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000892398_escudo_en_negro.jpg",
+   "VICTORIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
+   "HERCULES S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001220165_ESCUDO.png",
+   "URAL ESPAÑOL C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
+   "IMPERATOR OAR": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000911974_ESCUDO__IMPERATOR_final.png",
+   "SPORTING CORUÑES S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801946_escudo-4154.jpg",
+   "OLIMPICO C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000867912_escudo_federaci_n.jpg",
+   "SILVA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001103292_escudo_rfgf.jpg",
+   "SAN TIRSO S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
+   "ORILLAMAR S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000941018_ESCUDO_OFICIAL_ORILLAMAR_SD_PRINCIPAL.jpg",
+   "SPORTING CAMBRE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801589_ESCUDO_ESPORTING_CAMBRE.jpg",
+   "MUXIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001004574_IMG_20220712_WA0051.jpg",
+   "U.D. JUVENIL DE ALMEIRAS": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000809377_IMG-20191007-WA0003.jpg",
+   "IMPERATOR OAR \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000033486_ESCUDO__IMPERATOR_final.jpg",
+   "CABANA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001084187_CABANA.png",
+   "SPORTING CAMBRE \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801589_ESCUDO_ESPORTING_CAMBRE.jpg",
+   "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png"
+  },
+  "actas": {},
+  "dorsales": {},
+  "descargado": "2026-12-18T15:52"
  },
  {
   "id": "veteranos-a",
@@ -15187,7 +15573,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-17T16:43"
+  "descargado": "2026-12-18T15:52"
  },
  {
   "id": "biberon-a-fs",
@@ -15555,6 +15941,6 @@ const EQUIPOS = [
    "Hugo Díez Ferreras": 8,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-17T21:19"
+  "descargado": "2026-12-18T15:52"
  }
 ];
