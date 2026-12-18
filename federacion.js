@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-18T15:52";
+const ACTUALIZADO = "2026-12-18T20:39";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -837,7 +837,7 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-17T21:20"
+  "descargado": "2026-12-18T20:38"
  },
  {
   "id": "juvenil-b",
@@ -2326,7 +2326,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-17T21:21"
+  "descargado": "2026-12-18T20:38"
  },
  {
   "id": "cadete-a",
@@ -3871,7 +3871,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-17T21:21"
+  "descargado": "2026-12-18T20:38"
  },
  {
   "id": "cadete-b",
@@ -5415,7 +5415,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-17T21:21"
+  "descargado": "2026-12-18T20:39"
  },
  {
   "id": "infantil-a",
@@ -5451,12 +5451,12 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "R.C. CELTA",
-    "pts": 37,
-    "pj": 13,
-    "g": 12,
+    "pts": 40,
+    "pj": 14,
+    "g": 13,
     "e": 1,
     "p": 0,
-    "gf": 67,
+    "gf": 81,
     "gc": 4,
     "propio": false
    },
@@ -5617,12 +5617,12 @@ const EQUIPOS = [
    {
     "equipo": "CIDADE DE RIBEIRA C.F.",
     "pts": 3,
-    "pj": 13,
+    "pj": 14,
     "g": 1,
     "e": 0,
-    "p": 12,
+    "p": 13,
     "gf": 6,
-    "gc": 63,
+    "gc": 77,
     "propio": false
    }
   ],
@@ -6615,7 +6615,7 @@ const EQUIPOS = [
    "Álvaro Ramil García": 12,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-17T21:22"
+  "descargado": "2026-12-18T20:39"
  },
  {
   "id": "infantil-b",
@@ -7814,7 +7814,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-18T01:32"
+  "descargado": "2026-12-18T20:39"
  },
  {
   "id": "infantil-c",
