@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-18T01:33";
+const ACTUALIZADO = "2026-12-18T08:29";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -10571,7 +10571,7 @@ const EQUIPOS = [
    "Darío García Nión": 15,
    "Mauro Afonso Gómez": 17
   },
-  "descargado": "2026-12-17T10:04"
+  "descargado": "2026-12-18T08:27"
  },
  {
   "id": "alevin-d",
@@ -10854,7 +10854,7 @@ const EQUIPOS = [
    "José Venancio Salcines Barros": 15,
    "Borja Pérez García": 16
   },
-  "descargado": "2026-12-17T10:04"
+  "descargado": "2026-12-18T08:28"
  },
  {
   "id": "alevin-e",
@@ -11140,7 +11140,7 @@ const EQUIPOS = [
    "Jaime Vidal Ordoñez": 14,
    "Gael Platas González": 16
   },
-  "descargado": "2026-12-17T10:04"
+  "descargado": "2026-12-18T08:28"
  },
  {
   "id": "benjamin-a",
@@ -11271,13 +11271,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "SANTA MARIA DEL MAR",
-    "pts": 13,
-    "pj": 13,
-    "g": 4,
+    "pts": 16,
+    "pj": 14,
+    "g": 5,
     "e": 1,
     "p": 8,
-    "gf": 29,
-    "gc": 60,
+    "gf": 33,
+    "gc": 63,
     "propio": false
    },
    {
@@ -11327,12 +11327,12 @@ const EQUIPOS = [
    {
     "equipo": "SADA C.F.",
     "pts": 7,
-    "pj": 13,
+    "pj": 14,
     "g": 2,
     "e": 1,
-    "p": 10,
-    "gf": 35,
-    "gc": 81,
+    "p": 11,
+    "gf": 38,
+    "gc": 85,
     "propio": false
    },
    {
@@ -12218,7 +12218,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-17T10:05"
+  "descargado": "2026-12-18T08:28"
  },
  {
   "id": "benjamin-b",
@@ -12531,7 +12531,7 @@ const EQUIPOS = [
    "Rafael Ferreiro González": 11,
    "Pablo Moreira Trillo": 12
   },
-  "descargado": "2026-12-17T10:05"
+  "descargado": "2026-12-18T08:29"
  },
  {
   "id": "benjamin-c",
@@ -12821,7 +12821,7 @@ const EQUIPOS = [
    "Juan González Vázquez": 16,
    "Martín Lorenzo Beiro": 10
   },
-  "descargado": "2026-12-17T16:41"
+  "descargado": "2026-12-18T08:29"
  },
  {
   "id": "prebenjamin-a",
