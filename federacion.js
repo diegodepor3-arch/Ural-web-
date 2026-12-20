@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-20T13:34";
+const ACTUALIZADO = "2026-12-20T18:37";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -891,6 +891,28 @@ const EQUIPOS = [
     "propio": false
    },
    {
+    "equipo": "VICTORIA C.F. \"B\"",
+    "pts": 25,
+    "pj": 13,
+    "g": 8,
+    "e": 1,
+    "p": 4,
+    "gf": 32,
+    "gc": 23,
+    "propio": false
+   },
+   {
+    "equipo": "ORILLAMAR S.D.",
+    "pts": 24,
+    "pj": 13,
+    "g": 6,
+    "e": 6,
+    "p": 1,
+    "gf": 28,
+    "gc": 11,
+    "propio": false
+   },
+   {
     "equipo": "SAN TIRSO S.D.",
     "pts": 24,
     "pj": 12,
@@ -924,35 +946,13 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "VICTORIA C.F. \"B\"",
-    "pts": 22,
-    "pj": 12,
-    "g": 7,
-    "e": 1,
-    "p": 4,
-    "gf": 29,
-    "gc": 23,
-    "propio": false
-   },
-   {
-    "equipo": "ORILLAMAR S.D.",
-    "pts": 21,
-    "pj": 12,
-    "g": 5,
-    "e": 6,
-    "p": 1,
-    "gf": 24,
-    "gc": 11,
-    "propio": false
-   },
-   {
     "equipo": "ATLETICO ARTEIXO",
-    "pts": 18,
-    "pj": 12,
-    "g": 5,
+    "pts": 21,
+    "pj": 13,
+    "g": 6,
     "e": 3,
     "p": 4,
-    "gf": 33,
+    "gf": 39,
     "gc": 21,
     "propio": false
    },
@@ -981,12 +981,12 @@ const EQUIPOS = [
    {
     "equipo": "C.F. DUMBRIA",
     "pts": 14,
-    "pj": 12,
+    "pj": 13,
     "g": 4,
     "e": 2,
-    "p": 6,
+    "p": 7,
     "gf": 25,
-    "gc": 25,
+    "gc": 31,
     "propio": false
    },
    {
@@ -1014,12 +1014,12 @@ const EQUIPOS = [
    {
     "equipo": "S.D.C.y R. NARON O FREIXO",
     "pts": 12,
-    "pj": 12,
+    "pj": 13,
     "g": 3,
     "e": 3,
-    "p": 6,
+    "p": 7,
     "gf": 26,
-    "gc": 28,
+    "gc": 32,
     "propio": false
    },
    {
@@ -1036,12 +1036,12 @@ const EQUIPOS = [
    {
     "equipo": "GALICIA DE CARANZA",
     "pts": 10,
-    "pj": 12,
+    "pj": 13,
     "g": 2,
     "e": 4,
-    "p": 6,
+    "p": 7,
     "gf": 21,
-    "gc": 22,
+    "gc": 25,
     "propio": false
    },
    {
@@ -2326,7 +2326,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-19T18:33"
+  "descargado": "2026-12-20T18:35"
  },
  {
   "id": "cadete-a",
@@ -2435,6 +2435,17 @@ const EQUIPOS = [
     "propio": false
    },
    {
+    "equipo": "CORUXO F.C.",
+    "pts": 18,
+    "pj": 14,
+    "g": 5,
+    "e": 3,
+    "p": 6,
+    "gf": 15,
+    "gc": 26,
+    "propio": false
+   },
+   {
     "equipo": "SAN TIRSO S.D.",
     "pts": 17,
     "pj": 13,
@@ -2479,17 +2490,6 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "CORUXO F.C.",
-    "pts": 15,
-    "pj": 13,
-    "g": 4,
-    "e": 3,
-    "p": 6,
-    "gf": 13,
-    "gc": 26,
-    "propio": false
-   },
-   {
     "equipo": "ESCOLA DE FÚTBOL DSF",
     "pts": 12,
     "pj": 13,
@@ -2503,12 +2503,12 @@ const EQUIPOS = [
    {
     "equipo": "U.D. OURENSE",
     "pts": 12,
-    "pj": 13,
+    "pj": 14,
     "g": 3,
     "e": 3,
-    "p": 7,
+    "p": 8,
     "gf": 15,
-    "gc": 27,
+    "gc": 29,
     "propio": false
    },
    {
@@ -3871,7 +3871,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-19T18:34"
+  "descargado": "2026-12-20T18:36"
  },
  {
   "id": "cadete-b",
@@ -4013,13 +4013,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "C.D. LUGO \"B\"",
-    "pts": 12,
-    "pj": 13,
-    "g": 3,
+    "pts": 15,
+    "pj": 14,
+    "g": 4,
     "e": 3,
     "p": 7,
-    "gf": 21,
-    "gc": 32,
+    "gf": 25,
+    "gc": 33,
     "propio": false
    },
    {
@@ -4080,12 +4080,12 @@ const EQUIPOS = [
    {
     "equipo": "VICTORIA F.C.",
     "pts": 7,
-    "pj": 13,
+    "pj": 14,
     "g": 2,
     "e": 1,
-    "p": 10,
-    "gf": 14,
-    "gc": 41,
+    "p": 11,
+    "gf": 15,
+    "gc": 45,
     "propio": false
    }
   ],
@@ -5415,7 +5415,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-19T18:34"
+  "descargado": "2026-12-20T18:36"
  },
  {
   "id": "infantil-a",
@@ -6669,7 +6669,7 @@ const EQUIPOS = [
    "Alejandro Romero Cutanda": 17,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-19T18:34"
+  "descargado": "2026-12-20T18:36"
  },
  {
   "id": "infantil-b",
@@ -7868,7 +7868,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-19T18:35"
+  "descargado": "2026-12-20T18:37"
  },
  {
   "id": "infantil-c",
@@ -7910,6 +7910,28 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [
    {
+    "equipo": "C.D. CALASANZ \"C\"",
+    "pts": 31,
+    "pj": 12,
+    "g": 10,
+    "e": 1,
+    "p": 1,
+    "gf": 71,
+    "gc": 18,
+    "propio": false
+   },
+   {
+    "equipo": "ATL. CORUÑA MONTAÑEROS C.F. \"C\"",
+    "pts": 30,
+    "pj": 12,
+    "g": 10,
+    "e": 0,
+    "p": 2,
+    "gf": 97,
+    "gc": 12,
+    "propio": false
+   },
+   {
     "equipo": "RELÁMPAGO S. D.",
     "pts": 30,
     "pj": 11,
@@ -7921,36 +7943,36 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "C.D. CALASANZ \"C\"",
-    "pts": 28,
-    "pj": 11,
-    "g": 9,
+    "equipo": "C.F. BATALLADOR S.D.",
+    "pts": 25,
+    "pj": 12,
+    "g": 8,
     "e": 1,
-    "p": 1,
+    "p": 3,
     "gf": 58,
-    "gc": 18,
+    "gc": 20,
     "propio": false
    },
    {
-    "equipo": "ATL. CORUÑA MONTAÑEROS C.F. \"C\"",
-    "pts": 27,
-    "pj": 11,
-    "g": 9,
-    "e": 0,
-    "p": 2,
-    "gf": 92,
-    "gc": 10,
+    "equipo": "VICTORIA C.F. \"C\"",
+    "pts": 25,
+    "pj": 12,
+    "g": 8,
+    "e": 1,
+    "p": 3,
+    "gf": 53,
+    "gc": 21,
     "propio": false
    },
    {
     "equipo": "SILVA S.D. \"B\"",
     "pts": 24,
-    "pj": 11,
+    "pj": 12,
     "g": 8,
     "e": 0,
-    "p": 3,
-    "gf": 53,
-    "gc": 33,
+    "p": 4,
+    "gf": 55,
+    "gc": 36,
     "propio": false
    },
    {
@@ -7965,69 +7987,47 @@ const EQUIPOS = [
     "propio": true
    },
    {
-    "equipo": "C.F. BATALLADOR S.D.",
-    "pts": 22,
-    "pj": 11,
-    "g": 7,
-    "e": 1,
-    "p": 3,
-    "gf": 50,
-    "gc": 19,
-    "propio": false
-   },
-   {
-    "equipo": "VICTORIA C.F. \"C\"",
-    "pts": 22,
-    "pj": 11,
-    "g": 7,
-    "e": 1,
-    "p": 3,
-    "gf": 50,
-    "gc": 19,
-    "propio": false
-   },
-   {
     "equipo": "OZA JUVENIL S.D. \"B\"",
     "pts": 21,
-    "pj": 11,
+    "pj": 12,
     "g": 7,
     "e": 0,
-    "p": 4,
-    "gf": 54,
-    "gc": 26,
+    "p": 5,
+    "gf": 57,
+    "gc": 31,
     "propio": false
    },
    {
     "equipo": "A. C. RUEIRO",
-    "pts": 12,
-    "pj": 11,
-    "g": 4,
+    "pts": 15,
+    "pj": 12,
+    "g": 5,
     "e": 0,
     "p": 7,
-    "gf": 41,
-    "gc": 72,
+    "gf": 46,
+    "gc": 75,
     "propio": false
    },
    {
     "equipo": "C.D. CIUDAD",
-    "pts": 12,
-    "pj": 11,
-    "g": 4,
+    "pts": 15,
+    "pj": 12,
+    "g": 5,
     "e": 0,
     "p": 7,
-    "gf": 20,
-    "gc": 32,
+    "gf": 23,
+    "gc": 33,
     "propio": false
    },
    {
     "equipo": "ORILLAMAR S.D. \"B\"",
     "pts": 10,
-    "pj": 11,
+    "pj": 12,
     "g": 3,
     "e": 1,
-    "p": 7,
-    "gf": 23,
-    "gc": 35,
+    "p": 8,
+    "gf": 25,
+    "gc": 40,
     "propio": false
    },
    {
@@ -8055,34 +8055,34 @@ const EQUIPOS = [
    {
     "equipo": "SPORTING BURGO",
     "pts": 7,
-    "pj": 11,
+    "pj": 12,
     "g": 2,
     "e": 1,
-    "p": 8,
-    "gf": 11,
-    "gc": 53,
+    "p": 9,
+    "gf": 12,
+    "gc": 56,
     "propio": false
    },
    {
     "equipo": "PORTAZGO S.D.",
     "pts": 3,
-    "pj": 11,
+    "pj": 12,
     "g": 1,
     "e": 0,
-    "p": 10,
+    "p": 11,
     "gf": 14,
-    "gc": 84,
+    "gc": 97,
     "propio": false
    },
    {
     "equipo": "IMPERATOR O.A.R. \"B\"",
     "pts": 0,
-    "pj": 11,
+    "pj": 12,
     "g": 0,
     "e": 0,
-    "p": 11,
-    "gf": 13,
-    "gc": 75,
+    "p": 12,
+    "gf": 14,
+    "gc": 83,
     "propio": false
    }
   ],
@@ -8984,7 +8984,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-19T22:17"
+  "descargado": "2026-12-20T18:37"
  },
  {
   "id": "alevin-a-f11",
