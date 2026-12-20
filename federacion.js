@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-20T01:14";
+const ACTUALIZADO = "2026-12-20T13:34";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -44,46 +44,46 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "RC Celta de Vigo",
-    "pts": 40,
-    "pj": 14,
-    "g": 13,
+    "pts": 43,
+    "pj": 15,
+    "g": 14,
     "e": 1,
     "p": 0,
-    "gf": 46,
-    "gc": 10,
+    "gf": 50,
+    "gc": 11,
     "propio": false
    },
    {
     "equipo": "RC Deportivo de A Coruña",
-    "pts": 34,
-    "pj": 14,
-    "g": 11,
+    "pts": 37,
+    "pj": 15,
+    "g": 12,
     "e": 1,
     "p": 2,
-    "gf": 35,
+    "gf": 38,
     "gc": 11,
+    "propio": false
+   },
+   {
+    "equipo": "CD Lugo",
+    "pts": 33,
+    "pj": 15,
+    "g": 10,
+    "e": 3,
+    "p": 2,
+    "gf": 26,
+    "gc": 13,
     "propio": false
    },
    {
     "equipo": "Real Sporting de Gijón",
     "pts": 30,
-    "pj": 14,
+    "pj": 15,
     "g": 9,
     "e": 3,
-    "p": 2,
-    "gf": 40,
-    "gc": 19,
-    "propio": false
-   },
-   {
-    "equipo": "CD Lugo",
-    "pts": 30,
-    "pj": 14,
-    "g": 9,
-    "e": 3,
-    "p": 2,
-    "gf": 24,
-    "gc": 13,
+    "p": 3,
+    "gf": 41,
+    "gc": 23,
     "propio": false
    },
    {
@@ -99,24 +99,24 @@ const EQUIPOS = [
    },
    {
     "equipo": "ED Val Miñor Nigrán",
-    "pts": 25,
-    "pj": 14,
+    "pts": 26,
+    "pj": 15,
     "g": 8,
-    "e": 1,
+    "e": 2,
     "p": 5,
-    "gf": 31,
-    "gc": 20,
+    "gf": 32,
+    "gc": 21,
     "propio": false
    },
    {
     "equipo": "Ural Español CF",
     "pts": 25,
-    "pj": 14,
+    "pj": 15,
     "g": 7,
     "e": 4,
-    "p": 3,
+    "p": 4,
     "gf": 25,
-    "gc": 21,
+    "gc": 24,
     "propio": true
    },
    {
@@ -132,13 +132,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "SD Compostela",
-    "pts": 19,
-    "pj": 14,
+    "pts": 20,
+    "pj": 15,
     "g": 6,
-    "e": 1,
+    "e": 2,
     "p": 7,
-    "gf": 21,
-    "gc": 23,
+    "gf": 22,
+    "gc": 24,
     "propio": false
    },
    {
@@ -155,12 +155,12 @@ const EQUIPOS = [
    {
     "equipo": "Deportivo Roces",
     "pts": 10,
-    "pj": 14,
+    "pj": 15,
     "g": 2,
     "e": 4,
-    "p": 8,
+    "p": 9,
     "gf": 14,
-    "gc": 22,
+    "gc": 24,
     "propio": false
    },
    {
@@ -349,10 +349,10 @@ const EQUIPOS = [
    {
     "jornada": 15,
     "fecha": "2026-12-20",
-    "hora": "12:00",
+    "hora": "",
     "local": true,
     "rival": "RC Deportivo de A Coruña",
-    "resultado": "",
+    "resultado": "0-3",
     "campo": ""
    },
    {
@@ -837,7 +837,7 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-19T13:25"
+  "descargado": "2026-12-20T13:34"
  },
  {
   "id": "juvenil-b",
@@ -13724,6 +13724,17 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [
    {
+    "equipo": "URAL ESPAÑOL C.F. \"B\"",
+    "pts": 6,
+    "pj": 2,
+    "g": 2,
+    "e": 0,
+    "p": 0,
+    "gf": 5,
+    "gc": 2,
+    "propio": true
+   },
+   {
     "equipo": "SANTA MARIA DEL MAR \"B\"",
     "pts": 3,
     "pj": 1,
@@ -13735,25 +13746,14 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "URAL ESPAÑOL C.F. \"B\"",
-    "pts": 3,
-    "pj": 1,
-    "g": 1,
-    "e": 0,
-    "p": 0,
-    "gf": 3,
-    "gc": 1,
-    "propio": true
-   },
-   {
     "equipo": "IMPERATOR O.A.R.",
     "pts": 3,
-    "pj": 1,
+    "pj": 2,
     "g": 1,
     "e": 0,
-    "p": 0,
-    "gf": 2,
-    "gc": 0,
+    "p": 1,
+    "gf": 3,
+    "gc": 2,
     "propio": false
    },
    {
@@ -13803,7 +13803,7 @@ const EQUIPOS = [
    {
     "jornada": 2,
     "fecha": "2026-12-20",
-    "hora": "13:00",
+    "hora": "13:07",
     "local": false,
     "rival": "IMPERATOR O.A.R.",
     "resultado": "",
@@ -13944,7 +13944,7 @@ const EQUIPOS = [
    "Maximo Gundín Díaz": 13,
    "Leo Moran Rey": 14
   },
-  "descargado": "2026-12-19T13:22"
+  "descargado": "2026-12-20T13:31"
  },
  {
   "id": "prebenjamin-c",
@@ -14002,24 +14002,13 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "IMPERATOR O.A.R. \"B\"",
-    "pts": 0,
-    "pj": 1,
-    "g": 0,
-    "e": 0,
-    "p": 1,
-    "gf": 0,
-    "gc": 2,
-    "propio": false
-   },
-   {
     "equipo": "SANTA MARIA DEL MAR \"C\"",
-    "pts": 0,
-    "pj": 1,
-    "g": 0,
+    "pts": 3,
+    "pj": 2,
+    "g": 1,
     "e": 0,
     "p": 1,
-    "gf": 0,
+    "gf": 4,
     "gc": 2,
     "propio": false
    },
@@ -14033,6 +14022,17 @@ const EQUIPOS = [
     "gf": 0,
     "gc": 2,
     "propio": true
+   },
+   {
+    "equipo": "IMPERATOR O.A.R. \"B\"",
+    "pts": 0,
+    "pj": 2,
+    "g": 0,
+    "e": 0,
+    "p": 2,
+    "gf": 0,
+    "gc": 6,
+    "propio": false
    }
   ],
   "partidos": [
@@ -14183,7 +14183,7 @@ const EQUIPOS = [
    "Gabriel Sixto Rodríguez": 10,
    "Pepe Cotelo Uliarte": 12
   },
-  "descargado": "2026-12-19T13:23"
+  "descargado": "2026-12-20T13:32"
  },
  {
   "id": "biberon-a",
@@ -14410,11 +14410,11 @@ const EQUIPOS = [
    {
     "jornada": 1,
     "fecha": "2026-12-27",
-    "hora": "",
+    "hora": "10:00",
     "local": true,
     "rival": "IMPERATOR OAR",
     "resultado": "",
-    "campo": ""
+    "campo": "Dani Mallo (Cambre)"
    },
    {
     "jornada": 2,
@@ -14573,6 +14573,7 @@ const EQUIPOS = [
   "competicion": "Categoria Biberon · A Coruña | Goliños No Nadal",
   "urlClasificacion": "https://www.futgal.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=29453589&codcompeticion=26991267",
   "escudos": {
+   "CABANA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001084187_CABANA.png",
    "A.D. CRISTO REY": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001837770_ESCUDO_NARANJA_SIN_FONDO.png",
    "ATLÉTICO CERCEDENSE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000892398_escudo_en_negro.jpg",
    "VICTORIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
@@ -14588,13 +14589,12 @@ const EQUIPOS = [
    "MUXIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001004574_IMG_20220712_WA0051.jpg",
    "U.D. JUVENIL DE ALMEIRAS": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000809377_IMG-20191007-WA0003.jpg",
    "IMPERATOR OAR \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000033486_ESCUDO__IMPERATOR_final.jpg",
-   "CABANA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001084187_CABANA.png",
    "SPORTING CAMBRE \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801589_ESCUDO_ESPORTING_CAMBRE.jpg",
    "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png"
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-19T13:23"
+  "descargado": "2026-12-20T13:32"
  },
  {
   "id": "veteranos-a",
@@ -15627,7 +15627,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-19T13:23"
+  "descargado": "2026-12-20T13:32"
  },
  {
   "id": "biberon-a-fs",
@@ -15995,6 +15995,6 @@ const EQUIPOS = [
    "Hugo Díez Ferreras": 8,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-19T13:24"
+  "descargado": "2026-12-20T13:33"
  }
 ];
