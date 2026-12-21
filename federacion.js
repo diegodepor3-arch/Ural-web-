@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-21T02:20";
+const ACTUALIZADO = "2026-12-21T10:53";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -11194,7 +11194,7 @@ const EQUIPOS = [
    "Jaime Vidal Ordoñez": 14,
    "Gael Platas González": 16
   },
-  "descargado": "2026-12-20T01:13"
+  "descargado": "2026-12-21T10:52"
  },
  {
   "id": "benjamin-a",
@@ -11226,12 +11226,12 @@ const EQUIPOS = [
   "clasificacion": [
    {
     "equipo": "R.C. DEPORTIVO SAD",
-    "pts": 39,
-    "pj": 13,
-    "g": 13,
+    "pts": 42,
+    "pj": 14,
+    "g": 14,
     "e": 0,
     "p": 0,
-    "gf": 127,
+    "gf": 130,
     "gc": 7,
     "propio": false
    },
@@ -11282,12 +11282,12 @@ const EQUIPOS = [
    {
     "equipo": "SANTA CRUZ C.F.",
     "pts": 28,
-    "pj": 13,
+    "pj": 14,
     "g": 9,
     "e": 1,
-    "p": 3,
+    "p": 4,
     "gf": 74,
-    "gc": 41,
+    "gc": 44,
     "propio": false
    },
    {
@@ -11346,6 +11346,17 @@ const EQUIPOS = [
     "propio": false
    },
    {
+    "equipo": "U.D. CARRAL",
+    "pts": 11,
+    "pj": 14,
+    "g": 3,
+    "e": 2,
+    "p": 9,
+    "gf": 37,
+    "gc": 63,
+    "propio": false
+   },
+   {
     "equipo": "S.C.D. PASTORIZA",
     "pts": 9,
     "pj": 13,
@@ -11354,17 +11365,6 @@ const EQUIPOS = [
     "p": 10,
     "gf": 24,
     "gc": 67,
-    "propio": false
-   },
-   {
-    "equipo": "U.D. CARRAL",
-    "pts": 8,
-    "pj": 13,
-    "g": 2,
-    "e": 2,
-    "p": 9,
-    "gf": 29,
-    "gc": 62,
     "propio": false
    },
    {
@@ -11392,12 +11392,12 @@ const EQUIPOS = [
    {
     "equipo": "SILVA S.D.",
     "pts": 1,
-    "pj": 13,
+    "pj": 14,
     "g": 0,
     "e": 1,
-    "p": 12,
-    "gf": 6,
-    "gc": 128,
+    "p": 13,
+    "gf": 7,
+    "gc": 136,
     "propio": false
    }
   ],
@@ -12272,7 +12272,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-20T01:13"
+  "descargado": "2026-12-21T10:52"
  },
  {
   "id": "benjamin-b",
@@ -12585,7 +12585,7 @@ const EQUIPOS = [
    "Rafael Ferreiro González": 11,
    "Pablo Moreira Trillo": 12
   },
-  "descargado": "2026-12-20T01:13"
+  "descargado": "2026-12-21T10:52"
  },
  {
   "id": "benjamin-c",
@@ -12641,13 +12641,13 @@ const EQUIPOS = [
    },
    {
     "equipo": "CLUB POLIDEPORTIVO ESCLAVAS",
-    "pts": 1,
-    "pj": 1,
-    "g": 0,
+    "pts": 4,
+    "pj": 2,
+    "g": 1,
     "e": 1,
     "p": 0,
-    "gf": 0,
-    "gc": 0,
+    "gf": 5,
+    "gc": 1,
     "propio": false
    },
    {
@@ -12664,12 +12664,12 @@ const EQUIPOS = [
    {
     "equipo": "C.D. CALASANZ \"C\"",
     "pts": 0,
-    "pj": 0,
+    "pj": 1,
     "g": 0,
     "e": 0,
-    "p": 0,
-    "gf": 0,
-    "gc": 0,
+    "p": 1,
+    "gf": 1,
+    "gc": 5,
     "propio": false
    },
    {
@@ -12875,7 +12875,7 @@ const EQUIPOS = [
    "Juan González Vázquez": 16,
    "Martín Lorenzo Beiro": 10
   },
-  "descargado": "2026-12-20T01:13"
+  "descargado": "2026-12-21T10:53"
  },
  {
   "id": "prebenjamin-a",
@@ -12928,12 +12928,12 @@ const EQUIPOS = [
    },
    {
     "equipo": "ATL. CORUÑA MONTAÑEROS C.F",
-    "pts": 20,
-    "pj": 9,
-    "g": 6,
+    "pts": 23,
+    "pj": 10,
+    "g": 7,
     "e": 2,
     "p": 1,
-    "gf": 20,
+    "gf": 24,
     "gc": 8,
     "propio": false
    },
@@ -13028,12 +13028,12 @@ const EQUIPOS = [
    {
     "equipo": "SPORTING CORUÑES",
     "pts": 4,
-    "pj": 9,
+    "pj": 10,
     "g": 1,
     "e": 1,
-    "p": 7,
+    "p": 8,
     "gf": 7,
-    "gc": 19,
+    "gc": 23,
     "propio": false
    },
    {
@@ -13696,7 +13696,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-20T01:14"
+  "descargado": "2026-12-21T10:53"
  },
  {
   "id": "prebenjamin-b",
