@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-22T10:30";
+const ACTUALIZADO = "2026-12-22T18:03";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -8998,7 +8998,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-21T02:19"
+  "descargado": "2026-12-22T18:01"
  },
  {
   "id": "alevin-b-f11",
@@ -9012,7 +9012,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-21T02:19"
+  "descargado": "2026-12-22T18:02"
  },
  {
   "id": "alevin-a",
@@ -10055,7 +10055,7 @@ const EQUIPOS = [
    "Óliver Villar González": 14,
    "Eduardo Gantes De La Campa": 6
   },
-  "descargado": "2026-12-21T02:19"
+  "descargado": "2026-12-22T18:02"
  },
  {
   "id": "alevin-b",
@@ -10338,7 +10338,7 @@ const EQUIPOS = [
    "Víctor Loureiro Fraga": 12,
    "Sergio Capelan Cancelada": 15
   },
-  "descargado": "2026-12-21T02:19"
+  "descargado": "2026-12-22T18:02"
  },
  {
   "id": "alevin-c",
@@ -10625,7 +10625,7 @@ const EQUIPOS = [
    "Darío García Nión": 15,
    "Mauro Afonso Gómez": 17
   },
-  "descargado": "2026-12-21T02:20"
+  "descargado": "2026-12-22T18:03"
  },
  {
   "id": "alevin-d",
@@ -10908,7 +10908,7 @@ const EQUIPOS = [
    "José Venancio Salcines Barros": 15,
    "Borja Pérez García": 16
   },
-  "descargado": "2026-12-21T02:20"
+  "descargado": "2026-12-22T18:03"
  },
  {
   "id": "alevin-e",
