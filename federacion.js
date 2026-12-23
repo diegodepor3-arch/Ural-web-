@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-23T06:16";
+const ACTUALIZADO = "2026-12-23T14:05";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -3835,7 +3835,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-22T10:29"
+  "descargado": "2026-12-23T14:03"
  },
  {
   "id": "cadete-b",
@@ -5379,7 +5379,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-22T10:29"
+  "descargado": "2026-12-23T14:04"
  },
  {
   "id": "infantil-a",
@@ -6633,7 +6633,7 @@ const EQUIPOS = [
    "Alejandro Romero Cutanda": 17,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-22T10:29"
+  "descargado": "2026-12-23T14:04"
  },
  {
   "id": "infantil-b",
@@ -7832,7 +7832,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-22T10:29"
+  "descargado": "2026-12-23T14:04"
  },
  {
   "id": "infantil-c",
@@ -8948,7 +8948,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-22T10:30"
+  "descargado": "2026-12-23T14:05"
  },
  {
   "id": "alevin-a-f11",
@@ -8962,7 +8962,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-22T18:01"
+  "descargado": "2026-12-23T14:05"
  },
  {
   "id": "alevin-b-f11",
