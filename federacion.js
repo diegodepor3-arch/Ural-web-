@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-22T23:19";
+const ACTUALIZADO = "2026-12-23T06:16";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -491,46 +491,9 @@ const EQUIPOS = [
     "campo": ""
    }
   ],
-  "escudos": {
-   "CD Lugo": "https://futbolme.com/static/img/club/escudo4484.png",
-   "_rutas": [
-    "equipo/cd-lugo/2156",
-    "equipo/cd-marina-sport/9523",
-    "equipo/club-bansander/1021",
-    "equipo/deportivo-roces/3766",
-    "equipo/ed-val-minor-nigran/1498",
-    "equipo/rc-celta-de-vigo/2551",
-    "equipo/rc-deportivo-de-a-coruna/2552",
-    "equipo/real-aviles-industrial-cf/3773",
-    "equipo/real-oviedo/2567",
-    "equipo/real-racing-club/2569",
-    "equipo/real-sporting-de-gijon/2571",
-    "equipo/rs-gimnastica/1833",
-    "equipo/sd-compostela/6635",
-    "equipo/sd-solares-medio-cudeyo/8829",
-    "equipo/ural-espanol-cf/3021",
-    "equipo/victoria-cf/3760"
-   ],
-   "CD Marina Sport": "https://futbolme.com/static/img/club/escudo8170.png",
-   "Club Bansander": "https://futbolme.com/static/img/club/escudo2081.png",
-   "Deportivo Roces": "https://futbolme.com/static/img/club/escudo3715.png",
-   "ED Val Miñor Nigrán": "https://futbolme.com/static/img/club/escudo2526.png",
-   "RC Celta de Vigo": "https://futbolme.com/static/img/club/escudo4465.png",
-   "RC Deportivo de A Coruña": "https://futbolme.com/static/img/club/escudo4446.png",
-   "Real Avilés Industrial CF": "https://futbolme.com/static/img/club/escudo15.png",
-   "Real Oviedo": "https://futbolme.com/static/img/club/escudo4537.png",
-   "Real Racing Club": "https://futbolme.com/static/img/club/escudo4487.png",
-   "Real Sporting de Gijón": "https://futbolme.com/static/img/club/escudo4438.png",
-   "RS Gimnástica": "https://futbolme.com/static/img/club/escudo4558.png",
-   "SD Compostela": "https://futbolme.com/static/img/club/escudo7008.png",
-   "SD Solares-Medio Cudeyo": "https://futbolme.com/static/img/club/escudo4244.png",
-   "Ural Español CF": "https://futbolme.com/static/img/club/escudo4972.png",
-   "Victoria CF": "https://futbolme.com/static/img/club/escudo5018.png"
-  },
   "competicion": "División de Honor Juvenil · Grupo 1",
   "fuente": "futbolme.com",
   "urlOficial": "https://rfef.es/sites/default/files/2026-07/DHJ_Calendario_Grupo_1.pdf",
-  "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
   "perfiles": {
    "fecha": "2026-12-06T21:58",
    "url": "https://www.lapreferente.com/E58614T20262027/ural-espa%C3%B1ol-cf",
@@ -837,7 +800,8 @@ const EQUIPOS = [
     }
    }
   },
-  "descargado": "2026-12-21T20:21"
+  "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
+  "descargado": "2026-12-23T06:16"
  },
  {
   "id": "juvenil-b",
@@ -2326,7 +2290,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-22T10:28"
+  "descargado": "2026-12-23T06:16"
  },
  {
   "id": "cadete-a",
@@ -14226,7 +14190,7 @@ const EQUIPOS = [
    "Pepe Cotelo Uliarte": 12,
    "Logan Barros De Andrés": 4
   },
-  "descargado": "2026-12-21T20:19"
+  "descargado": "2026-12-23T06:14"
  },
  {
   "id": "biberon-a",
@@ -14679,7 +14643,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-21T20:20"
+  "descargado": "2026-12-23T06:15"
  },
  {
   "id": "veteranos-a",
@@ -15712,7 +15676,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-21T20:20"
+  "descargado": "2026-12-23T06:15"
  },
  {
   "id": "biberon-a-fs",
@@ -16080,6 +16044,6 @@ const EQUIPOS = [
    "Hugo Díez Ferreras": 8,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-21T20:20"
+  "descargado": "2026-12-23T06:15"
  }
 ];
