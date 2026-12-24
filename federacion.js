@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-24T07:31";
+const ACTUALIZADO = "2026-12-24T15:47";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -3883,8 +3883,6 @@ const EQUIPOS = [
   "escudos": {
    "ATL. CORUÑA MONTAÑEROS C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000889647_AtleticoCorunaMonta.png",
    "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg",
-   "S.D.C.y R. NARON O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
-   "S.D. RESIDENCIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg",
    "GALICIA DE CARANZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001017519_Escudo_Galicia.png",
    "S.D. VIVEIRO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916034_ESCUDO_SD.jpg",
    "RACING CLUB FERROL S.A.D. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624274_ESCUDO.jpg",
@@ -3896,7 +3894,9 @@ const EQUIPOS = [
    "SADA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000931604_Sada_CF_escudo_FUTGAL.png",
    "S.D. COMPOSTELA \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001010839_logo___copia.jpg",
    "C.D. LUGO \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000717289_CD_LUGO_logo_color_BAJA.jpg",
-   "VICTORIA F.C.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000600738_Victoria_FC.jpg"
+   "VICTORIA F.C.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000600738_Victoria_FC.jpg",
+   "S.D.C.y R. NARON O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
+   "S.D. RESIDENCIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg"
   },
   "actas": {
    "6": {
@@ -4932,7 +4932,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-23T14:04"
+  "descargado": "2026-12-24T15:46"
  },
  {
   "id": "infantil-a",
@@ -6186,7 +6186,7 @@ const EQUIPOS = [
    "Alejandro Romero Cutanda": 17,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-23T14:04"
+  "descargado": "2026-12-24T15:46"
  },
  {
   "id": "infantil-b",
@@ -6688,14 +6688,14 @@ const EQUIPOS = [
    "SAN TIRSO S.D. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
    "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png",
    "RACING CLUB FERROL \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001624274_ESCUDO.jpg",
-   "S.D.C.y R. NARÓN O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
-   "S.D. RESIDENCIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg",
    "SADA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000931604_Sada_CF_escudo_FUTGAL.png",
    "VICTORIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
    "GALICIA DE CARANZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001017519_Escudo_Galicia.png",
    "BURELA S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000931401_escudo_SD.png",
    "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
-   "C.D. AS PONTES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003337_ESCUDO_CD_AS_PONTES.jpg"
+   "C.D. AS PONTES": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001003337_ESCUDO_CD_AS_PONTES.jpg",
+   "S.D.C.y R. NARÓN O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
+   "S.D. RESIDENCIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg"
   },
   "actas": {
    "6": {
@@ -7385,7 +7385,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-23T14:04"
+  "descargado": "2026-12-24T15:46"
  },
  {
   "id": "infantil-c",
@@ -7460,17 +7460,6 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "C.F. BATALLADOR S.D.",
-    "pts": 25,
-    "pj": 12,
-    "g": 8,
-    "e": 1,
-    "p": 3,
-    "gf": 58,
-    "gc": 20,
-    "propio": false
-   },
-   {
     "equipo": "VICTORIA C.F. \"C\"",
     "pts": 25,
     "pj": 12,
@@ -7504,6 +7493,17 @@ const EQUIPOS = [
     "propio": true
    },
    {
+    "equipo": "C.F. BATALLADOR S.D.",
+    "pts": 22,
+    "pj": 12,
+    "g": 7,
+    "e": 1,
+    "p": 4,
+    "gf": 54,
+    "gc": 23,
+    "propio": false
+   },
+   {
     "equipo": "OZA JUVENIL S.D. \"B\"",
     "pts": 21,
     "pj": 12,
@@ -7515,6 +7515,17 @@ const EQUIPOS = [
     "propio": false
    },
    {
+    "equipo": "C.D. CIUDAD",
+    "pts": 18,
+    "pj": 12,
+    "g": 6,
+    "e": 0,
+    "p": 6,
+    "gf": 26,
+    "gc": 29,
+    "propio": false
+   },
+   {
     "equipo": "A. C. RUEIRO",
     "pts": 15,
     "pj": 12,
@@ -7523,17 +7534,6 @@ const EQUIPOS = [
     "p": 7,
     "gf": 46,
     "gc": 75,
-    "propio": false
-   },
-   {
-    "equipo": "C.D. CIUDAD",
-    "pts": 15,
-    "pj": 12,
-    "g": 5,
-    "e": 0,
-    "p": 7,
-    "gf": 23,
-    "gc": 33,
     "propio": false
    },
    {
@@ -8501,7 +8501,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-23T14:05"
+  "descargado": "2026-12-24T15:47"
  },
  {
   "id": "alevin-a-f11",
@@ -8515,7 +8515,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-23T14:05"
+  "descargado": "2026-12-24T15:47"
  },
  {
   "id": "alevin-b-f11",
@@ -8529,7 +8529,7 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [],
   "partidos": [],
-  "descargado": "2026-12-23T20:00"
+  "descargado": "2026-12-24T15:47"
  },
  {
   "id": "alevin-a",
