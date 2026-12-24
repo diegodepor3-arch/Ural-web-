@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-24T00:31";
+const ACTUALIZADO = "2026-12-24T07:31";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -41,459 +41,13 @@ const EQUIPOS = [
   "delegados": [
    "David Franch Conejero"
   ],
-  "clasificacion": [
-   {
-    "equipo": "RC Celta de Vigo",
-    "pts": 43,
-    "pj": 15,
-    "g": 14,
-    "e": 1,
-    "p": 0,
-    "gf": 50,
-    "gc": 11,
-    "propio": false
-   },
-   {
-    "equipo": "RC Deportivo de A Coruña",
-    "pts": 37,
-    "pj": 15,
-    "g": 12,
-    "e": 1,
-    "p": 2,
-    "gf": 38,
-    "gc": 11,
-    "propio": false
-   },
-   {
-    "equipo": "CD Lugo",
-    "pts": 33,
-    "pj": 15,
-    "g": 10,
-    "e": 3,
-    "p": 2,
-    "gf": 26,
-    "gc": 13,
-    "propio": false
-   },
-   {
-    "equipo": "Real Sporting de Gijón",
-    "pts": 30,
-    "pj": 15,
-    "g": 9,
-    "e": 3,
-    "p": 3,
-    "gf": 41,
-    "gc": 23,
-    "propio": false
-   },
-   {
-    "equipo": "Real Racing Club",
-    "pts": 26,
-    "pj": 14,
-    "g": 8,
-    "e": 2,
-    "p": 4,
-    "gf": 33,
-    "gc": 19,
-    "propio": false
-   },
-   {
-    "equipo": "ED Val Miñor Nigrán",
-    "pts": 26,
-    "pj": 15,
-    "g": 8,
-    "e": 2,
-    "p": 5,
-    "gf": 32,
-    "gc": 21,
-    "propio": false
-   },
-   {
-    "equipo": "Ural Español CF",
-    "pts": 25,
-    "pj": 15,
-    "g": 7,
-    "e": 4,
-    "p": 4,
-    "gf": 25,
-    "gc": 24,
-    "propio": true
-   },
-   {
-    "equipo": "Real Oviedo",
-    "pts": 24,
-    "pj": 15,
-    "g": 7,
-    "e": 3,
-    "p": 5,
-    "gf": 29,
-    "gc": 16,
-    "propio": false
-   },
-   {
-    "equipo": "SD Compostela",
-    "pts": 20,
-    "pj": 15,
-    "g": 6,
-    "e": 2,
-    "p": 7,
-    "gf": 22,
-    "gc": 24,
-    "propio": false
-   },
-   {
-    "equipo": "Real Avilés Industrial CF",
-    "pts": 11,
-    "pj": 15,
-    "g": 2,
-    "e": 5,
-    "p": 8,
-    "gf": 13,
-    "gc": 26,
-    "propio": false
-   },
-   {
-    "equipo": "Victoria CF",
-    "pts": 11,
-    "pj": 14,
-    "g": 3,
-    "e": 2,
-    "p": 9,
-    "gf": 16,
-    "gc": 38,
-    "propio": false
-   },
-   {
-    "equipo": "Deportivo Roces",
-    "pts": 10,
-    "pj": 15,
-    "g": 2,
-    "e": 4,
-    "p": 9,
-    "gf": 14,
-    "gc": 24,
-    "propio": false
-   },
-   {
-    "equipo": "CD Marina Sport",
-    "pts": 9,
-    "pj": 14,
-    "g": 1,
-    "e": 6,
-    "p": 7,
-    "gf": 12,
-    "gc": 29,
-    "propio": false
-   },
-   {
-    "equipo": "RS Gimnástica",
-    "pts": 9,
-    "pj": 14,
-    "g": 1,
-    "e": 6,
-    "p": 7,
-    "gf": 15,
-    "gc": 34,
-    "propio": false
-   },
-   {
-    "equipo": "SD Solares-Medio Cudeyo",
-    "pts": 7,
-    "pj": 14,
-    "g": 1,
-    "e": 4,
-    "p": 9,
-    "gf": 6,
-    "gc": 29,
-    "propio": false
-   },
-   {
-    "equipo": "Club Bansander",
-    "pts": 5,
-    "pj": 14,
-    "g": 1,
-    "e": 2,
-    "p": 11,
-    "gf": 10,
-    "gc": 40,
-    "propio": false
-   }
-  ],
-  "partidos": [
-   {
-    "jornada": 1,
-    "fecha": "2026-09-06",
-    "hora": "",
-    "local": false,
-    "rival": "Club Bansander",
-    "resultado": "0-3",
-    "campo": ""
-   },
-   {
-    "jornada": 2,
-    "fecha": "2026-09-13",
-    "hora": "",
-    "local": true,
-    "rival": "RC Celta de Vigo",
-    "resultado": "0-4",
-    "campo": ""
-   },
-   {
-    "jornada": 3,
-    "fecha": "2026-09-19",
-    "hora": "",
-    "local": false,
-    "rival": "Real Avilés Industrial CF",
-    "resultado": "1-1",
-    "campo": ""
-   },
-   {
-    "jornada": 4,
-    "fecha": "2026-10-04",
-    "hora": "",
-    "local": true,
-    "rival": "Real Racing Club",
-    "resultado": "5-2",
-    "campo": ""
-   },
-   {
-    "jornada": 5,
-    "fecha": "2026-10-10",
-    "hora": "",
-    "local": false,
-    "rival": "SD Compostela",
-    "resultado": "3-0",
-    "campo": ""
-   },
-   {
-    "jornada": 6,
-    "fecha": "2026-10-17",
-    "hora": "",
-    "local": true,
-    "rival": "Deportivo Roces",
-    "resultado": "3-2",
-    "campo": ""
-   },
-   {
-    "jornada": 7,
-    "fecha": "2026-10-25",
-    "hora": "",
-    "local": false,
-    "rival": "CD Marina Sport",
-    "resultado": "0-2",
-    "campo": ""
-   },
-   {
-    "jornada": 8,
-    "fecha": "2026-10-31",
-    "hora": "",
-    "local": true,
-    "rival": "CD Lugo",
-    "resultado": "1-1",
-    "campo": ""
-   },
-   {
-    "jornada": 9,
-    "fecha": "2026-11-08",
-    "hora": "",
-    "local": false,
-    "rival": "ED Val Miñor Nigrán",
-    "resultado": "1-0",
-    "campo": ""
-   },
-   {
-    "jornada": 10,
-    "fecha": "2026-11-22",
-    "hora": "",
-    "local": true,
-    "rival": "RS Gimnástica",
-    "resultado": "2-2",
-    "campo": ""
-   },
-   {
-    "jornada": 11,
-    "fecha": "2026-11-28",
-    "hora": "",
-    "local": false,
-    "rival": "Real Oviedo",
-    "resultado": "2-3",
-    "campo": ""
-   },
-   {
-    "jornada": 12,
-    "fecha": "2026-12-05",
-    "hora": "",
-    "local": true,
-    "rival": "Real Sporting de Gijón",
-    "resultado": "2-1",
-    "campo": ""
-   },
-   {
-    "jornada": 13,
-    "fecha": "2026-12-13",
-    "hora": "",
-    "local": false,
-    "rival": "SD Solares-Medio Cudeyo",
-    "resultado": "1-1",
-    "campo": ""
-   },
-   {
-    "jornada": 14,
-    "fecha": "2026-12-16",
-    "hora": "",
-    "local": false,
-    "rival": "Victoria CF",
-    "resultado": "1-2",
-    "campo": ""
-   },
-   {
-    "jornada": 15,
-    "fecha": "2026-12-20",
-    "hora": "",
-    "local": true,
-    "rival": "RC Deportivo de A Coruña",
-    "resultado": "0-3",
-    "campo": ""
-   },
-   {
-    "jornada": 16,
-    "fecha": "2027-01-10",
-    "hora": "",
-    "local": true,
-    "rival": "Club Bansander",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 17,
-    "fecha": "2027-01-24",
-    "hora": "",
-    "local": false,
-    "rival": "RC Celta de Vigo",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 18,
-    "fecha": "2027-01-31",
-    "hora": "",
-    "local": true,
-    "rival": "Real Avilés Industrial CF",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 19,
-    "fecha": "2027-02-07",
-    "hora": "",
-    "local": false,
-    "rival": "Real Racing Club",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 20,
-    "fecha": "2027-02-14",
-    "hora": "",
-    "local": true,
-    "rival": "SD Compostela",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 21,
-    "fecha": "2027-02-21",
-    "hora": "",
-    "local": false,
-    "rival": "Deportivo Roces",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 22,
-    "fecha": "2027-02-28",
-    "hora": "",
-    "local": true,
-    "rival": "CD Marina Sport",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 23,
-    "fecha": "2027-03-07",
-    "hora": "",
-    "local": false,
-    "rival": "CD Lugo",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 24,
-    "fecha": "2027-03-14",
-    "hora": "",
-    "local": true,
-    "rival": "ED Val Miñor Nigrán",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 25,
-    "fecha": "2027-03-21",
-    "hora": "",
-    "local": false,
-    "rival": "RS Gimnástica",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 26,
-    "fecha": "2027-04-04",
-    "hora": "",
-    "local": true,
-    "rival": "Real Oviedo",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 27,
-    "fecha": "2027-04-11",
-    "hora": "",
-    "local": false,
-    "rival": "Real Sporting de Gijón",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 28,
-    "fecha": "2027-04-18",
-    "hora": "",
-    "local": true,
-    "rival": "SD Solares-Medio Cudeyo",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 29,
-    "fecha": "2027-04-25",
-    "hora": "",
-    "local": true,
-    "rival": "Victoria CF",
-    "resultado": "",
-    "campo": ""
-   },
-   {
-    "jornada": 30,
-    "fecha": "2027-05-02",
-    "hora": "",
-    "local": false,
-    "rival": "RC Deportivo de A Coruña",
-    "resultado": "",
-    "campo": ""
-   }
-  ],
+  "clasificacion": [],
+  "partidos": [],
+  "escudos": {},
   "competicion": "División de Honor Juvenil · Grupo 1",
   "fuente": "futbolme.com",
   "urlOficial": "https://rfef.es/sites/default/files/2026-07/DHJ_Calendario_Grupo_1.pdf",
+  "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
   "perfiles": {
    "fecha": "2026-12-06T21:58",
    "url": "https://www.lapreferente.com/E58614T20262027/ural-espa%C3%B1ol-cf",
@@ -800,8 +354,7 @@ const EQUIPOS = [
     }
    }
   },
-  "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
-  "descargado": "2026-12-23T06:16"
+  "descargado": "2026-12-24T07:31"
  },
  {
   "id": "juvenil-b",
@@ -2290,7 +1843,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-23T06:16"
+  "descargado": "2026-12-24T07:31"
  },
  {
   "id": "cadete-a",
@@ -3835,7 +3388,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-23T14:03"
+  "descargado": "2026-12-24T07:31"
  },
  {
   "id": "cadete-b",
@@ -14443,7 +13996,7 @@ const EQUIPOS = [
     "local": true,
     "rival": "OLIMPICO C.F.",
     "resultado": "",
-    "campo": ""
+    "campo": "Dani Mallo (Cambre)"
    },
    {
     "jornada": 2,
@@ -14643,7 +14196,7 @@ const EQUIPOS = [
   },
   "actas": {},
   "dorsales": {},
-  "descargado": "2026-12-23T06:15"
+  "descargado": "2026-12-24T07:30"
  },
  {
   "id": "veteranos-a",
@@ -15676,7 +15229,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 18
   },
-  "descargado": "2026-12-23T06:15"
+  "descargado": "2026-12-24T07:30"
  },
  {
   "id": "biberon-a-fs",
@@ -16044,6 +15597,6 @@ const EQUIPOS = [
    "Hugo Díez Ferreras": 8,
    "Gonzalo Delgado Otero": 15
   },
-  "descargado": "2026-12-23T06:15"
+  "descargado": "2026-12-24T07:31"
  }
 ];
