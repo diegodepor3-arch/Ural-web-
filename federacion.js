@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-29T12:48";
+const ACTUALIZADO = "2026-12-29T20:53";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -2349,10 +2349,10 @@ const EQUIPOS = [
    "C.D. LUGO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000717289_CD_LUGO_logo_color_BAJA.jpg",
    "BERGANTIÑOS C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0011658042_IMG_0489.png",
    "VICTORIA C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
-   "R.C. DEPORTIVO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196017_ESCUDO_DEPOR.png",
-   "ESCOLA DE FÚTBOL DSF": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001813655_logo_EFDS_by_Nortempo.png",
    "CORUXO F.C.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000001059_CORUXO.jpg",
-   "U.D. OURENSE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000029838_Escudo_Union_Deportiva_Ourense.jpg"
+   "U.D. OURENSE": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000029838_Escudo_Union_Deportiva_Ourense.jpg",
+   "R.C. DEPORTIVO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001196017_ESCUDO_DEPOR.png",
+   "ESCOLA DE FÚTBOL DSF": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001813655_logo_EFDS_by_Nortempo.png"
   },
   "actas": {
    "6": {
@@ -3388,7 +3388,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2026-12-27T20:46"
+  "descargado": "2026-12-29T20:52"
  },
  {
   "id": "cadete-b",
@@ -4932,7 +4932,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-27T20:46"
+  "descargado": "2026-12-29T20:52"
  },
  {
   "id": "infantil-a",
@@ -6186,7 +6186,7 @@ const EQUIPOS = [
    "Alejandro Romero Cutanda": 17,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-27T20:47"
+  "descargado": "2026-12-29T20:53"
  },
  {
   "id": "infantil-b",
@@ -13768,6 +13768,50 @@ const EQUIPOS = [
   "delegados": [],
   "clasificacion": [
    {
+    "equipo": "URAL ESPAÑOL C.F.",
+    "pts": 7,
+    "pj": 3,
+    "g": 2,
+    "e": 1,
+    "p": 0,
+    "gf": 3,
+    "gc": 1,
+    "propio": true
+   },
+   {
+    "equipo": "MARINO C.F.",
+    "pts": 6,
+    "pj": 4,
+    "g": 1,
+    "e": 3,
+    "p": 0,
+    "gf": 1,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "ATLETICO ARTEIXO",
+    "pts": 6,
+    "pj": 4,
+    "g": 1,
+    "e": 3,
+    "p": 0,
+    "gf": 1,
+    "gc": 0,
+    "propio": false
+   },
+   {
+    "equipo": "ATLÉTICO CERCEDENSE",
+    "pts": 6,
+    "pj": 4,
+    "g": 1,
+    "e": 3,
+    "p": 0,
+    "gf": 1,
+    "gc": 0,
+    "propio": false
+   },
+   {
     "equipo": "SPORTING CAMBRE \"B\"",
     "pts": 6,
     "pj": 2,
@@ -13776,28 +13820,6 @@ const EQUIPOS = [
     "p": 0,
     "gf": 3,
     "gc": 1,
-    "propio": false
-   },
-   {
-    "equipo": "ATLETICO ARTEIXO",
-    "pts": 5,
-    "pj": 3,
-    "g": 1,
-    "e": 2,
-    "p": 0,
-    "gf": 1,
-    "gc": 0,
-    "propio": false
-   },
-   {
-    "equipo": "MARINO C.F.",
-    "pts": 5,
-    "pj": 3,
-    "g": 1,
-    "e": 2,
-    "p": 0,
-    "gf": 1,
-    "gc": 0,
     "propio": false
    },
    {
@@ -13813,10 +13835,10 @@ const EQUIPOS = [
    },
    {
     "equipo": "U.D. JUVENIL DE ALMEIRAS",
-    "pts": 3,
-    "pj": 3,
+    "pts": 4,
+    "pj": 4,
     "g": 0,
-    "e": 3,
+    "e": 4,
     "p": 0,
     "gf": 2,
     "gc": 2,
@@ -13834,14 +13856,14 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "ATLÉTICO CERCEDENSE",
+    "equipo": "HERCULES S.D.",
     "pts": 3,
-    "pj": 3,
+    "pj": 4,
     "g": 0,
     "e": 3,
-    "p": 0,
+    "p": 1,
     "gf": 0,
-    "gc": 0,
+    "gc": 1,
     "propio": false
    },
    {
@@ -13856,17 +13878,6 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "URAL ESPAÑOL C.F.",
-    "pts": 3,
-    "pj": 1,
-    "g": 1,
-    "e": 0,
-    "p": 0,
-    "gf": 2,
-    "gc": 1,
-    "propio": true
-   },
-   {
     "equipo": "ORILLAMAR S.D.",
     "pts": 2,
     "pj": 2,
@@ -13878,18 +13889,18 @@ const EQUIPOS = [
     "propio": false
    },
    {
-    "equipo": "CABANA S.D.",
+    "equipo": "MUXIA C.F.",
     "pts": 2,
-    "pj": 3,
+    "pj": 2,
     "g": 0,
     "e": 2,
-    "p": 1,
+    "p": 0,
     "gf": 0,
-    "gc": 1,
+    "gc": 0,
     "propio": false
    },
    {
-    "equipo": "HERCULES S.D.",
+    "equipo": "CABANA S.D.",
     "pts": 2,
     "pj": 3,
     "g": 0,
@@ -13913,38 +13924,16 @@ const EQUIPOS = [
    {
     "equipo": "IMPERATOR OAR",
     "pts": 1,
-    "pj": 1,
-    "g": 0,
-    "e": 1,
-    "p": 0,
-    "gf": 1,
-    "gc": 1,
-    "propio": false
-   },
-   {
-    "equipo": "SPORTING CAMBRE",
-    "pts": 1,
-    "pj": 1,
-    "g": 0,
-    "e": 1,
-    "p": 0,
-    "gf": 0,
-    "gc": 0,
-    "propio": false
-   },
-   {
-    "equipo": "IMPERATOR OAR \"B\"",
-    "pts": 1,
     "pj": 2,
     "g": 0,
     "e": 1,
     "p": 1,
-    "gf": 0,
-    "gc": 1,
+    "gf": 1,
+    "gc": 2,
     "propio": false
    },
    {
-    "equipo": "MUXIA C.F.",
+    "equipo": "SPORTING CAMBRE",
     "pts": 1,
     "pj": 2,
     "g": 0,
@@ -13963,6 +13952,17 @@ const EQUIPOS = [
     "p": 2,
     "gf": 2,
     "gc": 4,
+    "propio": false
+   },
+   {
+    "equipo": "IMPERATOR OAR \"B\"",
+    "pts": 1,
+    "pj": 3,
+    "g": 0,
+    "e": 1,
+    "p": 2,
+    "gf": 0,
+    "gc": 2,
     "propio": false
    },
    {
@@ -14013,7 +14013,7 @@ const EQUIPOS = [
     "hora": "12:00",
     "local": true,
     "rival": "SPORTING CAMBRE",
-    "resultado": "",
+    "resultado": "1-0",
     "campo": ""
    },
    {
@@ -14022,7 +14022,7 @@ const EQUIPOS = [
     "hora": "13:30",
     "local": false,
     "rival": "U.D. JUVENIL DE ALMEIRAS",
-    "resultado": "",
+    "resultado": "0-0",
     "campo": ""
    },
    {
@@ -14229,21 +14229,75 @@ const EQUIPOS = [
     "c": [],
     "rm": {},
     "id": "1539463"
+   },
+   "3": {
+    "t": [
+     "Aldan Ulla Yáñez",
+     "Mariano Castro Vázquez",
+     "Hugo Díez Ferreras",
+     "Pepe Cotelo Uliarte",
+     "Xoel Fernández Ribeiro"
+    ],
+    "s": [
+     "Pablo Vilariño Graña"
+    ],
+    "e": [],
+    "g": {},
+    "a": [],
+    "r": [],
+    "d": {
+     "Aldan Ulla Yáñez": 7,
+     "Mariano Castro Vázquez": 2,
+     "Hugo Díez Ferreras": 8,
+     "Pepe Cotelo Uliarte": 11,
+     "Xoel Fernández Ribeiro": 14,
+     "Pablo Vilariño Graña": 5
+    },
+    "c": [],
+    "rm": {},
+    "id": "1539474"
+   },
+   "4": {
+    "t": [
+     "Aldan Ulla Yáñez",
+     "Mariano Castro Vázquez",
+     "Hugo Díez Ferreras",
+     "Pepe Cotelo Uliarte",
+     "Xoel Fernández Ribeiro"
+    ],
+    "s": [
+     "Pablo Vilariño Graña"
+    ],
+    "e": [],
+    "g": {},
+    "a": [],
+    "r": [],
+    "d": {
+     "Aldan Ulla Yáñez": 7,
+     "Mariano Castro Vázquez": 2,
+     "Hugo Díez Ferreras": 8,
+     "Pepe Cotelo Uliarte": 11,
+     "Xoel Fernández Ribeiro": 15,
+     "Pablo Vilariño Graña": 5
+    },
+    "c": [],
+    "rm": {},
+    "id": "1539486"
    }
   },
   "dorsales": {
-   "Mariano Castro Vázquez": 1,
-   "Pepe Cotelo Uliarte": 2,
+   "Mariano Castro Vázquez": 2,
+   "Pablo Vilariño Graña": 5,
+   "Aldan Ulla Yáñez": 7,
+   "Hugo Díez Ferreras": 8,
+   "Pepe Cotelo Uliarte": 11,
+   "Xoel Fernández Ribeiro": 15,
    "Gonzalo Delgado Otero": 3,
-   "Hugo Díez Ferreras": 4,
-   "Xoel Fernández Ribeiro": 5,
    "Rafael Pesqueira Esteve De Miguel": 6,
-   "Liam Romero Pereira": 7,
-   "Martín Trillo Balseiro": 8,
-   "Aldan Ulla Yáñez": 9,
-   "Pablo Vilariño Graña": 10
+   "Liam Romero Pereira": 12,
+   "Martín Trillo Balseiro": 13
   },
-  "descargado": "2026-12-27T15:28"
+  "descargado": "2026-12-29T20:51"
  },
  {
   "id": "veteranos-a",
@@ -15321,7 +15375,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 3
   },
-  "descargado": "2026-12-27T20:46"
+  "descargado": "2026-12-29T20:52"
  },
  {
   "id": "biberon-a-fs",
