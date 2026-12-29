@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-28T09:58";
+const ACTUALIZADO = "2026-12-29T12:48";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -353,7 +353,7 @@ const EQUIPOS = [
    }
   },
   "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
-  "descargado": "2026-12-27T15:28"
+  "descargado": "2026-12-29T12:47"
  },
  {
   "id": "juvenil-b",
@@ -367,6 +367,7 @@ const EQUIPOS = [
    "Daniel Barbeito Castro",
    "Valentín Barbera",
    "Mateo Besada Fernández",
+   "Paulo Cabaleiro Gesto",
    "Vicente Castro Suárez",
    "Gabriel Fernández García",
    "Hugo Fernández Rodríguez Ameijeiras",
@@ -683,12 +684,12 @@ const EQUIPOS = [
    },
    {
     "jornada": 13,
-    "fecha": "2026-12-19",
-    "hora": "18:30",
+    "fecha": "2027-01-03",
+    "hora": "12:00",
     "local": true,
     "rival": "SAN TIRSO S.D.",
     "resultado": "",
-    "campo": "Elviña Grande (La Coruña)"
+    "campo": "San Pedro de Visma 1"
    },
    {
     "jornada": 14,
@@ -853,14 +854,14 @@ const EQUIPOS = [
    "OZA JUVENIL S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000734970_00100_0000629374_Untitled_-_1.jpg",
    "S.D. RESIDENCIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001672752_ESCUDO_RESIDENCIA.jpg",
    "MARINO C.F.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000801995_Escudo_Marino_en_color.jpg",
-   "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
-   "SAN TIRSO S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
    "VICTORIA C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000004135_victoriacfblanco.jpg",
    "GALICIA DE CARANZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001017519_Escudo_Galicia.png",
    "ORILLAMAR S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000941018_ESCUDO_OFICIAL_ORILLAMAR_SD_PRINCIPAL.jpg",
    "S.D.C.y R. NARON O FREIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000665884_escudo_freixo100x100.png",
    "ATLETICO ARTEIXO": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001414249_Escudo_Arteixo.png",
    "C.F. DUMBRIA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000905915_EscudoFutbolColor.jpg",
+   "URAL ESPAÑOL C.F. \"B\"": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000891301_ESCUDO_URAL_B.jpg",
+   "SAN TIRSO S.D.": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000916862_ESCUDO_20_21.jpg",
    "E.D.LOURENZA": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0000942446_escudo_club_pequeno.jpg",
    "C.D. CALASANZ": "https://rfgf.filesnovanet.es/pnfg/pimg/Clubes/00100_0001120003_escudo_calasanz.jpg"
   },
@@ -1842,7 +1843,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-27T15:28"
+  "descargado": "2026-12-29T12:48"
  },
  {
   "id": "cadete-a",
@@ -13212,7 +13213,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-27T15:27"
+  "descargado": "2026-12-29T12:46"
  },
  {
   "id": "prebenjamin-b",
@@ -13502,7 +13503,7 @@ const EQUIPOS = [
    "Emilio Bosch Fernández": 10,
    "Lucas Cambeiro Rama": 11
   },
-  "descargado": "2026-12-27T15:27"
+  "descargado": "2026-12-29T12:47"
  },
  {
   "id": "prebenjamin-c",
@@ -13742,7 +13743,7 @@ const EQUIPOS = [
    "Pepe Cotelo Uliarte": 12,
    "Logan Barros De Andrés": 4
   },
-  "descargado": "2026-12-27T15:27"
+  "descargado": "2026-12-29T12:47"
  },
  {
   "id": "biberon-a",
