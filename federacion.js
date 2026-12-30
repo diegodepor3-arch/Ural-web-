@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-30T09:33";
+const ACTUALIZADO = "2026-12-30T17:47";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -353,7 +353,7 @@ const EQUIPOS = [
    }
   },
   "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
-  "descargado": "2026-12-29T12:47"
+  "descargado": "2026-12-30T17:46"
  },
  {
   "id": "juvenil-b",
@@ -689,7 +689,7 @@ const EQUIPOS = [
     "local": true,
     "rival": "SAN TIRSO S.D.",
     "resultado": "",
-    "campo": "San Pedro de Visma 1"
+    "campo": "San Pedro de Visma 2"
    },
    {
     "jornada": 14,
@@ -1843,7 +1843,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2026-12-29T12:48"
+  "descargado": "2026-12-30T17:47"
  },
  {
   "id": "cadete-a",
@@ -12392,7 +12392,7 @@ const EQUIPOS = [
    "Juan González Vázquez": 16,
    "Martín Lorenzo Beiro": 10
   },
-  "descargado": "2026-12-28T09:58"
+  "descargado": "2026-12-30T17:45"
  },
  {
   "id": "prebenjamin-a",
@@ -13213,7 +13213,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2026-12-29T12:46"
+  "descargado": "2026-12-30T17:46"
  },
  {
   "id": "prebenjamin-b",
@@ -13503,7 +13503,7 @@ const EQUIPOS = [
    "Emilio Bosch Fernández": 10,
    "Lucas Cambeiro Rama": 11
   },
-  "descargado": "2026-12-29T12:47"
+  "descargado": "2026-12-30T17:46"
  },
  {
   "id": "prebenjamin-c",
@@ -13743,7 +13743,7 @@ const EQUIPOS = [
    "Pepe Cotelo Uliarte": 12,
    "Logan Barros De Andrés": 4
   },
-  "descargado": "2026-12-29T12:47"
+  "descargado": "2026-12-30T17:47"
  },
  {
   "id": "biberon-a",
