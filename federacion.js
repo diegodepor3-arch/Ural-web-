@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2026-12-30T01:57";
+const ACTUALIZADO = "2026-12-30T09:33";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -9855,7 +9855,7 @@ const EQUIPOS = [
    "Víctor Loureiro Fraga": 12,
    "Sergio Capelan Cancelada": 15
   },
-  "descargado": "2026-12-28T01:22"
+  "descargado": "2026-12-30T09:31"
  },
  {
   "id": "alevin-c",
@@ -10142,7 +10142,7 @@ const EQUIPOS = [
    "Darío García Nión": 15,
    "Mauro Afonso Gómez": 17
   },
-  "descargado": "2026-12-28T09:57"
+  "descargado": "2026-12-30T09:32"
  },
  {
   "id": "alevin-d",
@@ -10425,7 +10425,7 @@ const EQUIPOS = [
    "José Venancio Salcines Barros": 15,
    "Borja Pérez García": 16
   },
-  "descargado": "2026-12-28T09:57"
+  "descargado": "2026-12-30T09:32"
  },
  {
   "id": "alevin-e",
@@ -10711,7 +10711,7 @@ const EQUIPOS = [
    "Jaime Vidal Ordoñez": 14,
    "Gael Platas González": 16
   },
-  "descargado": "2026-12-28T09:57"
+  "descargado": "2026-12-30T09:32"
  },
  {
   "id": "benjamin-a",
@@ -11789,7 +11789,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-28T09:58"
+  "descargado": "2026-12-30T09:33"
  },
  {
   "id": "benjamin-b",
@@ -12102,7 +12102,7 @@ const EQUIPOS = [
    "Rafael Ferreiro González": 11,
    "Pablo Moreira Trillo": 12
   },
-  "descargado": "2026-12-28T09:58"
+  "descargado": "2026-12-30T09:33"
  },
  {
   "id": "benjamin-c",
