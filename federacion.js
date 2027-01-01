@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2027-01-01T02:52";
+const ACTUALIZADO = "2027-01-01T11:26";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -4932,7 +4932,7 @@ const EQUIPOS = [
    "Adán Giménez Muñoz": 22,
    "Rodrigo De La Campa García": 23
   },
-  "descargado": "2026-12-30T23:46"
+  "descargado": "2027-01-01T11:25"
  },
  {
   "id": "infantil-a",
@@ -6186,7 +6186,7 @@ const EQUIPOS = [
    "Alejandro Romero Cutanda": 17,
    "Hugo García Otero": 18
   },
-  "descargado": "2026-12-30T23:46"
+  "descargado": "2027-01-01T11:25"
  },
  {
   "id": "infantil-b",
@@ -7385,7 +7385,7 @@ const EQUIPOS = [
    "Martín Quesada Mallo": 18,
    "Jacobo López Alvite": 5
   },
-  "descargado": "2026-12-30T23:47"
+  "descargado": "2027-01-01T11:25"
  },
  {
   "id": "infantil-c",
@@ -8501,7 +8501,7 @@ const EQUIPOS = [
    "Adrián Garrido Calvete": 7,
    "Martín Quesada Mallo": 18
   },
-  "descargado": "2026-12-31T06:47"
+  "descargado": "2027-01-01T11:26"
  },
  {
   "id": "alevin-a-f11",
@@ -14297,7 +14297,7 @@ const EQUIPOS = [
    "Liam Romero Pereira": 12,
    "Martín Trillo Balseiro": 13
   },
-  "descargado": "2026-12-30T23:45"
+  "descargado": "2027-01-01T11:24"
  },
  {
   "id": "veteranos-a",
@@ -15375,7 +15375,7 @@ const EQUIPOS = [
    "Miguel A Mejuto Pajaro": 28,
    "José M García Caamaño": 3
   },
-  "descargado": "2026-12-30T23:46"
+  "descargado": "2027-01-01T11:25"
  },
  {
   "id": "biberon-a-fs",
