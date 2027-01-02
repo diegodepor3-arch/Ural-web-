@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2027-01-01T20:02";
+const ACTUALIZADO = "2027-01-02T01:18";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -353,7 +353,7 @@ const EQUIPOS = [
    }
   },
   "urlClasificacion": "https://futbolme.com/resultados-directo/torneo/division-de-honor-juvenil-grupo-1/31/clasificacion",
-  "descargado": "2027-01-01T02:51"
+  "descargado": "2027-01-02T01:18"
  },
  {
   "id": "juvenil-b",
@@ -10425,7 +10425,7 @@ const EQUIPOS = [
    "José Venancio Salcines Barros": 15,
    "Borja Pérez García": 16
   },
-  "descargado": "2026-12-31T21:57"
+  "descargado": "2027-01-02T01:17"
  },
  {
   "id": "alevin-e",
@@ -10711,7 +10711,7 @@ const EQUIPOS = [
    "Jaime Vidal Ordoñez": 14,
    "Gael Platas González": 16
   },
-  "descargado": "2026-12-31T21:57"
+  "descargado": "2027-01-02T01:17"
  },
  {
   "id": "benjamin-a",
@@ -11789,7 +11789,7 @@ const EQUIPOS = [
    "Bruno Costoya Mouriño": 10,
    "Martín Lorenzo Beiro": 12
   },
-  "descargado": "2026-12-31T21:57"
+  "descargado": "2027-01-02T01:17"
  },
  {
   "id": "benjamin-b",
@@ -12102,7 +12102,7 @@ const EQUIPOS = [
    "Rafael Ferreiro González": 11,
    "Pablo Moreira Trillo": 12
   },
-  "descargado": "2026-12-31T21:58"
+  "descargado": "2027-01-02T01:17"
  },
  {
   "id": "benjamin-c",
@@ -12392,7 +12392,7 @@ const EQUIPOS = [
    "Juan González Vázquez": 16,
    "Martín Lorenzo Beiro": 10
   },
-  "descargado": "2026-12-31T21:58"
+  "descargado": "2027-01-02T01:18"
  },
  {
   "id": "prebenjamin-a",
