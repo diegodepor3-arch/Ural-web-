@@ -1,5 +1,5 @@
 // GENERADO por actualizar.py desde futgal.es. No editar a mano.
-const ACTUALIZADO = "2027-01-02T01:18";
+const ACTUALIZADO = "2027-01-02T07:56";
 const EQUIPOS = [
  {
   "id": "juvenil-a",
@@ -1843,7 +1843,7 @@ const EQUIPOS = [
    "Leo Sánchez Pérez": 14,
    "Rafael Sande Castro-Acuña": 15
   },
-  "descargado": "2027-01-01T02:52"
+  "descargado": "2027-01-02T07:55"
  },
  {
   "id": "cadete-a",
@@ -3388,7 +3388,7 @@ const EQUIPOS = [
    "Jorge Cillero Seoane": 4,
    "Luis Santiago Morales Morales Acuña": 15
   },
-  "descargado": "2027-01-01T02:52"
+  "descargado": "2027-01-02T07:55"
  },
  {
   "id": "cadete-b",
@@ -13213,7 +13213,7 @@ const EQUIPOS = [
    "Lucas Ribes Velez De Villa": 1,
    "Brais Vázquez Calo": 13
   },
-  "descargado": "2027-01-01T02:51"
+  "descargado": "2027-01-02T07:54"
  },
  {
   "id": "prebenjamin-b",
@@ -13503,7 +13503,7 @@ const EQUIPOS = [
    "Emilio Bosch Fernández": 10,
    "Lucas Cambeiro Rama": 11
   },
-  "descargado": "2027-01-01T02:51"
+  "descargado": "2027-01-02T07:55"
  },
  {
   "id": "prebenjamin-c",
@@ -13743,7 +13743,7 @@ const EQUIPOS = [
    "Pepe Cotelo Uliarte": 12,
    "Logan Barros De Andrés": 4
   },
-  "descargado": "2027-01-01T02:52"
+  "descargado": "2027-01-02T07:55"
  },
  {
   "id": "biberon-a",
@@ -14297,7 +14297,7 @@ const EQUIPOS = [
    "Liam Romero Pereira": 12,
    "Martín Trillo Balseiro": 13
   },
-  "descargado": "2027-01-01T11:24"
+  "descargado": "2027-01-02T07:56"
  },
  {
   "id": "veteranos-a",
